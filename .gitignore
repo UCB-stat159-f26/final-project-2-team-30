@@ -8,3 +8,7 @@
 
 # macOS system files
 .DS_Store
+
+# Generated individual Quarto reports
+reports/Year-to-Year-Stability/*_results.html
+reports/Year-to-Year-Stability/*_results_files/
