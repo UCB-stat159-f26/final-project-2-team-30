@@ -4,6 +4,9 @@
 
 library(sf)
 
+# Load reusable analysis functions
+source("code/Year-to-Year-Stability/analysis_functions.R")
+
 # 1. Load raw Police Stop Data
 stops <- read.csv(
   "data/raw/Berkeley_PD_Stop_Data_2024-Current.csv"
@@ -214,27 +217,12 @@ shares_2025 <- d2_yearly[
   c("ZIP_Code", "Call_Share", "Stop_Share")
 ]
 
-# 22. Combine both years by ZIP Code
-share_changes <- merge(
+# 22-24. Calculate geographic share changes
+# and identify opposite-direction changes
+share_changes <- calculate_share_changes(
   shares_2024,
-  shares_2025,
-  by = "ZIP_Code",
-  suffixes = c("_2024", "_2025")
+  shares_2025
 )
-
-# 23. Calculate percentage-point changes
-share_changes$Call_Change_pp <-
-  share_changes$Call_Share_2025 -
-  share_changes$Call_Share_2024
-
-share_changes$Stop_Change_pp <-
-  share_changes$Stop_Share_2025 -
-  share_changes$Stop_Share_2024
-
-# 24. Identify areas with opposite-direction changes
-share_changes$Opposite_Direction <-
-  share_changes$Call_Change_pp *
-  share_changes$Stop_Change_pp < 0
 
 # 25. Display changes for all areas
 cat("\nGeographic Share Changes (2024-2025):\n")
