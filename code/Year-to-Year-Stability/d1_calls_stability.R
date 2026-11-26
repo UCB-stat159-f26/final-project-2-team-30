@@ -2,6 +2,9 @@
 # Part D: Year-to-Year Stability
 # D1: Geographic stability of calls for service
 
+# Load reusable analysis functions
+source("code/Year-to-Year-Stability/analysis_functions.R")
+
 # 1. Load raw data
 calls <- read.csv(
   "data/raw/callsforservice_csv.csv",
@@ -47,25 +50,14 @@ cat("\nZIP codes included:\n")
 print(sort(unique(calls_clean$ZIP_Code)))
 
 # 7. Count calls by year and ZIP Code
-annual_counts <- as.data.frame(
-  table(
-    Year = calls_clean$Year,
-    ZIP_Code = calls_clean$ZIP_Code
-  )
+annual_counts <- count_records_by_area(
+  data = calls_clean,
+  years = 2021:2025,
+  areas = sort(unique(calls_clean$ZIP_Code))
 )
-
-names(annual_counts)[3] <- "Calls"
 
 # 8. Calculate each ZIP area's share within each year
-annual_counts$Year_Total <- ave(
-  annual_counts$Calls,
-  annual_counts$Year,
-  FUN = sum
-)
-
-annual_counts$Share <- (
-  annual_counts$Calls / annual_counts$Year_Total
-) * 100
+annual_counts <- calculate_annual_shares(annual_counts)
 
 # 9. Display the results
 print(head(annual_counts, 15))
@@ -77,19 +69,7 @@ print(
 )
 
 # 10. Rank ZIP codes by their annual call shares
-annual_ranked <- do.call(
-  rbind,
-  lapply(split(annual_counts, annual_counts$Year), function(df) {
-
-    # Sort from highest to lowest share
-    df <- df[order(-df$Share, df$ZIP_Code), ]
-
-    # Assign annual rankings
-    df$Rank <- seq_len(nrow(df))
-
-    return(df)
-  })
-)
+annual_ranked <- rank_annual_areas(annual_counts)
 
 # 11. Select the top 3 ZIP codes for each year
 top3 <- annual_ranked[
