@@ -1,0 +1,36 @@
+---
+title: Geographic Distribution of Calls and Police Stops
+format: html
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+## Data and approach
+
+We compared calls for service and police stops recorded in Berkeley in 2024. For calls, we used the ZIP code in each record. For stops, we counted each stop ID once and matched its coordinates to a 2020 Census ZIP Code Tabulation Area (ZCTA). ZCTAs approximate postal ZIP codes, so the geographic comparison is approximate. The analysis included 61,098 calls and 4,379 stops with usable location data. Across the two datasets, 14 distinct area codes appeared, with 12 present in both.
+
+## Are calls for service more geographically concentrated than police stops?
+
+![Cumulative shares of calls and police stops across ZIP areas in 2024.](../../outcome/Geographic/concentration_2024.png)
+
+The three ZIP areas with the most calls accounted for 63.4% of calls with a recorded ZIP code. The three areas with the most stops accounted for 65.1% of stops with a matched area. By this measure, police stops were slightly more geographically concentrated than calls for service. ZIP area 94704 ranked first for both.
+
+## Which areas had the largest differences between their stop and call shares?
+
+![Difference between each area's share of police stops and its share of calls in 2024.](../../outcome/Geographic/area_gaps_2024.png)
+
+ZIP area 94702 had the largest gap. It accounted for 21.08% of stops and
+15.06% of calls, a difference of 6.02 percentage points. The largest gap in
+the other direction was in 94703, which accounted for 17.58% of stops and
+21.60% of calls. Its stop share was 4.01 percentage points lower than its
+call share. In 94704, the busiest area for both calls and stops, the two
+shares were within one percentage point of each other.
