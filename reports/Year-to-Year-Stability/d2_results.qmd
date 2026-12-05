@@ -13,11 +13,13 @@ This analysis compares the geographic distribution of calls for service and poli
 
 ### Data Sources and Geographic Matching
 
-We used two Berkeley Police Department datasets: Calls for Service and Police Stops. We focused on records from 2024 and 2025 to compare geographic changes between the two years.
+We used two Berkeley Police Department datasets: Calls for Service and Police Stops. Our analysis compares geographic distributions in 2024 and 2025 using separately cleaned datasets.
 
-For calls for service, we used the recorded ZIP_Code and converted the timestamps to Berkeley local time before identifying the year. For police stops, we used longitude and latitude coordinates to match each stop to a geographic area using 2020 Census ZIP Code Tabulation Area (ZCTA) boundaries. The spatial matching was performed in R using the sf package.
+For calls for service, we converted UTC timestamps to Berkeley local time and retained records from 2021 through 2025 with City recorded as Berkeley and valid five-digit ZIP codes. We excluded 1,847 records with nonempty NonBerkeley_Address fields because their geographic assignments were potentially inconsistent or uncertain. We also excluded three records associated with Santa Rita Jail, which is located outside Berkeley. The resulting cleaned Calls dataset contains 304,740 records across 2021–2025.
 
-We used the geographic matching results for 2024 and applied the same method to 2025. After removing duplicate stop IDs and excluding records without usable coordinates, our analysis included 4,379 matched stops in 2024 and 4,323 in 2025.
+For police stops, we used the cleaned dataset prepared by the geographic distribution team. Stops were restricted to records identified as Berkeley, checked against the Berkeley city boundary using geographic coordinates, and assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs). Duplicate stop IDs and records that did not meet the geographic matching requirements were excluded.
+
+The final D2 analysis includes 60,642 calls and 4,362 stops in 2024, and 59,369 calls and 4,310 stops in 2025. We used the union of geographic areas represented in the cleaned Calls and Stops datasets, resulting in 13 study areas. Areas with no records in a dataset were assigned zero counts.
 
 ### Annual Shares and Changes
 
@@ -39,25 +41,24 @@ Each point represents one geographic area. The horizontal axis shows the change 
 
 ### Key Findings
 
-Five of the 13 study areas showed opposite-direction changes between 2024 and 2025: 94608, 94609, 94702, 94705, and 94720. However, the size of these changes varied across areas.
+Three of the 13 study areas showed opposite-direction changes between 2024 and 2025: 94702, 94705, and 94720. These areas experienced increases in one measure's geographic share and decreases in the other.
 
-ZIP Code 94702 showed one of the clearest opposite-direction changes. Its share of calls for service increased by 0.382 percentage points, while its share of police stops decreased by 2.017 percentage points. ZIP Code 94705 showed a similar pattern, with calls increasing by 0.134 percentage points and stops decreasing by 0.673 percentage points.
+Area 94702 showed an increase of 0.367 percentage points in its share of calls for service, while its share of police stops decreased by 2.042 percentage points. Area 94705 showed a similar pattern, with call share increasing by 0.124 percentage points and stop share decreasing by 0.728 percentage points.
 
-In contrast, ZIP Code 94704 showed increases in both measures. Its share of calls increased by 0.383 percentage points, while its share of police stops increased by 5.037 percentage points. This was the largest increase in stop share among the study areas.
+Area 94720 showed the reverse pattern. Its call share decreased slightly by 0.008 percentage points, while its stop share increased by 0.334 percentage points.
 
-The remaining opposite-direction areas (94608, 94609, and 94720) showed relatively small changes, especially in their shares of calls for service. Overall, the results suggest that geographic changes in calls for service and police stops were not always consistent across areas.
+In contrast, area 94704 experienced increases in both measures. Its share of calls increased by 0.357 percentage points, while its share of stops increased by 5.029 percentage points. This was the largest increase in stop share among the 13 study areas.
+
+Overall, the results indicate that changes in the geographic distributions of calls for service and police stops were not always aligned. However, opposite-direction changes were limited to three areas after applying the revised geographic cleaning rules.
 
 ## Limitations
 
 This analysis has several limitations.
 
-First, calls for service were grouped using the ZIP_Code recorded in the original dataset, while police stops were assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs) based on geographic coordinates. ZIP Codes and ZCTAs are not exactly the same, so the geographic comparisons are approximate.
+First, calls for service were grouped using ZIP codes recorded in the original dataset, while police stops were assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs) using geographic coordinates. ZIP codes and ZCTAs are not exactly the same, so these geographic comparisons are approximate.
 
-Second, some police stop records did not have usable coordinates and could not be included in the spatial matching. We also restricted the analysis to the 13 study areas represented in the matched stop data. Therefore, our results describe the distribution of the included records rather than all possible police activity in Berkeley.
+Second, the two datasets required different geographic cleaning methods. Calls lacked the coordinates needed for direct boundary verification, so potentially inconsistent or uncertain address records were excluded. Police stops could be checked using coordinates and the Berkeley city boundary. These exclusions improve consistency but may also remove some relevant records. The results therefore describe the included records rather than every police activity record associated with Berkeley.
 
-Third, the analysis compares only two years, 2024 and 2025. Changes in the geographic shares may reflect differences in recorded activity, reporting practices, or other factors that we did not investigate.
+Third, the analysis covers only 2024 and 2025. Differences in geographic shares may reflect changes in recorded activity, reporting practices, or other unobserved factors.
 
-Finally, these results are descriptive and do not establish a causal relationship between calls for service and police stops. An increase or decrease in an area's share does not necessarily mean that its total number of records changed in the same direction.
-
-
-
+Finally, these results are descriptive and do not establish a causal relationship between calls for service and police stops. A change in an area's share also does not necessarily mean that its total record count changed in the same direction.
