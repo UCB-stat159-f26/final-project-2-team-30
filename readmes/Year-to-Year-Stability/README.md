@@ -130,6 +130,10 @@ environments/
 └── Year-to-Year-Stability/
     └── environment.yml
 
+makefiles/
+└── Year-to-Year-Stability/
+    └── Makefile
+
 readmes/
 └── Year-to-Year-Stability/
     └── README.md
@@ -297,3 +301,29 @@ All analysis function tests passed!
 
 These tests help verify the analysis functions independently
 from the full D1 and D2 workflows.
+
+### 6. Reproduce Everything with Make
+
+Alternatively, the entire Part D workflow can be reproduced
+using the provided Makefile.
+
+From the repository root, run:
+
+```bash
+make -f makefiles/Year-to-Year-Stability/Makefile all
+```
+
+This command automatically:
+
+1. Cleans the Calls for Service dataset.
+2. Cleans the Police Stops dataset.
+3. Runs the D1 and D2 analyses.
+4. Generates the three figures.
+5. Renders both Quarto reports to HTML.
+6. Runs the automated function tests.
+
+The Makefile uses the `stat159-year-to-year-stability` Conda
+environment and runs all steps in the required order.
+
+The complete Makefile workflow was successfully tested with
+the existing Conda environment.
