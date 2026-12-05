@@ -94,49 +94,58 @@ zero counts assigned where a dataset has no records in an area.
 The following files are used for Part D.
 
 ```text
-code/
-├── Year-to-Year-Stability/
-│   ├── clean_calls.R
-│   ├── analysis_functions.R
-│   ├── d1_calls_stability.R
-│   └── d2_calls_stops.R
-└── Geographic/
-    └── clean_stops_2024_2025.R
 
-data/
-├── raw/
-│   └── Original Calls and Stops datasets
-├── Year-to-Year-Stability/
-│   └── calls_clean_2021_2025.csv
-└── Geographic/
-    └── stops_clean_2024_2025.csv
+code/                                      # R scripts for data cleaning and analysis
+├── Year-to-Year-Stability/               # Part D analysis code
+│   ├── clean_calls.R                     # Clean Calls for Service data (2021–2025)
+│   ├── analysis_functions.R              # Reusable functions for geographic analysis
+│   ├── d1_calls_stability.R              # D1: Analyze annual geographic stability
+│   └── d2_calls_stops.R                  # D2: Compare changes in calls and stops
+└── Geographic/                           # Shared code from Geographic Distribution
+    └── clean_stops_2024_2025.R           # Clean and assign police stops to ZCTAs
 
-figures/
+data/                                      # Raw and cleaned datasets
+├── raw/                                  # Original data and geographic boundaries
+│   ├── callsforservice_csv.csv           # Original Calls for Service records
+│   ├── Berkeley_PD_Stop_Data_2024-Current.csv  # Original Police Stops records
+│   ├── berkeley_city_boundary.geojson    # Berkeley city boundary
+│   └── berkeley_area_zcta_2020.geojson   # 2020 Census ZCTA boundaries
+├── Year-to-Year-Stability/               # Cleaned Calls data for Part D
+│   └── calls_clean_2021_2025.csv         # Final cleaned Calls dataset
+└── Geographic/                           # Cleaned Stops data shared by teammate
+    └── stops_clean_2024_2025.csv         # Final cleaned Stops dataset
+
+figures/                                   # Generated analysis visualizations
 └── Year-to-Year-Stability/
-    ├── d1_top3_share.png
-    ├── d1_zip_heatmap.png
-    └── d2_share_changes.png
+    ├── d1_top3_share.png                 # Annual shares of the top 3 ZIP codes
+    ├── d1_zip_heatmap.png                # Heatmap of annual shares by ZIP code
+    └── d2_share_changes.png              # Scatter plot of calls and stops changes
 
-reports/
+reports/                                   # Quarto analysis reports
 └── Year-to-Year-Stability/
-    ├── d1_results.qmd
-    └── d2_results.qmd
+    ├── d1_results.qmd                    # D1 methods, results, and limitations
+    └── d2_results.qmd                    # D2 methods, results, and limitations
 
-tests/
+tests/                                     # Automated tests
 └── Year-to-Year-Stability/
-    └── test_analysis_functions.R
+    └── test_analysis_functions.R         # Test reusable R functions
 
-environments/
+environments/                              # Reproducible software environments
 └── Year-to-Year-Stability/
-    └── environment.yml
+    └── environment.yml                   # Conda dependencies for Part D
 
-makefiles/
+makefiles/                                 # Automated reproduction workflows
 └── Year-to-Year-Stability/
-    └── Makefile
+    └── Makefile                          # Run cleaning, analysis, reports, and tests
 
-readmes/
+readmes/                                   # Project instructions
 └── Year-to-Year-Stability/
-    └── README.md
+    └── README.md                         # Part D overview and reproduction guide
+
+ai_documentation/                          # Documentation of AI assistance
+└── Year-to-Year-Stability/
+    └── AI_Documentation.md               # AI usage, example prompts, and verification
+
 ```
 
 The cleaning scripts prepare the datasets, while the D1 and D2
