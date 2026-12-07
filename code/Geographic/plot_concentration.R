@@ -1,35 +1,44 @@
+# Plot the geographic concentration of Berkeley calls and police stops in 2025.
+# Run from the project root: Rscript code/Geographic/plot_concentration.R
+
 library(ggplot2)
+source("code/Geographic/plot_helpers.R")
 
-areas <- read.csv("outcome/Geographic/area_summary_2024.csv")
+areas <- read.csv("outcome/Geographic/area_summary_2025.csv",
+                  colClasses = c(area = "character"))
 
-# Rank areas separately for calls and stops, then add up their shares
-n <- nrow(areas)
-concentration <- data.frame(
-  rank = rep(0:n, 2),
-  share = c(
-    0, cumsum(sort(areas$call_pct, decreasing = TRUE)),
-    0, cumsum(sort(areas$stop_pct, decreasing = TRUE))
-  ),
-  series = rep(c("Calls for service", "Police stops"), each = n + 1)
+# Each curve uses its own total. Keep areas with zero calls or zero stops.
+stopifnot(
+  nrow(areas) > 0L,
+  !anyDuplicated(areas$area),
+  isTRUE(all.equal(sum(areas$call_pct), 100)),
+  isTRUE(all.equal(sum(areas$stop_pct), 100))
 )
+curves <- concentration_by_rank(areas)
 
-p <- ggplot(concentration, aes(rank, share, color = series, linetype = series)) +
+p <- ggplot(curves, aes(x = rank, y = share, color = series, linetype = series)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2) +
   scale_color_manual(values = c("Calls for service" = "#0072B2",
                                 "Police stops" = "#D55E00")) +
-  scale_x_continuous(breaks = 0:n) +
+  scale_x_continuous(breaks = 0:nrow(areas)) +
   scale_y_continuous(breaks = seq(0, 100, 20),
-                     labels = function(x) paste0(x, "%")) +
+                     labels = scales::label_percent(scale = 1)) +
   labs(
     title = "Geographic concentration of calls and police stops",
-    subtitle = "Berkeley, 2024 | Areas ranked separately for each series",
-    x = "Number of highest-volume ZIP areas included",
-    y = "Cumulative share of records with a known area",
-    color = NULL, linetype = NULL
+    subtitle = "Berkeley, 2025 | Areas ranked separately for each series",
+    x = "Number of highest-volume areas included",
+    y = "Cumulative share of 2025 records",
+    color = NULL,
+    linetype = NULL
   ) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 
-ggsave("outcome/Geographic/concentration_2024.png", p,
-       width = 8, height = 5, dpi = 300)
+output <- "outcome/Geographic/concentration_2025.png"
+ggsave(output, plot = p, width = 8, height = 5, dpi = 300, bg = "white")
+
+# Print the values used to compare the top three areas in the report.
+top_three <- curves[curves$rank == 3, ]
+print(transform(top_three, share = round(share, 2)), row.names = FALSE)
+message("Saved: ", output)
