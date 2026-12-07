@@ -16,21 +16,24 @@ jupyter:
 
 ## Data and approach
 
-We compared calls for service and police stops recorded in Berkeley in 2024. For calls, we used the ZIP code in each record. For stops, we counted each stop ID once and matched its coordinates to a 2020 Census ZIP Code Tabulation Area (ZCTA). ZCTAs approximate postal ZIP codes, so the geographic comparison is approximate. The analysis included 61,098 calls and 4,379 stops with usable location data. Across the two datasets, 14 distinct area codes appeared, with 12 present in both.
+We asked two questions about Berkeley in 2025. Were calls for service more geographically concentrated than police stops? And which areas accounted for a larger share of stops than calls, or vice versa?
+
+Our analysis included 59,369 calls for service and 4,310 unique police stops across 13 areas represented in either dataset. For each area, we calculated its share of all included calls and its share of all included stops. To measure concentration, we ranked areas separately for calls and stops and compared the cumulative shares. To compare individual areas, we subtracted each area's call share from its stop share.
 
 ## Are calls for service more geographically concentrated than police stops?
 
-![Cumulative shares of calls and police stops across ZIP areas in 2024.](../../outcome/Geographic/concentration_2024.png)
+![Cumulative share of 2025 calls and stops as areas are added from highest to lowest volume. Each series ranks its areas separately.](../../outcome/Geographic/concentration_2025.png)
 
-The three ZIP areas with the most calls accounted for 63.4% of calls with a recorded ZIP code. The three areas with the most stops accounted for 65.1% of stops with a matched area. By this measure, police stops were slightly more geographically concentrated than calls for service. ZIP area 94704 ranked first for both.
+Police stops were more concentrated by the top-three-area measure. The three areas with the most stops (94704, 94710, and 94702) accounted for 69.70% of stops. The three with the most calls (94704, 94703, and 94710) accounted for 63.37% of calls. Area 94704 ranked first in both groups.
 
 ## Which areas had the largest differences between their stop and call shares?
 
-![Difference between each area's share of police stops and its share of calls in 2024.](../../outcome/Geographic/area_gaps_2024.png)
+![Stop share minus call share by area in 2025, measured in percentage points.](../../outcome/Geographic/area_gaps_2025.png)
 
-ZIP area 94702 had the largest gap. It accounted for 21.08% of stops and
-15.06% of calls, a difference of 6.02 percentage points. The largest gap in
-the other direction was in 94703, which accounted for 17.58% of stops and
-21.60% of calls. Its stop share was 4.01 percentage points lower than its
-call share. In 94704, the busiest area for both calls and stops, the two
-shares were within one percentage point of each other.
+Area 94704 had the largest gap. It accounted for 31.44% of stops and 25.87% of calls, so its stop share was 5.57 percentage points higher. Area 94703 had the largest gap in the opposite direction. It accounted for 16.26% of stops and 20.80% of calls, so its stop share was 4.53 percentage points lower. We calculated gaps before rounding.
+
+## Interpreting the geographic comparison
+
+For calls, we selected records that listed Berkeley as the city and had a five-digit ZIP code. We excluded flagged addresses and Santa Rita Jail records, then grouped the remaining calls by their recorded ZIP code. For stops, we counted each stop ID once and used its coordinates to verify that it fell within or on the Berkeley city boundary. We assigned each retained stop to a single 2020 Census ZIP Code Tabulation Area (ZCTA). ZCTAs approximate postal ZIP codes, so a matching five-digit code gives us an approximate geographic comparison.
+
+The 1200 block of Haskell Street illustrates a separate issue with recorded call locations. In 2025, 55 calls on that block listed ZIP code 94702, while one listed 94608. We kept the recorded ZIP in the main analysis and repeated the comparison with that call excluded. This reduced the sample to 59,368 calls across 12 observed areas. The top three areas still accounted for 63.37% of calls and 69.70% of stops. The largest gaps also stayed the same to two decimal places: +5.57 percentage points in 94704 and −4.53 in 94703.
