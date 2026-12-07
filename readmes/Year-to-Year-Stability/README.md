@@ -100,7 +100,9 @@ code/                                      # R scripts for data cleaning and ana
 │   ├── clean_calls.R                     # Clean Calls for Service data (2021–2025)
 │   ├── analysis_functions.R              # Reusable functions for geographic analysis
 │   ├── d1_calls_stability.R              # D1: Analyze annual geographic stability
-│   └── d2_calls_stops.R                  # D2: Compare changes in calls and stops
+│   ├── d2_calls_stops.R                  # D2: Compare changes in calls and stops
+│   ├── check_d1_zip_sensitivity.R        # Test D1 rankings with selected ZIP exclusions
+│   └── check_d2_zip_sensitivity.R        # Test D2 patterns with selected ZIP exclusions
 └── Geographic/                           # Shared code from Geographic Distribution
     └── clean_stops_2024_2025.R           # Clean and assign police stops to ZCTAs
 
@@ -258,6 +260,41 @@ It generates:
 - `figures/Year-to-Year-Stability/d2_share_changes.png`
 
 Both analyses use the cleaned datasets generated in Step 2.
+
+#### Geographic ZIP Code Sensitivity Checks
+
+We conducted additional sensitivity checks to examine whether
+selected ZIP codes commonly associated with neighboring cities
+affected the main findings.
+
+As a hypothetical test, we excluded calls assigned to ZIP codes
+94608, 94609, and 94618. This does not mean that all records
+in these areas were confirmed to be outside Berkeley.
+
+**D1 Sensitivity Check**
+
+```bash
+env -u R_HOME -u R_LIBS -u R_LIBS_USER -u R_LIBS_SITE \
+  Rscript code/Year-to-Year-Stability/check_d1_zip_sensitivity.R
+```
+
+This excludes 287 calls across 2021–2025. The top three ZIP code
+rankings remain unchanged in all five years.
+
+**D2 Sensitivity Check**
+
+```bash
+env -u R_HOME -u R_LIBS -u R_LIBS_USER -u R_LIBS_SITE \
+  Rscript code/Year-to-Year-Stability/check_d2_zip_sensitivity.R
+```
+
+This excludes 145 calls from 2024–2025 while leaving the cleaned
+Stops dataset unchanged. The opposite-direction classifications
+remain unchanged across all 13 study areas.
+
+These checks assess the robustness of the findings to this
+specific exclusion. They do not independently verify individual
+addresses or correct potentially inaccurate ZIP assignments.
 
 ### 4. Generate the Quarto Reports
 

@@ -51,11 +51,21 @@ In contrast, area 94704 experienced increases in both measures. Its share of cal
 
 Overall, the results indicate that changes in the geographic distributions of calls for service and police stops were not always aligned. However, opposite-direction changes were limited to three areas after applying the revised geographic cleaning rules.
 
+## Sensitivity Analysis
+
+### Geographic ZIP Code Sensitivity Check
+
+We conducted an additional sensitivity check to examine whether ZIP codes commonly associated with neighboring cities affected our results. As a hypothetical test, we excluded calls assigned to ZIP codes 94608, 94609, and 94618 while keeping the cleaned police stops dataset unchanged. This exclusion was not intended to classify all records in these ZIP codes as outside Berkeley.
+
+The exclusion removed 145 calls from the 2024–2025 dataset. After recalculating geographic call shares and year-to-year changes, the opposite-direction classifications remained unchanged across all 13 study areas. ZIP codes 94702, 94705, and 94720 continued to show changes in opposite directions between calls and stops.
+
+These results suggest that the identified opposite-direction patterns are robust to this particular exclusion. However, the sensitivity check does not resolve possible ZIP code assignment errors or the geographic differences between postal ZIP codes and Census ZCTAs.
+
 ## Limitations
 
 This analysis has several limitations.
 
-First, calls for service were grouped using ZIP codes recorded in the original dataset, while police stops were assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs) using geographic coordinates. ZIP codes and ZCTAs are not exactly the same, so these geographic comparisons are approximate.
+First, calls for service were grouped using ZIP codes recorded in the original dataset, while police stops were assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs) using geographic coordinates. ZIP codes and ZCTAs are not exactly the same, so these geographic comparisons are approximate. In addition, some calls retained in our dataset have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley. These records may reflect differences between postal and city boundaries or incorrect ZIP code assignments. Since we could not independently verify every call location, these geographic inconsistencies may affect our results.
 
 Second, the two datasets required different geographic cleaning methods. Calls lacked the coordinates needed for direct boundary verification, so potentially inconsistent or uncertain address records were excluded. Police stops could be checked using coordinates and the Berkeley city boundary. These exclusions improve consistency but may also remove some relevant records. The results therefore describe the included records rather than every police activity record associated with Berkeley.
 

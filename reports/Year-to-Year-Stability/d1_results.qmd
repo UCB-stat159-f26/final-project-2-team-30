@@ -63,15 +63,22 @@ ZIP code 94704 still ranked first, followed by 94703 and 94710. This ranking was
 
 These results suggest that our main finding about geographic stability does not depend on including officer-initiated calls. However, removing these records may still change the exact percentage of calls in each ZIP code.
 
+### Geographic ZIP Code Sensitivity Check
+
+We also conducted a sensitivity check to examine whether ZIP codes commonly associated with neighboring cities affected our main findings. As a hypothetical test, we excluded records assigned to ZIP codes 94608, 94609, and 94618. These ZIP codes were selected for sensitivity testing, not because all records associated with them were confirmed to be outside Berkeley.
+
+This exclusion removed 287 calls from the cleaned dataset across 2021–2025. After recalculating the annual geographic shares and rankings, ZIP codes 94704, 94703, and 94710 remained the top three areas in the same order for all five years.
+
+These results suggest that our main finding about geographic stability is robust to this particular exclusion. However, this check does not resolve possible ZIP code assignment errors within the retained records.
+
 ## Limitations
 
 This analysis has several limitations.
 
 First, we excluded records with missing or invalid geographic information, including records with nonempty NonBerkeley_Address fields and three Santa Rita Jail records. Some excluded records may have represented actual activity in Berkeley. These exclusions could affect the geographic shares if missing or uncertain locations were not distributed evenly across ZIP codes.
 
-Second, we relied on the ZIP codes recorded in the Calls for Service dataset rather than independently verifying every location with geographic coordinates. ZIP code areas may also differ in population and geographic size, so a higher share of calls does not necessarily mean a higher crime rate or greater public safety risk.
+Second, we relied on the ZIP codes recorded in the Calls for Service dataset rather than independently verifying every location with geographic coordinates. Some retained records have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley and their NonBerkeley_Address field is empty. This does not necessarily mean these calls occurred outside Berkeley, because postal ZIP codes do not always align with city boundaries. However, some records may contain incorrect ZIP code assignments, which could affect the geographic shares in our analysis. ZIP code areas also differ in population and geographic size, so a higher share of calls does not necessarily mean a higher crime rate or greater public safety risk.
 
 Third, although we checked that records were available throughout 2021 to 2025, we cannot confirm that every incident was recorded in the dataset. Changes in reporting practices may also affect comparisons across years.
 
 Finally, our analysis describes the geographic distribution of recorded calls for service. It does not explain why some areas have more calls or whether police resources are distributed appropriately.
-
