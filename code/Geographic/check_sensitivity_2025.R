@@ -5,6 +5,8 @@
 # Run from the project root:
 #   Rscript code/Geographic/check_sensitivity_2025.R
 
+source("code/Geographic/sensitivity_helpers.R")
+
 calls <- read.csv(
   "data/Year-to-Year-Stability/calls_clean_2021_2025.csv",
   colClasses = c(ZIP_Code = "character")
@@ -25,35 +27,6 @@ stopifnot(
   !anyNA(call_areas),
   !anyNA(stop_areas)
 )
-
-#' Calculate geographic concentration measures.
-#'
-#' @param areas ZIP or ZCTA codes for individual records.
-#' @return Top-three share (%) and Herfindahl index (HHI).
-concentration <- function(areas) {
-  shares <- sort(as.numeric(table(areas)) / length(areas),
-                 decreasing = TRUE)
-  c(top3_pct = 100 * sum(head(shares, 3)),
-    hhi = sum(shares^2))
-}
-
-#' Calculate geographic gaps for one sensitivity scenario.
-#'
-#' @param selected ZIP codes for calls retained in the scenario.
-#' @param stops ZCTA codes for 2025 stops.
-#' @return Area counts, shares, and percentage-point gaps.
-area_gaps <- function(selected, stops) {
-  areas <- sort(union(selected, stops))
-  result <- data.frame(
-    area = areas,
-    calls = as.integer(table(factor(selected, levels = areas))),
-    stops = as.integer(table(factor(stops, levels = areas)))
-  )
-  result$call_pct <- 100 * result$calls / length(selected)
-  result$stop_pct <- 100 * result$stops / length(stops)
-  result$gap_pp <- result$stop_pct - result$call_pct
-  result[order(-abs(result$gap_pp)), ]
-}
 
 # Exclusions are hypothetical sensitivity checks, not boundary filters.
 scenarios <- list(
