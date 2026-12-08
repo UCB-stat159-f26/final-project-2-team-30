@@ -5,17 +5,11 @@
 # Study area: Berkeley, California
 
 
-# --------------------------------------------------
 # Function 1: classify_day
-# --------------------------------------------------
-# Purpose:
-# Classify each date as a weekday or weekend.
-#
-# Input:
+# Purpose: Classify each date as a weekday or weekend.
+# Input: 
 # dates: A vector of Date objects.
-#
-# Output:
-# A character vector containing "Weekday" or "Weekend".
+# Output: A character vector containing "Weekday" or "Weekend".
 
 classify_day <- function(dates) {
 
@@ -26,19 +20,11 @@ classify_day <- function(dates) {
 }
 
 
-# --------------------------------------------------
 # Function 2: clean_calls
-# --------------------------------------------------
-# Purpose:
-# Clean calls for service data and extract temporal
-# variables for Berkeley during 2024-2025.
-#
-# Input:
+# Purpose: Clean calls for service data and extract temporal variables for Berkeley during 2024-2025.
+# Input: 
 # calls: A data frame containing raw call records.
-#
-# Output:
-# A cleaned data frame containing one row per call
-# with its ID, date, year, hour, day type and source.
+# Output: A cleaned data frame containing one row per call with its ID, date, year, hour, day type and source.
 
 clean_calls <- function(calls) {
 
@@ -66,19 +52,11 @@ clean_calls <- function(calls) {
 }
 
 
-# --------------------------------------------------
 # Function 3: clean_stops
-# --------------------------------------------------
-# Purpose:
-# Clean police stop data and remove repeated
-# person-level records belonging to the same stop.
-#
-# Input:
+# Purpose: Clean police stop data and remove repeated person-level records belonging to the same stop.
+# Input: 
 # stops: A data frame containing raw police stop records.
-#
-# Output:
-# A cleaned data frame containing one row per unique
-# stop with its ID, date, year, hour and day type.
+# Output: A cleaned data frame containing one row per unique stop with its ID, date, year, hour and day type.
 
 clean_stops <- function(stops) {
 
@@ -120,4 +98,47 @@ clean_stops <- function(stops) {
     rownames(cleaned) <- NULL
 
     return(cleaned)
+}
+
+
+# 4. Calculate average hourly counts
+# Purpose: Calculate average hourly event counts by year and day type.
+# Input: data, a cleaned data frame containing year, hour and day_type.
+# Output: A data frame containing event counts, calendar day counts and average hourly counts for each year and day type.
+
+calculate_hourly_average <- function(data) {
+
+    # Create all calendar dates in the study period.
+    dates <- seq(as.Date("2024-01-01"), as.Date("2025-12-31"), by = "day")
+
+    # Identify the year and day type of each calendar date.
+    calendar <- data.frame(date = dates, year = as.integer(format(dates, "%Y")), day_type = classify_day(dates))
+
+    # Count the number of calendar days by year and day type.
+    day_counts <- aggregate(date ~ year + day_type, data = calendar, FUN = length)
+
+    names(day_counts)[3] <- "n_days"
+
+    # Count events for every year, day type and hour.
+    hourly_counts <- as.data.frame(table(year = factor(data$year, levels = c(2024, 2025)), day_type = factor(data$day_type, levels = c("Weekday", "Weekend")), hour = factor(data$hour, levels = 0:23)))
+
+    names(hourly_counts)[4] <- "n_events"
+
+    # Convert factor variables to their appropriate types.
+    hourly_counts$year <- as.integer(as.character(hourly_counts$year))
+    hourly_counts$hour <- as.integer(as.character(hourly_counts$hour))
+    hourly_counts$day_type <- as.character(hourly_counts$day_type)
+
+    # Combine hourly event counts with calendar day counts.
+    hourly_summary <- merge(hourly_counts, day_counts, by = c("year", "day_type"))
+
+    # Calculate average events per calendar day for each hour.
+    hourly_summary$average_count <- hourly_summary$n_events / hourly_summary$n_days
+
+    # Sort results by year, day type and hour.
+    hourly_summary <- hourly_summary[order(hourly_summary$year, hourly_summary$day_type, hourly_summary$hour), ]
+
+    rownames(hourly_summary) <- NULL
+
+    return(hourly_summary)
 }
