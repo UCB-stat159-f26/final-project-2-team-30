@@ -4,7 +4,15 @@ Authors: Karen Liu Yau, Siyu Lin, Zhixin Xie, Peishan Zhou
 Course: STAT 159
 
 ## General Intro
-Given the Berkeley Police Transparency Hub datasets, our team mainly wants to investigate the **Time and Locations of Police Activity Recorded in Berkeley** based on the Calls for Service, Stop Data, and Crime Data chosen.
+Given the Berkeley Police Transparency Hub datasets, our team mainly wants to investigate the **Time and Locations of Police Activity Recorded in Berkeley** based on the Calls for Service, Stop Data, and Crime Data chosen. 
+
+This project investigates how recorded police activity in Berkeley varies across time, geographic areas, and incident categories using Calls for Service, Stop Data, and Crime Data (Arrests) from the Berkeley Police Transparency Hub.
+
+Our motivation is to understand what aggregate police activity totals reveal and what they may conceal. Areas with similar activity levels may have different category compositions, and patterns observed in calls for service may differ from those observed in police stops. We examine these differences through descriptive summaries, visualizations, and comparisons across geographic areas and study periods.
+
+Calls for service, police stops, and arrests represent different aspects of recorded police activity. They are analyzed within their available coverage and are not treated as interchangeable measures of crime or public demand. Our findings describe patterns and associations rather than establish causal explanations.
+
+The project combines data preparation, documented analysis code, saved figures and numerical results, and a Quarto website. Together, these components support a transparent and reproducible workflow.
 
 **Division of work:**
 We divided our research question into 4 parts: 
@@ -16,9 +24,12 @@ We divided our research question into 4 parts:
 Karen is ......
 
 Siyu is taking charge of Part C, which is mainly about the direction of incident categories. Siyu dived in to break it into the following questions: 
+
 - Which call categories make up a larger share of calls in high-volume areas than they do citywide?
 - Do areas with high shares of citywide calls for service remain prominent after the most common call category is excluded?
-- 
+- Which charge categories appear most frequently in arrest records, and how does their composition differ across arrest types?
+
+Compare call-category shares in high-volume areas with the citywide baseline, assess whether these areas remain prominent after excluding the most common call category, and examine charge composition across arrest types.
 
 Zhixin is ......
 
@@ -74,7 +85,7 @@ be interpreted as a measure of all crimes committed.
 | --- | --- | --- | --- |
 | A | Hourly patterns and weekday–weekend differences | Calls for Service; Stop Data | Parse timestamps, derive hours and day types, and define comparable study periods. |
 | B | Geographic concentration and differences in area shares | Calls for Service; Stop Data | Validate location fields, use consistent geographic units, and calculate area counts and shares. |
-| C | Call-category composition and charge composition across arrest types | Calls for Service; Arrests Data | Standardize selected fields, inspect duplicates and missing values, validate ZIP codes, and prepare charge categories. |
+| C | Call-category composition and charge composition across arrest types | Calls for Service; Crime Data (Arrests Data) | Standardize selected fields, inspect duplicates and missing values, validate ZIP codes, and prepare charge categories. |
 | D | Changes in geographic patterns across years | Calls for Service; Stop Data | Check annual coverage, select appropriate study periods, and harmonize geographic units. |
 
 The preparation methods for Parts A, B, and D will be updated as those
@@ -124,6 +135,106 @@ quarto render scripts/check_data.qmd
 
 
 ## Software Requirements
+
+The following versions were available in the DataHub environment used
+for Part C. These are recorded environment versions, not minimum
+supported versions.
+
+### Software
+
+| Software | Version | Purpose |
+| --- | --- | --- |
+| R | 4.4.2 | Data preparation and analysis |
+| Quarto | 1.10.18 | Render documents and build the website |
+| Git | 2.55.0 | Version control |
+| GNU Make | 4.3 | Workflow automation |
+| Conda | 26.3.2 | Environment management |
+
+### R Packages
+
+| Package | Version | Purpose |
+| --- | --- | --- |
+| dplyr | 1.2.1 | Data filtering, grouping, and summaries |
+| tidyr | 1.3.2 | Split charge descriptions and complete combinations |
+| ggplot2 | 4.0.3 | Generate figures |
+| knitr | 1.51 | Execute R code in Quarto documents |
+| rmarkdown | 2.31 | Support rendering of R-based Quarto documents |
+
 ### Render Completed Graphics
 
-## Team Contributions and Reflections
+## Installation
+
+Clone the repository and enter the project directory:
+
+```bash
+git clone https://github.com/UCB-stat159-f26/final-project-2-team-30.git
+cd final-project-2-team-30
+```
+
+R and Quarto must be installed and available in the terminal.
+Install the R packages required for Part C if they are not already available:
+
+```bash
+Rscript -e 'install.packages(c("dplyr", "tidyr", "ggplot2", "knitr", "rmarkdown"), repos = "https://cloud.r-project.org")'
+```
+
+This installs the currently available package versions. The versions
+used in our DataHub environment are recorded under Software Requirements.
+
+## Reproducing Part C
+
+Run all commands below from the repository root.
+
+### Prepare the Data
+
+The original Calls for Service and Arrests files must be present in
+`data/raw/`.
+
+```bash
+quarto render scripts/check_data.qmd
+```
+
+This creates:
+
+- `data/processed/calls_clean.csv`
+- `data/processed/arrests_clean.csv`
+- The rendered data inspection report.
+
+### Generate Figures and Tables
+
+Run the analysis scripts after preparing the data:
+
+```bash
+Rscript scripts/calls_categories.R
+Rscript scripts/still_highest.R
+Rscript scripts/most_frequent.R
+```
+
+These scripts analyze:
+
+1. Call-category composition in high-volume ZIP areas.
+2. Area shares and rankings before and after excluding the most common
+   call category.
+3. Recorded charges and their distributions across arrest types.
+
+Figures and numerical summaries are saved in `outputs/`.
+
+## Testing
+
+Automated function tests are being prepared. The test command and
+coverage description will be added once the tests have been implemented
+and verified.
+
+Running the analysis scripts checks whether the workflow executes,
+but does not replace automated tests of the underlying functions.
+
+## License
+
+Original project code is licensed under the [MIT License](LICENSE).
+
+Original report text, website content, and team-created figures are
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+unless otherwise noted.
+
+BPD datasets and third-party materials remain subject to their original
+terms and are excluded from these licenses.
