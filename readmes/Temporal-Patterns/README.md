@@ -211,10 +211,24 @@ The environment includes:
 - Quarto
 - GNU Make
 
-Create the environment using:
+Create or update the environment using the Makefile:
+
+```bash
+make -f makefiles/Temporal-Patterns/Makefile env
+```
+
+The Makefile creates the environment if it does not exist and updates it if it already exists.
+
+Alternatively, create the environment manually:
 
 ```bash
 conda env create -f environments/Temporal-Patterns/environment.yml
+```
+
+On Berkeley DataHub, initialize Conda for the current terminal session before activating the environment:
+
+```bash
+source /srv/conda/etc/profile.d/conda.sh
 ```
 
 Activate the environment:
@@ -223,22 +237,23 @@ Activate the environment:
 conda activate stat159-temporal-patterns
 ```
 
-If the environment already exists, it is not necessary to create it again.
-
 On Berkeley DataHub, unset inherited R environment variables to prevent conflicts with the Conda environment:
 
 ```bash
 unset R_HOME R_LIBS R_LIBS_USER R_LIBS_SITE
 ```
 
-Verify that the correct software is being used:
+Verify that the correct environment and software are being used:
 
 ```bash
+echo $CONDA_DEFAULT_ENV
 which Rscript
 Rscript --version
 which quarto
 quarto --version
 ```
+
+The active environment should be `stat159-temporal-patterns`, and both Rscript and Quarto should be located inside the Conda environment.
 
 ### 2. Validate and Clean the Data
 

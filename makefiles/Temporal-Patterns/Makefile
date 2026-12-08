@@ -6,16 +6,26 @@
 CODE = code/Temporal-Patterns
 TESTS = tests/Temporal-Patterns
 REPORTS = reports/Temporal-Patterns
+ENV_FILE = environments/Temporal-Patterns/environment.yml
+ENV_NAME = stat159-temporal-patterns
 
 # Automatically locate software executables in the active environment.
 RSCRIPT ?= $(shell command -v Rscript)
 QUARTO ?= $(shell command -v quarto)
 
 # Define targets that do not represent individual files.
-.PHONY: all validate clean-data test a1 a2 analysis figures reports
+.PHONY: all env validate clean-data test a1 a2 analysis figures reports
 
 # Reproduce the complete temporal analysis.
 all: reports
+
+# Create or update the reproducible Conda environment.
+env:
+	@if conda env list | grep -q '^$(ENV_NAME)[[:space:]]'; then \
+		conda env update -n $(ENV_NAME) -f $(ENV_FILE); \
+	else \
+		conda env create -f $(ENV_FILE); \
+	fi
 
 # Validate the original raw datasets.
 validate:
