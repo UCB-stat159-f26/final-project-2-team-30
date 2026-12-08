@@ -1,0 +1,219 @@
+---
+title: "A1: Weekday and Weekend Temporal Patterns"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+engine: knitr
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Research Question
+
+How do the hourly patterns of calls for service and police stops differ between weekdays and weekends in Berkeley, California, during 2024 and 2025? Which hours of the day show the largest differences?
+
+# Motivation
+
+Police activity may vary depending on the time of day and whether it is a weekday or weekend. People may have different schedules and activities during weekdays and weekends.
+
+The purpose of this analysis is to understand when calls for service and police stops occur more frequently and whether these temporal patterns are consistent across 2024 and 2025.
+
+# Data
+
+This analysis uses two datasets containing calls for service and police stop records in Berkeley, California.
+
+The study period is January 1, 2024, through December 31, 2025.
+
+The calls for service data were cleaned by converting UTC timestamps to Berkeley local time. The police stop data were cleaned by removing repeated person-level records belonging to the same police stop.
+
+Only records located in Berkeley during the study period were included in this analysis.
+
+Each event was classified by its year, hour of the day, and whether it occurred on a weekday or weekend.
+
+Weekdays are defined as Monday through Friday, while weekends are defined as Saturday and Sunday.
+
+# Methodology
+
+Since there are more weekdays than weekend days in a year, comparing total event counts directly would not provide a fair comparison.
+
+Instead, I calculated the average number of events occurring during each hour by dividing the total number of events during that hour by the number of calendar days in the corresponding year and day type.
+
+$$\text{Average hourly count} = \frac{\text{Number of events during the hour}} {\text{Number of calendar days}}$$
+
+The weekday and weekend difference was calculated as:
+
+$$D_h = \bar{Y}_{h,\text{weekday}} - \bar{Y}_{h,\text{weekend}}$$
+
+where $h$ represents the hour of the day.
+
+A positive difference indicates that more events occurred on weekdays on average, while a negative difference indicates that more events occurred on weekends.
+
+I used the absolute difference to identify the three hours with the largest differences for each year and event type.
+
+# Results
+
+## Load the Summary Data
+
+```{r}
+# Read the hourly and daily summary results generated
+# by the A1 analysis script.
+
+hourly <- read.csv("../../outcome/Temporal-Patterns/a1_hourly_summary.csv")
+
+daily <- read.csv("../../outcome/Temporal-Patterns/a1_daily_summary.csv")
+```
+
+## Average Daily Activity
+
+```{r}
+# Sort the daily results by event type, year and day type.
+
+daily <- daily[order(daily$event_type, daily$year, daily$day_type), ]
+
+# Display the average daily event counts.
+
+knitr::kable(daily, digits = 2, col.names = c("Year", "Day Type", "Event Type", "Average Daily Count"), caption = "Average daily activity by year and day type.")
+```
+
+The results show that both calls for service and police stops occurred more frequently on weekdays than weekends in both years.
+
+In 2024, there were approximately 173.19 calls for service per weekday compared to 153.22 per weekend day. In 2025, the averages decreased to 171.39 and 146.23, respectively.
+
+Police stops showed a similar pattern. In 2024, there were approximately 13.10 stops per weekday compared to 9.43 per weekend day. In 2025, the averages were 12.99 and 9.13, respectively.
+
+Although police stops occurred less frequently than calls for service, their proportional weekday and weekend differences were larger.
+
+## Hourly Patterns of Calls for Service
+
+```{r}
+#| label: fig-calls-hourly
+#| fig-cap: "Average hourly calls for service by year and day type."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../../figures/Temporal-Patterns/a1_calls_hourly.png")
+```
+
+The hourly patterns show that the differences between weekdays and weekends vary throughout the day.
+
+In 2024, the largest difference occurred at 12 PM, when there were approximately 10.68 calls per weekday compared to 7.31 calls per weekend day.
+
+In 2025, the largest difference occurred at 4 PM, with approximately 11.78 calls per weekday compared to 7.90 calls per weekend day.
+
+The results suggest that weekday and weekend differences in calls for service are especially noticeable during daytime hours.
+
+## Hourly Patterns of Police Stops
+
+```{r}
+#| label: fig-stops-hourly
+#| fig-cap: "Average hourly police stops by year and day type."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("../../figures/Temporal-Patterns/a1_stops_hourly.png")
+```
+
+Police stops also showed differences between weekdays and weekends.
+
+In 2024, the largest difference occurred at 12 PM, with approximately 0.89 stops per weekday compared to 0.29 stops per weekend day.
+
+In 2025, the largest difference occurred at 1 PM, with approximately 0.93 stops per weekday compared to 0.31 stops per weekend day.
+
+The largest differences in police stops were generally observed during the morning and around midday.
+
+## Hours with the Largest Differences
+
+```{r}
+# Separate weekday and weekend hourly averages.
+
+weekday <- hourly[hourly$day_type == "Weekday", c("year", "event_type", "hour", "average_count")]
+
+weekend <- hourly[hourly$day_type == "Weekend", c("year", "event_type", "hour", "average_count")]
+
+# Rename the average count columns.
+
+names(weekday)[4] <- "Weekday"
+names(weekend)[4] <- "Weekend"
+
+# Match weekday and weekend observations.
+
+differences <- merge(weekday, weekend, by = c("year", "event_type", "hour"))
+
+# Calculate signed and absolute differences.
+
+differences$difference <- differences$Weekday - differences$Weekend
+
+differences$absolute_difference <- abs(differences$difference)
+
+# Separate observations by year and event type.
+
+groups <- split(differences, list(differences$year, differences$event_type), drop = TRUE)
+
+# Function: select_top_hours
+# Purpose: Identify the three largest absolute hourly
+# differences within a group.
+# Input: A data frame containing hourly differences.
+# Output: Three rows with the largest absolute differences.
+# Ties are ordered by hour.
+
+select_top_hours <- function(group) {
+
+    group <- group[order(-group$absolute_difference, group$hour), ]
+
+    return(head(group, 3))
+}
+
+# Apply the function to each year and event type.
+
+top_differences <- do.call(rbind, lapply(groups, select_top_hours))
+
+rownames(top_differences) <- NULL
+
+# Convert numeric hours to a readable time format.
+
+top_differences$hour <- sprintf("%02d:00", top_differences$hour)
+
+# Display the three largest differences for each group.
+
+knitr::kable(top_differences, digits = 3, col.names = c("Year", "Event Type", "Hour", "Weekday", "Weekend", "Difference", "Absolute Difference"), caption = "Hours with the largest weekday and weekend differences.")
+```
+
+The results show that the largest differences for calls for service occurred at 12 PM in 2024 and 4 PM in 2025. For police stops, the largest differences occurred at 12 PM in 2024 and 1 PM in 2025.
+
+Although the exact hours changed between the two years, the largest differences were consistently observed during daytime hours.
+
+All three of the largest absolute differences within each year and event type were positive. This means that weekday activity was higher than weekend activity during these hours.
+
+# Discussion
+
+The findings show that temporal patterns differ between weekdays and weekends for both calls for service and police stops.
+
+One possible explanation is that weekday schedules, such as work, school, and commuting, may influence the number of people traveling and participating in daily activities. However, the datasets do not contain enough information to determine whether these factors caused the observed differences.
+
+The similar patterns across 2024 and 2025 suggest that the weekday and weekend differences were not limited to a single year.
+
+# Limitations
+
+This analysis is descriptive and does not establish causal relationships.
+
+Calls for service represent recorded incidents and do not necessarily represent all criminal activity. Police stops may also be influenced by enforcement practices and police staffing.
+
+Public holidays were classified according to their day of the week rather than as a separate category.
+
+The calculation assumes that the datasets provide complete coverage of the study period.
+
+The analysis also does not adjust for seasonal changes, special events, population differences, or changes in police staffing.
+
+# Conclusion
+
+Both calls for service and police stops occurred more frequently on weekdays than weekends in Berkeley during 2024 and 2025.
+
+The largest weekday and weekend differences generally occurred during the morning, midday, and afternoon.
+
+For calls for service, the largest differences occurred at 12 PM in 2024 and 4 PM in 2025. For police stops, the largest differences occurred at 12 PM in 2024 and 1 PM in 2025.
+
+Overall, the findings show a consistent pattern of higher weekday activity during the hours with the largest differences.
