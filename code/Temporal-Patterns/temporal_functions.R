@@ -1,6 +1,6 @@
 # STAT 159 Project 3
 # Section A: Temporal Patterns
-# Purpose: Reusable functions for cleaning temporal data.
+# Purpose: Reusable functions for cleaning and analyzing temporal data.
 # Study period: 2024-2025
 # Study area: Berkeley, California
 
@@ -10,7 +10,6 @@
 # Input: 
 # dates: A vector of Date objects.
 # Output: A character vector containing "Weekday" or "Weekend".
-
 classify_day <- function(dates) {
 
     # Sunday = 0 and Saturday = 6.
@@ -25,7 +24,6 @@ classify_day <- function(dates) {
 # Input: 
 # calls: A data frame containing raw call records.
 # Output: A cleaned data frame containing one row per call with its ID, date, year, hour, day type and source.
-
 clean_calls <- function(calls) {
 
     # Parse timestamps recorded in UTC.
@@ -57,7 +55,6 @@ clean_calls <- function(calls) {
 # Input: 
 # stops: A data frame containing raw police stop records.
 # Output: A cleaned data frame containing one row per unique stop with its ID, date, year, hour and day type.
-
 clean_stops <- function(stops) {
 
     # Convert stop dates to Date objects.
@@ -101,11 +98,10 @@ clean_stops <- function(stops) {
 }
 
 
-# 4. Calculate average hourly counts
+# Function 4: Calculate average hourly counts
 # Purpose: Calculate average hourly event counts by year and day type.
 # Input: data, a cleaned data frame containing year, hour and day_type.
 # Output: A data frame containing event counts, calendar day counts and average hourly counts for each year and day type.
-
 calculate_hourly_average <- function(data) {
 
     # Create all calendar dates in the study period.
@@ -141,4 +137,91 @@ calculate_hourly_average <- function(data) {
     rownames(hourly_summary) <- NULL
 
     return(hourly_summary)
+}
+
+# Function 5: calculate_hourly_proportions
+# Purpose: Calculate the proportion of events occurring during each hour.
+# Input:
+# data: A cleaned data frame containing year and hour columns.
+# event_type: A character string identifying the type of event.
+# Output: A data frame containing hourly event counts and proportions for each year.
+calculate_hourly_proportions <- function(data, event_type) {
+
+    stopifnot(all(c("year", "hour") %in% names(data)))
+    stopifnot(all(data$hour %in% 0:23))
+    stopifnot(all(data$year %in% c(2024, 2025)))
+
+    hourly_counts <- as.data.frame(table(year = factor(data$year, levels = c(2024, 2025)), hour = factor(data$hour, levels = 0:23)))
+
+    names(hourly_counts)[3] <- "n_events"
+
+    hourly_counts$year <- as.integer(as.character(hourly_counts$year))
+    hourly_counts$hour <- as.integer(as.character(hourly_counts$hour))
+
+    hourly_counts$total_events <- ave(hourly_counts$n_events, hourly_counts$year, FUN = sum)
+
+    stopifnot(all(hourly_counts$total_events > 0))
+
+    hourly_counts$proportion <- hourly_counts$n_events / hourly_counts$total_events
+
+    hourly_counts$percentage <- hourly_counts$proportion * 100
+
+    hourly_counts$event_type <- event_type
+
+    hourly_counts <- hourly_counts[order(hourly_counts$year, hourly_counts$hour), ]
+
+    rownames(hourly_counts) <- NULL
+
+    return(hourly_counts)
+}
+
+
+# Function 6: calculate_hhi
+# Purpose: Calculate the Herfindahl-Hirschman Index (HHI) to measure hourly concentration.
+# Input:
+# proportions: A vector of 24 hourly proportions.
+# Output: A concentration value between 1/24 and 1.
+calculate_hhi <- function(proportions) {
+
+    stopifnot(length(proportions) == 24)
+    stopifnot(all(is.finite(proportions)))
+    stopifnot(all(proportions >= 0))
+    stopifnot(abs(sum(proportions) - 1) < 1e-8)
+
+    hhi <- sum(proportions^2)
+
+    return(hhi)
+}
+
+
+# Function 7: summarize_hourly_concentration
+# Purpose: Summarize hourly concentration by year and event type.
+# Input:
+# data: A data frame containing hourly event counts and proportions.
+# Output: A data frame containing HHI, peak hours, peak percentages and top four hour percentages.
+summarize_hourly_concentration <- function(data) {
+
+    groups <- split(data, list(data$year, data$event_type), drop = TRUE)
+
+    # Calculate concentration statistics for one group.
+    summarize_group <- function(group) {
+        
+        hhi <- calculate_hhi(group$proportion)
+
+        peak_hours <- group$hour[group$proportion == max(group$proportion)]
+
+        peak_percentage <- max(group$percentage)
+
+        top_four_percentage <- sum(head(sort(group$percentage, decreasing = TRUE), 4))
+
+        result <- data.frame(year = group$year[1], event_type = group$event_type[1], hhi = hhi, peak_hour = paste(peak_hours, collapse = ", "), peak_percentage = peak_percentage, top_four_percentage = top_four_percentage)
+
+        return(result)
+    }
+
+    summary <- do.call(rbind, lapply(groups, summarize_group))
+
+    rownames(summary) <- NULL
+
+    return(summary)
 }
