@@ -1,0 +1,16 @@
+# STAT 159 Project 3
+# Section A: Temporal Patterns
+# Software environment for reproducing the analysis,
+# visualizations, unit tests, and Quarto reports.
+
+name: stat159-temporal-patterns
+
+channels:
+  - conda-forge
+
+dependencies:
+  - r-base=4.4.2
+  - r-knitr
+  - r-rmarkdown
+  - quarto
+  - make
