@@ -235,7 +235,6 @@ This creates:
 
 - `data/processed/calls_clean.csv`
 - `data/processed/arrests_clean.csv`
-- The rendered data inspection report.
 
 ### Generate Figures and Tables
 
@@ -258,13 +257,18 @@ Figures and numerical summaries are saved in `outputs/`.
 
 ## Testing
 
-Automated function tests are being prepared. The test command and
-coverage description will be added once the tests have been implemented
-and verified.
+The three test scripts use base R assertions (stopifnot())
+to check category shares, area comparisons, and arrest-charge
+calculations using small datasets.
 
-Running the analysis scripts checks whether the workflow executes,
-but does not replace automated tests of the underlying functions.
+The Part C workflow was successfully executed with make all,
+and all three test scripts passed.
 
+Run the tests from the repository root:
+
+```bash
+make test
+```
 ## License
 
 Original project code is licensed under the [MIT License](LICENSE).
