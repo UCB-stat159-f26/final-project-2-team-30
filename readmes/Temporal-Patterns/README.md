@@ -184,6 +184,7 @@ Between 2024 and 2025, the HHI for calls for service increased slightly from 0.0
 - We assume that records sharing the same LEA_Record_ID represent the same police stop.
 - We assume that the data collection and reporting practices are sufficiently comparable between 2024 and 2025.
 - We treat each calendar day equally when calculating average hourly and daily event counts.
+- Both cleaned datasets contain recorded events on all 731 calendar days in the study period, including 366 days in 2024 and 365 days in 2025. However, this does not guarantee that every individual event was recorded.
 
 ## Repository Structure
 

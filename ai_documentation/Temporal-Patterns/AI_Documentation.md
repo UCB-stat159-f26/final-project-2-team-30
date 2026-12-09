@@ -28,7 +28,7 @@ Example prompts included:
 - "Guide me to finish this project 3."
 - "Check if this is correct for me."
 - "Check both A1 and A2 outcomes"
-- "Guidde me to fix these changes."
+- "Guide me to fix these changes."
 
 ## Human Verification
 
