@@ -1,0 +1,9 @@
+"year","day_type","event_type","average_daily_count"
+2024,"Weekday","Calls for Service",173.19465648855
+2025,"Weekday","Calls for Service",171.390804597701
+2024,"Weekend","Calls for Service",153.221153846154
+2025,"Weekend","Calls for Service",146.230769230769
+2024,"Weekday","Police Stops",13.0954198473282
+2025,"Weekday","Police Stops",12.992337164751
+2024,"Weekend","Police Stops",9.43269230769231
+2025,"Weekend","Police Stops",9.125
