@@ -1,5 +1,5 @@
 # Load the calculation functions.
-source("scripts/analysis_functions.R")
+source("code/Category/analysis_functions.R")
 
 # Before exclusion:
 # 94704 has 3 records; 94703 has 2; 94710 has 1.
