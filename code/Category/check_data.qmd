@@ -8,16 +8,16 @@ engine: knitr
 ---
 
 ## Load the Data
-
 ```{r}
-# Read the original file and preserve its column names.
+# Read the original Calls data.
 calls <- read.csv(
-  "../data/raw/callsforservice_pst_15-19.csv",
+  "../../data/Category/raw/callsforservice_pst_15-19.csv",
   check.names = FALSE
 )
 
+# Read the original Arrests data.
 arrests <- read.csv(
-  "../data/raw/Arrests_Log.csv",
+  "../../data/Category/raw/Arrests_Log.csv",
   check.names = FALSE,
   colClasses = "character",
   stringsAsFactors = FALSE
@@ -193,18 +193,18 @@ arrests_unique <- arrests[!duplicated(arrests), ]
 ```
 
 ```{r}
-# Save the prepared data for the following analysis and further visualizations.
+# Save the cleaned calls dataset.
 write.csv(
   calls_clean,
-  "../data/processed/calls_clean.csv",
+  "../../data/Category/processed/calls_clean.csv",
   row.names = FALSE,
   na = ""
 )
 
-# Save standardized arrest records for later charge classification.
+# Save the cleaned crime dataset.
 write.csv(
   arrests_clean,
-  "../data/processed/arrests_clean.csv",
+  "../../data/Category/processed/arrests_clean.csv",
   row.names = FALSE,
   na = ""
 )
