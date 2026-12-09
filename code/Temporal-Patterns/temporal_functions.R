@@ -179,8 +179,8 @@ calculate_hourly_proportions <- function(data, event_type) {
 # Function 6: calculate_hhi
 # Purpose: Calculate the Herfindahl-Hirschman Index (HHI) to measure hourly concentration.
 # Input:
-# proportions: A vector of 24 hourly proportions.
-# Output: A concentration value between 1/24 and 1.
+# proportions: A numeric vector of 24 nonnegative hourly proportions that sum to 1.
+# Output: A numeric concentration value between 1/24 and 1.
 calculate_hhi <- function(proportions) {
 
     stopifnot(length(proportions) == 24)
@@ -203,7 +203,10 @@ summarize_hourly_concentration <- function(data) {
 
     groups <- split(data, list(data$year, data$event_type), drop = TRUE)
 
-    # Calculate concentration statistics for one group.
+    # Purpose: Calculate concentration statistics for one year and event type.
+    # Input: A data frame containing year, event type, hour, proportion and percentage.
+    # Output: A one-row data frame containing HHI, peak hours, peak percentage
+    # and the combined percentage of the four busiest hours.
     summarize_group <- function(group) {
         
         hhi <- calculate_hhi(group$proportion)
