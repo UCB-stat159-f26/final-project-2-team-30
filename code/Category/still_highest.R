@@ -7,7 +7,7 @@ library(ggplot2)
 
 # Preserve identifiers and ZIP codes as character values.
 calls_clean <- read.csv(
-	"data/processed/calls_clean.csv",
+	"data/Category/processed/calls_clean.csv",
     colClasses = "character",
     na.strings = "",
     stringsAsFactors = FALSE
@@ -123,7 +123,7 @@ q2_results |>
 
 # Save the figure and numerical results in outputs.
 ggsave(
-	"outputs/q2_area_shares_before_after.png",
+	"outcome/Category/q2_area_shares_before_after.png",
     plot = q2_plot,
     width = 10,
     height = 7,
@@ -132,6 +132,6 @@ ggsave(
 
 write.csv(
     q2_results,
-    "outputs/q2_area_comparison.csv",
+    "outcome/Category/q2_area_comparison.csv",
     row.names = FALSE
 )
