@@ -1,5 +1,5 @@
 # Load the calculation functions.
-source("scripts/analysis_functions.R")
+source("code/Category/analysis_functions.R")
 
 # Record 1 repeats Theft, so it has only two distinct charges.
 # Record 2 has three distinct charges.
