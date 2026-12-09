@@ -201,6 +201,8 @@ All files specific to Part A are organized into Temporal-Patterns subdirectories
 | `environments/Temporal-Patterns/` | Conda environment specification |
 | `makefiles/Temporal-Patterns/` | Automated reproduction workflow |
 | `readmes/Temporal-Patterns/` | Documentation for Part A |
+| `ai_documentation/Temporal-Patterns/` | AI usage documentation for Part A |
+| `licenses/Temporal-Patterns/` | Licensing information for Part A |
 
 ## Reusable Functions
 
@@ -381,3 +383,21 @@ This command automatically:
 The Makefile automatically locates Rscript and Quarto from the active software environment and executes the workflow in the required dependency order.
 
 The complete workflow was successfully tested using the stat159-temporal-patterns Conda environment.
+
+## License
+
+The original code developed for Section A is licensed under the
+BSD 3-Clause License. The original reports, documentation, and
+visualizations are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+The original datasets remain subject to the licensing conditions
+of their original providers.
+
+See [License](../../licenses/Temporal-Patterns/LICENSE.md)
+for more information.
+
+## AI Documentation
+
+See [AI Documentation](../../ai_documentation/Temporal-Patterns/AI_Documentation.md)
+for information about how AI was used during this project.
