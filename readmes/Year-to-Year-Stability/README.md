@@ -365,11 +365,20 @@ This command automatically:
 2. Cleans the Police Stops dataset.
 3. Runs the D1 and D2 analyses.
 4. Generates the three figures.
-5. Renders both Quarto reports to HTML.
-6. Runs the automated function tests.
+5. Runs the D1 and D2 geographic ZIP code sensitivity checks.
+6. Renders both Quarto reports to HTML.
+7. Runs the automated function tests.
 
 The Makefile uses the `stat159-year-to-year-stability` Conda
 environment and runs all steps in the required order.
 
 The complete Makefile workflow was successfully tested with
 the existing Conda environment.
+
+## Personal Reflection
+
+While working on Part D, one of the biggest challenges for me was deciding how to clean the Calls for Service data. At first, I thought filtering records by City and NonBerkeley_Address would be enough to identify Berkeley calls. However, my teammate later noticed that some ZIP codes in our results were commonly associated with neighboring cities. This made me question whether our filtering decisions were completely reliable. I realized that even when the code runs successfully and the results look reasonable, there may still be problems with the underlying data.
+
+Instead of immediately removing those ZIP codes to make our results look more consistent with Berkeley's geographic boundaries, I decided to investigate the issue further. We conducted additional sensitivity checks by excluding selected ZIP codes and comparing the results with our original analysis. Although the main findings in D1 and D2 remained unchanged, I understood that this did not necessarily mean every geographic assignment was correct. This experience taught me that data cleaning involves making judgments, and those decisions should be clearly explained rather than hidden.
+
+Another important thing I learned was the value of reproducibility. By organizing reusable R functions, automated tests, a Conda environment, and a Makefile, I was able to reproduce the analysis from the original data. In future projects, I would like to investigate potential data inconsistencies earlier instead of only checking whether my final results are correct. I also learned that discussing unexpected findings with teammates can reveal problems that I might not notice when working on my own.
