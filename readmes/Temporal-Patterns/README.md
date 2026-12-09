@@ -8,6 +8,8 @@ We use Berkeley Police Department Calls for Service and Police Stops datasets to
 
 The analysis uses cleaned datasets, reusable R functions, automated tests, visualizations, and Quarto reports.
 
+Understanding when police activity occurs can help us better understand how recorded police activity varies throughout the day and across different days of the week. We are also interested in whether these temporal patterns remained consistent between 2024 and 2025.
+
 ## Research Questions
 
 ### A1: Weekday and Weekend Temporal Patterns
@@ -27,6 +29,11 @@ We calculate hourly proportions, the Herfindahl-Hirschman Index (HHI), peak hour
 We use two Berkeley Police Department datasets stored in the shared `data/raw/` directory.
 
 The original datasets are preserved without modification. Separate cleaned datasets are generated for the temporal analysis.
+
+The original datasets are publicly available through the Berkeley Police Transparency Hub:
+
+- [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats)
+- [Police Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data)
 
 ### Calls for Service (2024-2025)
 
@@ -149,6 +156,15 @@ The peak hours remain consistent between 2024 and 2025. Calls for service peak a
 
 All four HHI values are relatively close to the uniform distribution benchmark of 1/24, suggesting that activity is not extremely concentrated within a small number of hours.
 
+Between 2024 and 2025, the HHI for calls for service increased slightly from 0.04719 to 0.04760, while the HHI for police stops decreased slightly from 0.04947 to 0.04885. These small changes suggest that the overall hourly concentration of recorded police activity remained relatively stable across the two years.
+
+| Event Type | Year | Peak-Hour Percentage | Top Four Hours Percentage |
+|---|---:|---:|---:|
+| Calls for Service | 2024 | 6.14% | 23.68% |
+| Calls for Service | 2025 | 6.50% | 24.49% |
+| Police Stops | 2024 | 6.84% | 24.16% |
+| Police Stops | 2025 | 6.36% | 24.08% |
+
 ## Limitations
 
 - The analysis only covers Berkeley during 2024 and 2025.
@@ -157,6 +173,14 @@ All four HHI values are relatively close to the uniform distribution benchmark o
 - Weekday and weekend classifications are based on the calendar day and do not separately account for holidays.
 - The analysis is descriptive and does not establish causal relationships.
 - The analysis uses the recorded stop dates and times as local calendar information.
+
+## Assumptions
+
+- We assume that the recorded dates and times accurately represent when calls for service and police stops occurred.
+- We assume that the recorded city information correctly identifies events occurring in Berkeley.
+- We assume that records sharing the same LEA_Record_ID represent the same police stop.
+- We assume that the data collection and reporting practices are sufficiently comparable between 2024 and 2025.
+- We treat each calendar day equally when calculating average hourly and daily event counts.
 
 ## Repository Structure
 
