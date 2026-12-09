@@ -1,5 +1,5 @@
 ---
-title: 'A1: Weekday and Weekend Temporal Patterns'
+title: "A1: Weekday and Weekend Temporal Patterns"
 format:
   html:
     toc: true
@@ -10,17 +10,6 @@ execute:
   echo: true
   warning: false
   message: false
-jupyter:
-  jupytext:
-    text_representation:
-      extension: .qmd
-      format_name: quarto
-      format_version: '1.0'
-      jupytext_version: 1.19.5
-  kernelspec:
-    display_name: Python (wordcount-env)
-    language: python
-    name: wordcount-env
 ---
 
 # Research Question
