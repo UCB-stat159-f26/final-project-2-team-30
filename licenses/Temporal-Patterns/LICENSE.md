@@ -2,9 +2,9 @@
 
 ## Section A: Temporal Patterns
 
-STAT 159 Project 3  
-Author: Karen Liu Yau  
-Copyright © 2026
+- STAT 159 Project 3
+- Author: Karen Liu Yau
+- Copyright © 2026 Karen Liu Yau
 
 ## Code
 
