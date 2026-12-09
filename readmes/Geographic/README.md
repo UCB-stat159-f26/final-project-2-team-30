@@ -63,6 +63,10 @@ readmes/Geographic/
 
 ai documentation/Geographic/
 └── ai_documentation.txt
+
+licenses/
+└── Geographic/
+    └── LICENSE.md
 ```
 
 ### Code
