@@ -7,7 +7,7 @@ library(ggplot2)
 
 # Preserve identifiers and ZIP codes as character values.
 calls_clean <- read.csv(
-	"data/processed/calls_clean.csv",
+	"data/Category/processed/calls_clean.csv",
     colClasses = "character",
     na.strings = "",
     stringsAsFactors = FALSE
@@ -130,11 +130,11 @@ call_categories_in_high_volume <- ggplot(
 call_categories_in_high_volume
 
 # Create the output directory if needed.
-dir.create("outputs", showWarnings = FALSE)
+dir.create("outcome/Category", showWarnings = FALSE)
 
 # Save the stacked bar chart as a high-resolution PNG.
 ggsave(
-	filename = "outputs/q1_category_composition.png",
+	filename = "outcome/Category/q1_category_composition.png",
     plot = call_categories_in_high_volume,
     width = 14,
     height = 9,
