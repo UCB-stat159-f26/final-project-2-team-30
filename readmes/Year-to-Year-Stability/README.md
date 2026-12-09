@@ -148,6 +148,10 @@ ai_documentation/                          # Documentation of AI assistance
 └── Year-to-Year-Stability/
     └── AI_Documentation.md               # AI usage, example prompts, and verification
 
+licenses/                                 # Licensing information
+└── Year-to-Year-Stability/
+    └── LICENSE.md                       # Part D code, reports, and data license terms
+
 ```
 
 The cleaning scripts prepare the datasets, while the D1 and D2
@@ -374,6 +378,18 @@ environment and runs all steps in the required order.
 
 The complete Makefile workflow was successfully tested with
 the existing Conda environment.
+
+## License
+
+The licensing conditions for Part D are documented in [LICENSE.md](../../licenses/Year-to-Year-Stability/LICENSE.md).
+
+The proposed licenses are:
+
+- **MIT License:** Original R scripts, reusable functions, tests, and Makefile.
+- **CC BY 4.0:** Original written reports, README documentation, and visualizations.
+- **Third-Party Data:** Berkeley Police Department datasets and externally sourced geographic materials remain subject to their original providers' terms.
+
+These licensing conditions apply only to the original materials created for Part D and are subject to confirmation by the relevant contributors.
 
 ## Personal Reflection
 
