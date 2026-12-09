@@ -14,13 +14,13 @@ Understanding when police activity occurs can help us better understand how reco
 
 ### A1: Weekday and Weekend Temporal Patterns
 
-How do the hourly patterns of calls for service and police stops differ between weekdays and weekends in 2024 and 2025?
+How do the hourly patterns of calls for service and police stops differ between weekdays and weekends in Berkeley, California, during 2024 and 2025? Which hours of the day show the largest differences?
 
 We calculate average hourly event counts per calendar day and compare the temporal patterns across day types and years.
 
 ### A2: Hourly Concentration of Police Activity
 
-How concentrated are calls for service and police stops across the 24 hours of the day, and how does this concentration differ between 2024 and 2025?
+Are police stops more concentrated during certain hours of the day than calls for service in Berkeley, California, during 2024 and 2025? How does the hourly concentration of each event type change between the two years?
 
 We calculate hourly proportions, the Herfindahl-Hirschman Index (HHI), peak hours, peak-hour percentages, and the combined percentage of events occurring during the four hours with the highest activity.
 
@@ -54,6 +54,8 @@ The following cleaning procedures are applied:
 7. Verify that incident identifiers are nonmissing, nonempty, and unique.
 
 The final cleaned dataset contains 121,253 calls for service.
+
+The calls for service dataset includes both requests for service and officer-initiated activity. Therefore, these records should not be interpreted as only requests made by the public.
 
 ### Police Stops (2024-2025)
 
@@ -137,7 +139,7 @@ Average daily calls for service and police stops are higher on weekdays than on 
 | Calls for Service | 2024 | 173.19 | 153.22 |
 | Calls for Service | 2025 | 171.39 | 146.23 |
 | Police Stops | 2024 | 13.10 | 9.43 |
-| Police Stops | 2025 | 12.99 | 9.13 |
+| Police Stops | 2025 | 12.99 | 9.12 |
 
 Average daily activity is also slightly lower in 2025 than in 2024 for both event types and day types.
 
@@ -173,6 +175,7 @@ Between 2024 and 2025, the HHI for calls for service increased slightly from 0.0
 - Weekday and weekend classifications are based on the calendar day and do not separately account for holidays.
 - The analysis is descriptive and does not establish causal relationships.
 - The analysis uses the recorded stop dates and times as local calendar information.
+- Calls for service include officer-initiated activity and should not be interpreted exclusively as public requests for police assistance.
 
 ## Assumptions
 

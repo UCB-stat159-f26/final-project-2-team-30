@@ -1,5 +1,5 @@
 ---
-title: "A1: Weekday and Weekend Temporal Patterns"
+title: 'A1: Weekday and Weekend Temporal Patterns'
 format:
   html:
     toc: true
@@ -10,6 +10,17 @@ execute:
   echo: true
   warning: false
   message: false
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (wordcount-env)
+    language: python
+    name: wordcount-env
 ---
 
 # Research Question
@@ -25,6 +36,8 @@ The purpose of this analysis is to understand when calls for service and police 
 # Data
 
 This analysis uses two datasets containing calls for service and police stop records in Berkeley, California.
+
+The calls for service dataset includes both requests for service and officer-initiated activity. Therefore, calls for service should not be interpreted as only requests made by the public.
 
 The study period is January 1, 2024, through December 31, 2025.
 
@@ -79,11 +92,11 @@ daily <- daily[order(daily$event_type, daily$year, daily$day_type), ]
 knitr::kable(daily, digits = 2, col.names = c("Year", "Day Type", "Event Type", "Average Daily Count"), caption = "Average daily activity by year and day type.")
 ```
 
-The results show that both calls for service and police stops occurred more frequently on weekdays than weekends in both years.
+The results show that both calls for service and police stops had higher average daily counts on weekdays than on weekends in both years.
 
 In 2024, there were approximately 173.19 calls for service per weekday compared to 153.22 per weekend day. In 2025, the averages decreased to 171.39 and 146.23, respectively.
 
-Police stops showed a similar pattern. In 2024, there were approximately 13.10 stops per weekday compared to 9.43 per weekend day. In 2025, the averages were 12.99 and 9.13, respectively.
+Police stops showed a similar pattern. In 2024, there were approximately 13.10 stops per weekday compared to 9.43 per weekend day. In 2025, the averages were 12.99 and 9.12, respectively.
 
 Although police stops occurred less frequently than calls for service, their proportional weekday and weekend differences were larger.
 
