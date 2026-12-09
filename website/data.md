@@ -1,5 +1,3 @@
-# Data Overview
-
 ---
 title: Data Overview
 ---
