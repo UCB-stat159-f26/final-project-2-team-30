@@ -7,15 +7,17 @@
 
 # Function 1: classify_day
 # Purpose: Classify each date as a weekday or weekend.
-# Input: 
+# Input:
 # dates: A vector of Date objects.
-# Output: A character vector containing "Weekday" or "Weekend".
+# Output: A character vector containing "Weekday" or "Weekend",
+# with missing dates preserved as NA.
 classify_day <- function(dates) {
 
     # Sunday = 0 and Saturday = 6.
     day_number <- as.POSIXlt(dates)$wday
 
-    ifelse(day_number %in% c(0, 6), "Weekend", "Weekday")
+    # Classify valid dates and preserve missing values.
+    ifelse(is.na(day_number), NA_character_, ifelse(day_number %in% c(0, 6), "Weekend", "Weekday"))
 }
 
 
