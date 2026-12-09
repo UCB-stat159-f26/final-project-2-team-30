@@ -226,6 +226,12 @@ More details and example prompts are recorded in:
 
 `ai documentation/Geographic/ai_documentation.txt`
 
+## License
+
+The original code and documentation for the Geographic Distribution analysis (B1 and B2) are licensed under the MIT License. See `licenses/Geographic/LICENSE.md` for details.
+
+Third-party datasets, geographic boundary files, and contributions from other team members are not covered by this license and remain subject to their own applicable terms.
+
 ## Personal Reflections
 
 One of the biggest challenges in this project was realizing that my original data filtering method was not accurate enough. At first, I used 2024 because it was a complete year in the dataset, and the cleaned data could also be shared with my teammate. I had already finished the 2024 analysis, including data cleaning, calculations, and figures. However, when I reviewed my results, I noticed that the graphs included more ZIP codes than I expected for Berkeley. I looked up some of these ZIP codes and found that they were commonly associated with neighboring cities. This made me realize that filtering the data by the recorded city alone did not necessarily mean that every location was within Berkeley.
