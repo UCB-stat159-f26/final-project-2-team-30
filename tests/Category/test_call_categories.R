@@ -1,5 +1,5 @@
 # Load the calculation functions.
-source("scripts/analysis_functions.R")
+source("code/Category/analysis_functions.R")
 
 # ZIP 94704: Traffic=2, Noise=1.
 # ZIP 94703: Noise=1.
