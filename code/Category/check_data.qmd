@@ -1,0 +1,211 @@
+---
+title: "Data Inspection"
+author: "Siyu Lin"
+format:
+  html:
+    toc: true
+engine: knitr
+---
+
+## Load the Data
+```{r}
+# Read the original Calls data.
+calls <- read.csv(
+  "../../data/Category/raw/callsforservice_pst_15-19.csv",
+  check.names = FALSE
+)
+
+# Read the original Arrests data.
+arrests <- read.csv(
+  "../../data/Category/raw/Arrests_Log.csv",
+  check.names = FALSE,
+  colClasses = "character",
+  stringsAsFactors = FALSE
+)
+```
+
+## Inspect Calls for Service
+
+```{r}
+# Inspect dimensions, variable names, example records, and data types.
+
+# calls dataset
+dim(calls)
+names(calls)
+head(calls, 3)
+str(calls)
+
+# arrest dataset
+dim(arrests)
+names(arrests)
+str(arrests)
+```
+
+```{r}
+# Extract the calendar date as recorded in the original timestamp.
+# This preserves its displayed local date without changing time zones.
+
+call_dates <- as.Date(
+  substr(calls[["CreateDatetime"]], 1, 10),
+  format = "%Y-%m-%d"
+)
+
+# Extract the date as displayed in the original dataset.
+arrest_dates <- as.Date(
+  substr(arrests[["Date_and_Time"]], 1, 10),
+  format = "%Y/%m/%d"
+)
+
+```
+
+```{r}
+# Count missing or unparseable dates.
+sum(is.na(call_dates))
+sum(is.na(arrest_dates))
+```
+
+```{r}
+# Use tables to show the NA values in date columns for each dataset
+table(calls[["CreateDatetime"]][is.na(call_dates)])
+table(arrests[["Date_and_Time"]][is.na(arrest_dates)])
+```
+
+```{r}
+# Display the earliest and latest valid dates.
+range(call_dates, na.rm = TRUE)
+
+# Count records by year and month to check temporal coverage.
+table(format(call_dates, "%Y"))
+table(format(call_dates, "%Y-%m"))
+
+# Check for original timestamps that couldn't be included.
+table(arrests[["Date_and_Time"]][is.na(arrest_dates)])
+
+# Display the date range and record counts by year and month.
+range(arrest_dates, na.rm = TRUE)
+table(format(arrest_dates, "%Y"))
+table(format(arrest_dates, "%Y-%m"))
+```
+
+
+## Check and Remove Duplicates (Just leave one record for each duplicated records).
+```{r}
+# Calls records.
+# Count and remove duplicate Calls records.
+sum(duplicated(calls))
+calls_unique <- calls[!duplicated(calls), ]
+```
+
+```{r}
+# Arrests dataset.
+# Count and remove exact duplicate rows.
+sum(duplicated(arrests))
+arrests_unique <- arrests[!duplicated(arrests), ]
+```
+
+
+# Form the Cleaned Dataframes for Calls Records and Arrested Records
+```{r}
+# Select the variables needed for the three research questions.
+calls_clean <- data.frame(
+    # Use trimws R function to delete the spaces before and after the column names.
+    incident_id = trimws(as.character(calls[["Incident Number"]])),
+    date = as.Date(
+    substr(calls[["CreateDatetime"]], 1, 10),
+    format = "%Y-%m-%d"
+  ),
+  category = trimws(as.character(calls[["Call Type"]])),
+  source = trimws(as.character(calls[["Source"]])),
+  city = toupper(trimws(as.character(calls[["City"]]))),
+  zip_code = trimws(as.character(calls[["ZIP Code"]])),
+  stringsAsFactors = FALSE
+)
+
+arrests_clean <- data.frame(
+  arrest_id = trimws(arrests_unique[["Arrest_Number"]]),
+  case_id = trimws(arrests_unique[["Case_Number"]]),
+  timestamp_original = trimws(arrests_unique[["Date_and_Time"]]),
+  arrest_type = trimws(arrests_unique[["Arrest_Type"]]),
+  statute = trimws(arrests_unique[["Statute"]]),
+  charge_description = trimws(arrests_unique[["Statute_Description"]]),
+  statute_type = trimws(arrests_unique[["Statute_Type"]]),
+  stringsAsFactors = FALSE
+)
+```
+
+```{r}
+# Change the blank values in text_columns into missing values.
+text_columns <- c(
+  "incident_id", "category", "source", "city", "zip_code"
+)
+# Iterate the calls_clean's columns to convert the empty values into NA.
+for (column in text_columns) {
+  calls_clean[[column]][calls_clean[[column]] == ""] <- NA_character_
+}
+
+# # Iterate the arrests_clean's columns to convert the empty values into NA
+for (column in names(arrests_clean)) {
+  arrests_clean[[column]][
+    !is.na(arrests_clean[[column]]) & arrests_clean[[column]] == ""
+  ] <- NA_character_
+}
+
+# Add Calls dataset the column "year".
+calls_clean$year <- as.integer(format(calls_clean$date, "%Y"))
+
+# Add Arrests dataset the columns "date" and "year".
+arrests_clean$date <- as.Date(
+  substr(arrests_clean$timestamp_original, 1, 10),
+  format = "%Y/%m/%d"
+)
+
+arrests_clean$year <- as.integer(format(arrests_clean$date, "%Y"))
+```
+
+
+## Check the Prepared Data
+```{r}
+# Inspect missing values.
+colSums(is.na(calls_clean))
+colSums(is.na(arrests_clean))
+
+# Preview the prepared data.
+head(calls_clean)
+head(arrests_clean)
+```
+
+```{r}
+# Check Calls geographic data and sources.
+sort(table(calls_clean$city), decreasing = TRUE)
+sort(table(calls_clean$zip_code), decreasing = TRUE)
+sort(table(calls_clean$source), decreasing = TRUE)
+
+# Check Arrests types.
+sort(table(arrests_clean$arrest_type), decreasing = TRUE)
+```
+
+```{r}
+# Count exact duplicate rows.
+sum(duplicated(arrests))
+
+# Keep one copy of each exact row.
+arrests_unique <- arrests[!duplicated(arrests), ]
+```
+
+```{r}
+# Save the cleaned calls dataset.
+write.csv(
+  calls_clean,
+  "../../data/Category/processed/calls_clean.csv",
+  row.names = FALSE,
+  na = ""
+)
+
+# Save the cleaned crime dataset.
+write.csv(
+  arrests_clean,
+  "../../data/Category/processed/arrests_clean.csv",
+  row.names = FALSE,
+  na = ""
+)
+```
