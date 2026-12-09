@@ -29,7 +29,7 @@ Original written materials and visualizations created for Part D are licensed un
 This includes original materials in:
 
 - `reports/Year-to-Year-Stability/`
-- `figures/Year-to-Year-Stability/`
+- `outcome/Year-to-Year-Stability/`
 - `readmes/Year-to-Year-Stability/`
 
 Under CC BY 4.0, others may share and adapt these materials, provided they give appropriate credit, provide a link to the license, and indicate whether changes were made.

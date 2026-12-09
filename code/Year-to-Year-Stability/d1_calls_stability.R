@@ -106,7 +106,7 @@ library(ggplot2)
 
 # Create output directory
 dir.create(
-  "figures/Year-to-Year-Stability",
+  "outcome/Year-to-Year-Stability",
   recursive = TRUE,
   showWarnings = FALSE
 )
@@ -141,7 +141,7 @@ p1 <- ggplot(
 
 # Save figure
 ggsave(
-  "figures/Year-to-Year-Stability/d1_top3_share.png",
+  "outcome/Year-to-Year-Stability/d1_top3_share.png",
   plot = p1,
   width = 9,
   height = 5,
@@ -180,7 +180,7 @@ p2 <- ggplot(
 
 # Save heatmap
 ggsave(
-  "figures/Year-to-Year-Stability/d1_zip_heatmap.png",
+  "outcome/Year-to-Year-Stability/d1_zip_heatmap.png",
   plot = p2,
   width = 9,
   height = 6,

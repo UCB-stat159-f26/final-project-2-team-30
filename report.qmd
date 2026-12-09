@@ -1,0 +1,653 @@
+---
+title: "Berkeley Police Activity: Final Report"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+engine: knitr
+execute:
+  warning: false
+  message: false
+---
+
+
+# Part A: Temporal Patterns
+
+## A1: Weekday and Weekend Patterns
+
+### Research Question
+
+How do the hourly patterns of calls for service and police stops differ between weekdays and weekends in Berkeley, California, during 2024 and 2025? Which hours of the day show the largest differences?
+
+### Motivation
+
+Police activity may vary depending on the time of day and whether it is a weekday or weekend. People may have different schedules and activities during weekdays and weekends.
+
+The purpose of this analysis is to understand when calls for service and police stops occur more frequently and whether these temporal patterns are consistent across 2024 and 2025.
+
+### Data
+
+This analysis uses two datasets containing calls for service and police stop records in Berkeley, California.
+
+The calls for service dataset includes both requests for service and officer-initiated activity. Therefore, calls for service should not be interpreted as only requests made by the public.
+
+The study period is January 1, 2024, through December 31, 2025.
+
+The calls for service data were cleaned by converting UTC timestamps to Berkeley local time. The police stop data were cleaned by removing repeated person-level records belonging to the same police stop.
+
+Only records located in Berkeley during the study period were included in this analysis.
+
+Each event was classified by its year, hour of the day, and whether it occurred on a weekday or weekend.
+
+Weekdays are defined as Monday through Friday, while weekends are defined as Saturday and Sunday.
+
+### Methodology
+
+Since there are more weekdays than weekend days in a year, comparing total event counts directly would not provide a fair comparison.
+
+Instead, I calculated the average number of events occurring during each hour by dividing the total number of events during that hour by the number of calendar days in the corresponding year and day type.
+
+$$\text{Average hourly count} = \frac{\text{Number of events during the hour}} {\text{Number of calendar days}}$$
+
+The weekday and weekend difference was calculated as:
+
+$$D_h = \bar{Y}_{h,\text{weekday}} - \bar{Y}_{h,\text{weekend}}$$
+
+where $h$ represents the hour of the day.
+
+A positive difference indicates that more events occurred on weekdays on average, while a negative difference indicates that more events occurred on weekends.
+
+I used the absolute difference to identify the three hours with the largest differences for each year and event type.
+
+### Results
+
+#### Load the Summary Data
+
+```{r}
+# Read the hourly and daily summary results generated
+# by the A1 analysis script.
+
+hourly <- read.csv("outcome/Temporal-Patterns/a1_hourly_summary.csv")
+
+daily <- read.csv("outcome/Temporal-Patterns/a1_daily_summary.csv")
+```
+
+#### Average Daily Activity
+
+```{r}
+# Sort the daily results by event type, year and day type.
+
+daily <- daily[order(daily$event_type, daily$year, daily$day_type), ]
+
+# Display the average daily event counts.
+
+knitr::kable(daily, digits = 2, col.names = c("Year", "Day Type", "Event Type", "Average Daily Count"), caption = "Average daily activity by year and day type.")
+```
+
+The results show that both calls for service and police stops had higher average daily counts on weekdays than on weekends in both years.
+
+In 2024, there were approximately 173.19 calls for service per weekday compared to 153.22 per weekend day. In 2025, the averages decreased to 171.39 and 146.23, respectively.
+
+Police stops showed a similar pattern. In 2024, there were approximately 13.10 stops per weekday compared to 9.43 per weekend day. In 2025, the averages were 12.99 and 9.12, respectively.
+
+Although police stops occurred less frequently than calls for service, their proportional weekday and weekend differences were larger.
+
+#### Hourly Patterns of Calls for Service
+
+```{r}
+#| label: fig-calls-hourly
+#| fig-cap: "Average hourly calls for service by year and day type."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("outcome/Temporal-Patterns/a1_calls_hourly.png")
+```
+
+The hourly patterns show that the differences between weekdays and weekends vary throughout the day.
+
+In 2024, the largest difference occurred at 12 PM, when there were approximately 10.68 calls per weekday compared to 7.31 calls per weekend day.
+
+In 2025, the largest difference occurred at 4 PM, with approximately 11.78 calls per weekday compared to 7.90 calls per weekend day.
+
+The results suggest that weekday and weekend differences in calls for service are especially noticeable during daytime hours.
+
+#### Hourly Patterns of Police Stops
+
+```{r}
+#| label: fig-stops-hourly
+#| fig-cap: "Average hourly police stops by year and day type."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("outcome/Temporal-Patterns/a1_stops_hourly.png")
+```
+
+Police stops also showed differences between weekdays and weekends.
+
+In 2024, the largest difference occurred at 12 PM, with approximately 0.89 stops per weekday compared to 0.29 stops per weekend day.
+
+In 2025, the largest difference occurred at 1 PM, with approximately 0.93 stops per weekday compared to 0.31 stops per weekend day.
+
+The largest differences in police stops were generally observed during the morning and around midday.
+
+#### Hours with the Largest Differences
+
+```{r}
+# Separate weekday and weekend hourly averages.
+
+weekday <- hourly[hourly$day_type == "Weekday", c("year", "event_type", "hour", "average_count")]
+
+weekend <- hourly[hourly$day_type == "Weekend", c("year", "event_type", "hour", "average_count")]
+
+# Rename the average count columns.
+
+names(weekday)[4] <- "Weekday"
+names(weekend)[4] <- "Weekend"
+
+# Match weekday and weekend observations.
+
+differences <- merge(weekday, weekend, by = c("year", "event_type", "hour"))
+
+# Calculate signed and absolute differences.
+
+differences$difference <- differences$Weekday - differences$Weekend
+
+differences$absolute_difference <- abs(differences$difference)
+
+# Separate observations by year and event type.
+
+groups <- split(differences, list(differences$year, differences$event_type), drop = TRUE)
+
+# Function: select_top_hours
+# Purpose: Identify the three largest absolute hourly
+# differences within a group.
+# Input: A data frame containing hourly differences.
+# Output: Three rows with the largest absolute differences.
+# Ties are ordered by hour.
+
+select_top_hours <- function(group) {
+
+    group <- group[order(-group$absolute_difference, group$hour), ]
+
+    return(head(group, 3))
+}
+
+# Apply the function to each year and event type.
+
+top_differences <- do.call(rbind, lapply(groups, select_top_hours))
+
+rownames(top_differences) <- NULL
+
+# Convert numeric hours to a readable time format.
+
+top_differences$hour <- sprintf("%02d:00", top_differences$hour)
+
+# Display the three largest differences for each group.
+
+knitr::kable(top_differences, digits = 3, col.names = c("Year", "Event Type", "Hour", "Weekday", "Weekend", "Difference", "Absolute Difference"), caption = "Hours with the largest weekday and weekend differences.")
+```
+
+The results show that the largest differences for calls for service occurred at 12 PM in 2024 and 4 PM in 2025. For police stops, the largest differences occurred at 12 PM in 2024 and 1 PM in 2025.
+
+Although the exact hours changed between the two years, the largest differences were consistently observed during daytime hours.
+
+All three of the largest absolute differences within each year and event type were positive. This means that weekday activity was higher than weekend activity during these hours.
+
+### Discussion
+
+The findings show that temporal patterns differ between weekdays and weekends for both calls for service and police stops.
+
+One possible explanation is that weekday schedules, such as work, school, and commuting, may influence the number of people traveling and participating in daily activities. However, the datasets do not contain enough information to determine whether these factors caused the observed differences.
+
+The similar patterns across 2024 and 2025 suggest that the weekday and weekend differences were not limited to a single year.
+
+### Limitations
+
+This analysis is descriptive and does not establish causal relationships.
+
+Calls for service represent recorded incidents and do not necessarily represent all criminal activity. Police stops may also be influenced by enforcement practices and police staffing.
+
+Public holidays were classified according to their day of the week rather than as a separate category.
+
+The calculation assumes that the datasets provide complete coverage of the study period.
+
+The analysis also does not adjust for seasonal changes, special events, population differences, or changes in police staffing.
+
+### Conclusion
+
+Both calls for service and police stops occurred more frequently on weekdays than weekends in Berkeley during 2024 and 2025.
+
+The largest weekday and weekend differences generally occurred during the morning, midday, and afternoon.
+
+For calls for service, the largest differences occurred at 12 PM in 2024 and 4 PM in 2025. For police stops, the largest differences occurred at 12 PM in 2024 and 1 PM in 2025.
+
+Overall, the findings show a consistent pattern of higher weekday activity during the hours with the largest differences.
+
+## A2: Hourly Concentration
+
+### Research Question
+
+Are police stops more concentrated during certain hours of the day than calls for service in Berkeley, California, during 2024 and 2025? How does the hourly concentration of each event type change between the two years?
+
+### Motivation
+
+Calls for service and police stops may follow different patterns throughout the day. Calls for service include recorded requests for service and officer-initiated activity, while police stops may also be influenced by police enforcement practices. Therefore, neither dataset should be interpreted as a direct measure of crime or public demand alone.
+
+The purpose of this analysis is to compare the hourly distribution of these two types of events, determine whether one is more concentrated during certain hours of the day, and examine whether their hourly concentration changed between 2024 and 2025.
+
+### Data
+
+This analysis uses the same cleaned calls for service and police stop datasets as the A1 analysis.
+
+The study area is Berkeley, California, and the study period is January 1, 2024, through December 31, 2025.
+
+Calls for service timestamps were converted from UTC to Berkeley local time. Repeated person-level police stop records were removed so that each unique police stop was counted only once.
+
+Each event was classified by its year and hour of the day.
+
+### Methodology
+
+#### Hourly Proportions
+
+Since the total number of calls for service is much larger than the total number of police stops, comparing raw event counts would not provide a fair comparison of their hourly distributions.
+
+Instead, I calculated the proportion of annual events occurring during each hour.
+
+$$p_h = \frac{n_h}{N}$$
+
+where:
+
+- $p_h$ is the proportion of events occurring during hour $h$.
+- $n_h$ is the number of events occurring during hour $h$.
+- $N$ is the total number of events in the corresponding year.
+
+If events were distributed equally across all 24 hours, each hour would contain approximately 4.17% of the annual events.
+
+#### Herfindahl-Hirschman Index
+
+I used the Herfindahl-Hirschman Index (HHI) to measure how concentrated events were across the 24 hours of the day.
+
+$$HHI = \sum_{h=0}^{23} p_h^2$$
+
+The minimum possible HHI occurs when events are distributed equally across all 24 hours.
+
+$$HHI_{\min} = \frac{1}{24} \approx 0.04167$$
+
+The maximum possible HHI is 1, which occurs when all events are concentrated in a single hour.
+
+A higher HHI indicates greater hourly concentration, while a lower HHI indicates a more even distribution throughout the day.
+
+#### Additional Measurements
+
+In addition to HHI, I identified:
+
+- The hour with the highest percentage of annual events.
+- The percentage of annual events during the busiest hour.
+- The combined percentage of annual events during the four busiest hours.
+
+These measurements provide additional information about when events are concentrated.
+
+### Results
+
+#### Load the Summary Data
+
+```{r}
+# Read the hourly proportions and concentration
+# results generated by the A2 analysis script.
+
+hourly <- read.csv("outcome/Temporal-Patterns/a2_hourly_proportions.csv")
+
+concentration <- read.csv("outcome/Temporal-Patterns/a2_concentration_summary.csv")
+```
+
+#### Validate Hourly Proportions
+
+```{r}
+# Calculate the sum of hourly proportions for each
+# year and event type.
+
+proportion_totals <- aggregate(proportion ~ year + event_type, data = hourly, FUN = sum)
+
+# Verify that each group has a total proportion of 1.
+
+stopifnot(all(abs(proportion_totals$proportion - 1) < 1e-8))
+
+# Display the validation results.
+
+knitr::kable(proportion_totals, digits = 4, col.names = c("Year", "Event Type", "Total Proportion"), caption = "Validation of annual hourly proportions.")
+```
+
+The hourly proportions sum to 1 for each year and event type. This confirms that the hourly proportions represent the full distribution of recorded events within each group.
+
+#### Hourly Distribution of Events
+
+```{r}
+#| label: fig-hourly-proportions
+#| fig-cap: "Hourly distribution of calls for service and police stops in Berkeley during 2024 and 2025."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("outcome/Temporal-Patterns/a2_hourly_proportions.png")
+```
+
+The hourly distributions show that both calls for service and police stops occurred less frequently during the early morning hours.
+
+Activity increased during the morning and remained relatively high throughout the afternoon.
+
+Calls for service reached their highest hourly percentage at 4 PM in both 2024 and 2025.
+
+Police stops reached their highest hourly percentage at 1 PM in both years.
+
+The hourly distribution of police stops also showed more noticeable fluctuations throughout the day.
+
+Although the two event types followed similar overall patterns, their busiest hours were different.
+
+#### Comparison of Hourly Concentration
+
+```{r}
+#| label: fig-hhi-comparison
+#| fig-cap: "Comparison of hourly concentration using the Herfindahl-Hirschman Index."
+#| echo: false
+#| out-width: "100%"
+
+knitr::include_graphics("outcome/Temporal-Patterns/a2_hhi_comparison.png")
+```
+
+In 2024, the HHI for calls for service was approximately 0.04719, while the HHI for police stops was 0.04947.
+
+In 2025, the HHI for calls for service was approximately 0.04760, while the HHI for police stops was 0.04885.
+
+Police stops had a higher HHI than calls for service in both years.
+
+This indicates that police stops were slightly more concentrated during certain hours of the day.
+
+However, all four HHI values were relatively close to the minimum possible value of 0.04167.
+
+Therefore, neither event type showed extreme hourly concentration.
+
+#### Summary of Concentration Measurements
+
+```{r}
+# Select the concentration measurements for display.
+
+summary_table <- concentration[, c("year", "event_type", "hhi", "peak_hour", "peak_percentage", "top_four_percentage")]
+
+# Display the concentration summary.
+
+knitr::kable(summary_table, digits = 5, col.names = c("Year", "Event Type", "HHI", "Peak Hour (24-hour clock)", "Peak Hour (%)", "Top Four Hours (%)"), caption = "Hourly concentration measurements by year and event type.")
+```
+
+In 2024, approximately 6.14% of calls for service occurred during their busiest hour, while approximately 6.84% of police stops occurred during their busiest hour.
+
+In 2025, these percentages were approximately 6.50% for calls for service and 6.36% for police stops.
+
+The four busiest hours accounted for approximately 24% of annual events for both event types.
+
+Although police stops had a higher HHI in both years, they did not always have a higher peak-hour percentage or top-four-hour percentage.
+
+This shows that different concentration measurements capture different characteristics of the hourly distribution.
+
+HHI considers the distribution across all 24 hours, rather than only the busiest hours.
+
+### Discussion
+
+The results show that police stops were slightly more concentrated across hours of the day than calls for service in both 2024 and 2025, based on the HHI.
+
+One possible explanation is that police stops may depend on police staffing, enforcement schedules, traffic patterns, and other daily activities.
+
+Calls for service may follow a different pattern because they include incidents and requests occurring throughout the day.
+
+However, the available data do not allow me to determine whether these factors caused the observed differences.
+
+The results also show that the difference in HHI between the two event types became smaller in 2025.
+
+Although the concentration measurements changed slightly between years, the busiest hour for each event type remained the same.
+
+### Limitations
+
+This analysis is descriptive and does not establish causal relationships.
+
+The HHI measures the concentration of events across hours but does not explain why events occur more frequently during certain hours.
+
+The analysis does not adjust for police staffing, traffic volume, population changes, seasonal patterns, or special events.
+
+The calculation assumes that the datasets provide complete coverage of the study period.
+
+Calls for service do not necessarily represent all criminal activity, and police stops may be influenced by enforcement practices.
+
+No statistical significance test was conducted. Therefore, the observed differences should be interpreted as descriptive findings.
+
+### Conclusion
+
+Police stops had a slightly higher hourly concentration than calls for service in Berkeley during both 2024 and 2025, based on the HHI.
+
+Calls for service reached their highest hourly percentage at 4 PM, while police stops reached their highest hourly percentage at 1 PM in both years.
+
+However, the HHI values for both event types were relatively close to the minimum possible value.
+
+Overall, police stops were slightly more concentrated across hours of the day, but both event types showed similar general temporal patterns.
+
+# Part B: Geographic Distribution
+
+## Data and Approach
+
+For this part, we studied the geographic distribution of calls for service and police stops in Berkeley in 2025. We wanted to understand whether calls or stops were more concentrated in certain areas, and which areas had the largest differences between their shares of calls and stops.
+
+We used cleaned data containing 59,369 calls for service and 4,310 unique police stops, covering 13 area codes. For calls, we selected Berkeley records with valid ZIP codes and excluded flagged non-Berkeley addresses. For stops, we counted each stop ID once, filtered locations using the Berkeley city boundary, and assigned each stop to a 2020 Census ZIP Code Tabulation Area (ZCTA).
+
+We calculated the percentage of total calls and stops in each area. We then created two visualizations to compare geographic concentration and the differences between call and stop shares.
+
+## B1. Geographic Concentration
+
+**Are calls for service more geographically concentrated than police stops?**
+
+![Cumulative share of 2025 calls and police stops, with areas ranked separately from highest to lowest count.](outcome/Geographic/concentration_2025.png)
+
+The figure shows the cumulative percentages of calls and stops as areas are added from highest to lowest count. Each group of areas is ranked separately.
+
+We found that police stops were more geographically concentrated than calls for service. The top three areas accounted for 69.70% of stops, compared with 63.37% of calls. For stops, the top three areas were 94704, 94710, and 94702. For calls, they were 94704, 94703, and 94710.
+
+Area 94704 had the largest number of both calls and stops. Overall, the results suggest that stops were more concentrated in a few areas, while calls were more spread across the included areas.
+
+## B2. Differences Between Call and Stop Shares
+
+**Which areas show the largest differences between their shares of citywide calls for service and police stops?**
+
+![Difference between stop share and call share in 2025, measured in percentage points.](outcome/Geographic/area_gaps_2025.png)
+
+For each area, we calculated its percentage of total calls and total stops. We then subtracted the call percentage from the stop percentage. A positive gap means the area had a larger share of stops, while a negative gap means it had a larger share of calls.
+
+Area 94704 had the largest positive gap. It accounted for 31.44% of stops but only 25.87% of calls, giving a difference of +5.57 percentage points.
+
+Area 94703 had the largest negative gap. It accounted for 20.80% of calls and 16.26% of stops, giving a difference of −4.53 percentage points.
+
+Other areas with relatively large gaps included 94702, 94705, and 94720. These results show that the geographic distribution of stops did not always match the distribution of calls for service.
+
+## Sensitivity Analysis
+
+While checking the cleaned Calls data, we noticed that some records had ZIP codes usually associated with neighboring cities, even though their recorded city was Berkeley. For example, one call at 1200 Haskell Street was recorded with ZIP code 94608.
+
+Instead of changing the original data, we conducted a sensitivity analysis to see whether excluding some of these ZIP codes would change our results.
+
+We compared three scenarios:
+
+| Scenario | Calls Top 3 Share | Stops Top 3 Share |
+|---|---:|---:|
+| Original data | 63.37% | 69.70% |
+| Exclude 94608, 94609, and 94618 | 63.44% | 69.70% |
+| Also exclude 94706 | 64.00% | 69.70% |
+
+For Part 1, police stops remained more concentrated than calls in all three scenarios. The HHI results also supported this finding. The Stops HHI was approximately 0.2044, while the Calls HHI ranged from 0.1757 to 0.1791.
+
+For Part 2, the five areas with the largest absolute gaps remained the same. However, 94702 and 94705 switched positions in the most restrictive scenario. Areas 94704 and 94703 continued to have the largest positive and negative gaps.
+
+These results suggest that our main findings are reasonably stable under the tested ZIP code exclusions.
+
+## Limitations and Conclusion
+
+One limitation is that calls and stops use different geographic information. Calls are grouped by recorded postal ZIP codes, while stops are assigned to Census ZCTAs using coordinates. ZIP codes and ZCTAs do not always have exactly the same boundaries, so our comparison is approximate.
+
+Also, we used the recorded city and address flags to filter calls rather than checking every call against the Berkeley city boundary. Some ZIP codes may be incorrectly recorded, and we cannot confirm the exact location of every call. The sensitivity scenarios are hypothetical checks, not evidence that all excluded calls occurred outside Berkeley.
+
+Overall, our analysis found that police stops were more geographically concentrated than calls for service in 2025. We also found noticeable differences between the geographic shares of calls and stops, especially in areas 94704 and 94703. Although the ZIP code inconsistencies are a limitation, our main findings remained similar in the sensitivity analysis.
+
+# Part C: Incident Categories
+
+*This section will be added by the Part C contributor.*
+
+# Part D: Year-to-Year Stability
+
+## D1: Geographic Stability
+
+### Research Question
+
+This section examines whether the geographic distribution of calls for service remained stable in Berkeley from 2021 to 2025.
+
+Our research question is:
+
+**Which areas consistently account for a large share of calls for service across complete years?**
+
+We focus on the annual share of calls for service in each ZIP code to identify areas that consistently account for a large proportion of citywide records.
+
+### Data and Methods
+
+We used the Berkeley Police Department's Calls for Service dataset to examine geographic patterns from 2021 to 2025. The original dataset contains 351,184 records, including information about incident dates, ZIP codes, and call sources.
+
+First, we converted the recorded timestamps from UTC to Berkeley local time. We kept records from 2021 through 2025 with City recorded as Berkeley and valid five-digit ZIP codes. After these basic filters, 306,590 records remained.
+
+We then applied additional geographic cleaning rules. We excluded 1,847 records with nonempty NonBerkeley_Address fields because their geographic assignments were potentially inconsistent or uncertain. This included 20 records with possible Berkeley addresses but uncertain ZIP assignments. We also excluded three records associated with Santa Rita Jail, located outside Berkeley. The final cleaned dataset contained 304,740 records. These steps are implemented in `code/Year-to-Year-Stability/clean_calls.R`.
+
+Next, we grouped the records by year and ZIP code. For each year, we calculated the percentage of calls belonging to each ZIP code by dividing the number of calls in that ZIP code by the total number of retained calls in the same year.
+
+Finally, we ranked ZIP codes by their annual shares and identified the three areas with the highest shares each year. We compared these rankings across five years to examine whether the geographic concentration of calls for service remained stable.
+
+### Results
+
+Our analysis shows that the geographic distribution of calls for service remained relatively stable from 2021 to 2025. The same three ZIP codes consistently accounted for the largest shares of calls each year.
+
+ZIP code 94704 ranked first in all five years, with an average annual share of 25.96%. ZIP code 94703 ranked second, with an average share of 20.16%, followed by 94710 with 17.37%.
+
+| ZIP Code | Years in Top 3 | Average Annual Share |
+|----------|----------------|----------------------|
+| 94704 | 5 | 25.96% |
+| 94703 | 5 | 20.16% |
+| 94710 | 5 | 17.37% |
+
+#### Annual Changes in the Top Three ZIP Codes
+
+The following line chart shows how the annual shares changed between 2021 and 2025.
+
+![Annual shares of calls for service for the top three ZIP codes](outcome/Year-to-Year-Stability/d1_top3_share.png)
+
+Although the percentages changed slightly across years, the ranking of the three ZIP codes remained the same. This suggests that the geographic concentration of recorded calls was relatively stable during the study period.
+
+#### Geographic Distribution Across All ZIP Codes
+
+The following heatmap compares the annual shares of calls for service across all 13 ZIP codes.
+
+![Annual geographic distribution of calls for service](outcome/Year-to-Year-Stability/d1_zip_heatmap.png)
+
+The heatmap shows that 94704, 94703, and 94710 consistently accounted for large shares of calls. Most other ZIP codes had smaller shares throughout the five-year period.
+
+### Sensitivity Analysis
+
+To check whether our findings depend on officer-initiated calls, we repeated the analysis after excluding records classified as "Officer Initiated."
+
+Excluding officer-initiated records reduced the annual number of calls, but the three highest-ranked ZIP codes remained the same across all five years.
+
+ZIP code 94704 still ranked first, followed by 94703 and 94710. This ranking was consistent across all five years.
+
+These results suggest that our main finding about geographic stability does not depend on including officer-initiated calls. However, removing these records may still change the exact percentage of calls in each ZIP code.
+
+#### Geographic ZIP Code Sensitivity Check
+
+We also conducted a sensitivity check to examine whether ZIP codes commonly associated with neighboring cities affected our main findings. As a hypothetical test, we excluded records assigned to ZIP codes 94608, 94609, and 94618. These ZIP codes were selected for sensitivity testing, not because all records associated with them were confirmed to be outside Berkeley.
+
+This exclusion removed 287 calls from the cleaned dataset across 2021–2025. After recalculating the annual geographic shares and rankings, ZIP codes 94704, 94703, and 94710 remained the top three areas in the same order for all five years.
+
+These results suggest that our main finding about geographic stability is robust to this particular exclusion. However, this check does not resolve possible ZIP code assignment errors within the retained records.
+
+### Limitations
+
+This analysis has several limitations.
+
+First, we excluded records with missing or invalid geographic information, including records with nonempty NonBerkeley_Address fields and three Santa Rita Jail records. Some excluded records may have represented actual activity in Berkeley. These exclusions could affect the geographic shares if missing or uncertain locations were not distributed evenly across ZIP codes.
+
+Second, we relied on the ZIP codes recorded in the Calls for Service dataset rather than independently verifying every location with geographic coordinates. Some retained records have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley and their NonBerkeley_Address field is empty. This does not necessarily mean these calls occurred outside Berkeley, because postal ZIP codes do not always align with city boundaries. However, some records may contain incorrect ZIP code assignments, which could affect the geographic shares in our analysis. ZIP code areas also differ in population and geographic size, so a higher share of calls does not necessarily mean a higher crime rate or greater public safety risk.
+
+Third, although we checked that records were available throughout 2021 to 2025, we cannot confirm that every incident was recorded in the dataset. Changes in reporting practices may also affect comparisons across years.
+
+Finally, our analysis describes the geographic distribution of recorded calls for service. It does not explain why some areas have more calls or whether police resources are distributed appropriately.
+
+## D2: Changes in Calls and Stops
+
+### Research Question
+
+How did the geographic distributions of calls for service and police stops change between 2024 and 2025, and which areas showed changes in opposite directions?
+
+This analysis compares the geographic distribution of calls for service and police stops in Berkeley across 2024 and 2025. Rather than focusing only on the total number of records, we examine how each area's share of recorded activity changed between the two years. We also identify areas where the share of calls for service increased while the share of police stops decreased, or vice versa.
+
+### Data and Methods
+
+#### Data Sources and Geographic Matching
+
+We used two Berkeley Police Department datasets: Calls for Service and Police Stops. Our analysis compares geographic distributions in 2024 and 2025 using separately cleaned datasets.
+
+For calls for service, we converted UTC timestamps to Berkeley local time and retained records from 2021 through 2025 with City recorded as Berkeley and valid five-digit ZIP codes. We excluded 1,847 records with nonempty NonBerkeley_Address fields because their geographic assignments were potentially inconsistent or uncertain. We also excluded three records associated with Santa Rita Jail, which is located outside Berkeley. The resulting cleaned Calls dataset contains 304,740 records across 2021–2025.
+
+For police stops, we used the cleaned dataset prepared by the geographic distribution team. Stops were restricted to records identified as Berkeley, checked against the Berkeley city boundary using geographic coordinates, and assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs). Duplicate stop IDs and records that did not meet the geographic matching requirements were excluded.
+
+The final D2 analysis includes 60,642 calls and 4,362 stops in 2024, and 59,369 calls and 4,310 stops in 2025. We used the union of geographic areas represented in the cleaned Calls and Stops datasets, resulting in 13 study areas. Areas with no records in a dataset were assigned zero counts.
+
+#### Annual Shares and Changes
+
+For each year, we calculated the number of calls for service and police stops in each geographic area. We then divided each area's count by the total number of records across the 13 study areas in that year to calculate its annual share.
+
+We calculated the change in each area's share by subtracting its 2024 share from its 2025 share. These changes are measured in percentage points (pp), not percent changes.
+
+Finally, we identified areas with opposite-direction changes. An area was classified as having opposite-direction changes if its share of calls increased while its share of stops decreased, or if its share of calls decreased while its share of stops increased.
+
+### Results
+
+#### Geographic Changes in Calls and Stops
+
+The geographic distributions of calls for service and police stops changed between 2024 and 2025. The scatter plot below compares the percentage-point changes in each area's share of calls and stops across the 13 study areas.
+
+![Changes in geographic shares of calls for service and police stops from 2024 to 2025.](outcome/Year-to-Year-Stability/d2_share_changes.png){#fig-d2-changes width="85%"}
+
+Each point represents one geographic area. The horizontal axis shows the change in its share of calls for service, while the vertical axis shows the change in its share of police stops. Red points indicate areas where the two shares changed in opposite directions, while blue points indicate areas without opposite-direction changes.
+
+#### Key Findings
+
+Three of the 13 study areas showed opposite-direction changes between 2024 and 2025: 94702, 94705, and 94720. These areas experienced increases in one measure's geographic share and decreases in the other.
+
+Area 94702 showed an increase of 0.367 percentage points in its share of calls for service, while its share of police stops decreased by 2.042 percentage points. Area 94705 showed a similar pattern, with call share increasing by 0.124 percentage points and stop share decreasing by 0.728 percentage points.
+
+Area 94720 showed the reverse pattern. Its call share decreased slightly by 0.008 percentage points, while its stop share increased by 0.334 percentage points.
+
+In contrast, area 94704 experienced increases in both measures. Its share of calls increased by 0.357 percentage points, while its share of stops increased by 5.029 percentage points. This was the largest increase in stop share among the 13 study areas.
+
+Overall, the results indicate that changes in the geographic distributions of calls for service and police stops were not always aligned. However, opposite-direction changes were limited to three areas after applying the revised geographic cleaning rules.
+
+### Sensitivity Analysis
+
+#### Geographic ZIP Code Sensitivity Check
+
+We conducted an additional sensitivity check to examine whether ZIP codes commonly associated with neighboring cities affected our results. As a hypothetical test, we excluded calls assigned to ZIP codes 94608, 94609, and 94618 while keeping the cleaned police stops dataset unchanged. This exclusion was not intended to classify all records in these ZIP codes as outside Berkeley.
+
+The exclusion removed 145 calls from the 2024–2025 dataset. After recalculating geographic call shares and year-to-year changes, the opposite-direction classifications remained unchanged across all 13 study areas. ZIP codes 94702, 94705, and 94720 continued to show changes in opposite directions between calls and stops.
+
+These results suggest that the identified opposite-direction patterns are robust to this particular exclusion. However, the sensitivity check does not resolve possible ZIP code assignment errors or the geographic differences between postal ZIP codes and Census ZCTAs.
+
+### Limitations
+
+This analysis has several limitations.
+
+First, calls for service were grouped using ZIP codes recorded in the original dataset, while police stops were assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs) using geographic coordinates. ZIP codes and ZCTAs are not exactly the same, so these geographic comparisons are approximate. In addition, some calls retained in our dataset have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley. These records may reflect differences between postal and city boundaries or incorrect ZIP code assignments. Since we could not independently verify every call location, these geographic inconsistencies may affect our results.
+
+Second, the two datasets required different geographic cleaning methods. Calls lacked the coordinates needed for direct boundary verification, so potentially inconsistent or uncertain address records were excluded. Police stops could be checked using coordinates and the Berkeley city boundary. These exclusions improve consistency but may also remove some relevant records. The results therefore describe the included records rather than every police activity record associated with Berkeley.
+
+Third, the analysis covers only 2024 and 2025. Differences in geographic shares may reflect changes in recorded activity, reporting practices, or other unobserved factors.
+
+Finally, these results are descriptive and do not establish a causal relationship between calls for service and police stops. A change in an area's share also does not necessarily mean that its total record count changed in the same direction.

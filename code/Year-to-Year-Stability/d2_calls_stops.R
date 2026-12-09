@@ -161,7 +161,7 @@ library(ggplot2)
 
 # Create output directory
 dir.create(
-  "figures/Year-to-Year-Stability",
+  "outcome/Year-to-Year-Stability",
   recursive = TRUE,
   showWarnings = FALSE
 )
@@ -239,7 +239,7 @@ p_d2 <- ggplot(
 
 # Save the figure
 ggsave(
-  "figures/Year-to-Year-Stability/d2_share_changes.png",
+  "outcome/Year-to-Year-Stability/d2_share_changes.png",
   plot = p_d2,
   width = 10,
   height = 6,
