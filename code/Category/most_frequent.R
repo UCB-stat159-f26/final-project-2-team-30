@@ -9,7 +9,7 @@ library(ggplot2)
 
 # Read prepared arrest records.
 arrests_clean <- read.csv(
-	"data/processed/arrests_clean.csv",
+	"data/Category/processed/arrests_clean.csv",
 	colClasses = "character",
 	na.strings = "",
 	stringsAsFactors = FALSE
@@ -27,7 +27,7 @@ arrest_charges <- arrests_clean |>
     mutate(charge = trimws(charge_description)) |>
     distinct(arrest_id, arrest_type, charge)
 
-# Each accusation appears in the number of arrest records, sorted by quantity and save the table as a separate table in outputs/.
+# Each accusation appears in the number of arrest records, sorted by quantity and save the table as a separate table in outcome/Category/.
 charge_counts <- arrest_charges |>
 	count(charge, name = "arrest_count", sort = TRUE)
 # Check top 10 charges for making plots showing top 10 charges with their record counts.
@@ -51,11 +51,11 @@ arrest_charge_plot <- ggplot(
 
 arrest_charge_plot
 
-# Save the figure and complete charge counts in outputs/ folder.
-dir.create("outputs", showWarnings = FALSE)
+# Save the figure and complete charge counts in outcome/Category/ folder.
+dir.create("outcome/Category", showWarnings = FALSE)
 
 ggsave(
-	"outputs/q3_top_arrest_charges.png",
+	"outcome/Category/q3_top_arrest_charges.png",
     plot = arrest_charge_plot,
     width = 12,
     height = 7,
@@ -64,7 +64,7 @@ ggsave(
 
 write.csv(
 	charge_counts,
-    "outputs/q3_charge_counts.csv",
+    "outcome/Category/q3_charge_counts.csv",
     row.names = FALSE
 )
 
@@ -120,9 +120,9 @@ charge_heatmap <- ggplot(
   ) +
 	theme_minimal()
 
-# Save the heatmap and the question supporting numerical results in outputs/ folder.
+# Save the heatmap and the question supporting numerical results in outcome/Category/ folder.
 ggsave(
-    "outputs/q3_charges_by_arrest_type.png",
+    "outcome/Category/q3_charges_by_arrest_type.png",
     plot = charge_heatmap,
     width = 13,
     height = 8,
@@ -131,13 +131,13 @@ ggsave(
 
 write.csv(
 	charge_comparison,
-    "outputs/q3_charge_comparison.csv",
+    "outcome/Category/q3_charge_comparison.csv",
     row.names = FALSE
 )
 
 write.csv(
     type_totals,
-    "outputs/q3_arrest_type_totals.csv",
+    "outcome/Category/q3_arrest_type_totals.csv",
     row.names = FALSE
 )
 
@@ -189,7 +189,7 @@ charge_count_plot <- ggplot(
 
 # Save the figure and numerical results.
 ggsave(
-	"outputs/q3_charge_count_distribution.png",
+	"outcome/Category/q3_charge_count_distribution.png",
     plot = charge_count_plot,
     width = 11,
     height = 7,
@@ -198,7 +198,7 @@ ggsave(
 
 write.csv(
 	charge_distribution,
-	"outputs/q3_charge_count_distribution.csv",
+	"outcome/Category/q3_charge_count_distribution.csv",
 	row.names = FALSE
 )
 
@@ -229,9 +229,9 @@ charge_boxplot <- ggplot(
 
 print(charge_boxplot)
 
-# Save the figure in the outputs/ folder.
+# Save the figure in the outcome/Category/ folder.
 ggsave(
-    "outputs/q3_charge_count_boxplot.png",
+    "outcome/Category/q3_charge_count_boxplot.png",
     plot = charge_boxplot,
     width = 11,
     height = 7,
@@ -253,7 +253,7 @@ charge_summary
 
 write.csv(
     charge_summary,
-    "outputs/q3_charge_count_summary.csv",
+    "outcome/Category/q3_charge_count_summary.csv",
     row.names = FALSE
 )
 
@@ -287,7 +287,7 @@ print(sample_size_plot)
 
 # Save the sample-size chart.
 ggsave(
-    "outputs/q3_sample_size_by_arrest_type.png",
+    "outcome/Category/q3_sample_size_by_arrest_type.png",
     plot = sample_size_plot,
     width = 10,
     height = 5,
