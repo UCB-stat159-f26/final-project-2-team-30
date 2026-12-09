@@ -1,10 +1,11 @@
 ---
-title: "Berkeley Police Activity: Final Report"
+title: "Berkeley Police Activity Report"
 format:
   html:
     toc: true
     code-fold: true
     embed-resources: true
+    html-math-method: mathml
 engine: knitr
 execute:
   warning: false
@@ -18,415 +19,107 @@ execute:
 
 ### Research Question
 
-How do the hourly patterns of calls for service and police stops differ between weekdays and weekends in Berkeley, California, during 2024 and 2025? Which hours of the day show the largest differences?
+How do hourly patterns of calls for service and police stops differ between weekdays and weekends in Berkeley during 2024 and 2025? Which hours show the largest differences?
 
-### Motivation
+### Data and Methods
 
-Police activity may vary depending on the time of day and whether it is a weekday or weekend. People may have different schedules and activities during weekdays and weekends.
+We used Berkeley Police Department calls for service and police stop records from January 1, 2024, through December 31, 2025. Calls for service include public requests and officer-initiated activity, while duplicate person-level police stop records were removed to count unique stops.
 
-The purpose of this analysis is to understand when calls for service and police stops occur more frequently and whether these temporal patterns are consistent across 2024 and 2025.
+After converting timestamps to Berkeley local time, we classified each event by year, hour, and day type. Weekdays were defined as Monday through Friday, and weekends as Saturday and Sunday.
 
-### Data
-
-This analysis uses two datasets containing calls for service and police stop records in Berkeley, California.
-
-The calls for service dataset includes both requests for service and officer-initiated activity. Therefore, calls for service should not be interpreted as only requests made by the public.
-
-The study period is January 1, 2024, through December 31, 2025.
-
-The calls for service data were cleaned by converting UTC timestamps to Berkeley local time. The police stop data were cleaned by removing repeated person-level records belonging to the same police stop.
-
-Only records located in Berkeley during the study period were included in this analysis.
-
-Each event was classified by its year, hour of the day, and whether it occurred on a weekday or weekend.
-
-Weekdays are defined as Monday through Friday, while weekends are defined as Saturday and Sunday.
-
-### Methodology
-
-Since there are more weekdays than weekend days in a year, comparing total event counts directly would not provide a fair comparison.
-
-Instead, I calculated the average number of events occurring during each hour by dividing the total number of events during that hour by the number of calendar days in the corresponding year and day type.
-
-$$\text{Average hourly count} = \frac{\text{Number of events during the hour}} {\text{Number of calendar days}}$$
-
-The weekday and weekend difference was calculated as:
-
-$$D_h = \bar{Y}_{h,\text{weekday}} - \bar{Y}_{h,\text{weekend}}$$
-
-where $h$ represents the hour of the day.
-
-A positive difference indicates that more events occurred on weekdays on average, while a negative difference indicates that more events occurred on weekends.
-
-I used the absolute difference to identify the three hours with the largest differences for each year and event type.
+Because each year has more weekdays than weekend days, we compared average event counts per calendar day rather than total counts. We calculated the difference between weekday and weekend hourly averages and identified the three hours with the largest absolute differences for each year and event type.
 
 ### Results
 
-#### Load the Summary Data
+Both calls for service and police stops occurred more frequently on weekdays than weekends in both years.
 
-```{r}
-# Read the hourly and daily summary results generated
-# by the A1 analysis script.
+| Year | Event Type | Weekday Average | Weekend Average |
+|---|---|---:|---:|
+| 2024 | Calls for Service | 173.19 | 153.22 |
+| 2025 | Calls for Service | 171.39 | 146.23 |
+| 2024 | Police Stops | 13.10 | 9.43 |
+| 2025 | Police Stops | 12.99 | 9.12 |
 
-hourly <- read.csv("outcome/Temporal-Patterns/a1_hourly_summary.csv")
-
-daily <- read.csv("outcome/Temporal-Patterns/a1_daily_summary.csv")
-```
-
-#### Average Daily Activity
-
-```{r}
-# Sort the daily results by event type, year and day type.
-
-daily <- daily[order(daily$event_type, daily$year, daily$day_type), ]
-
-# Display the average daily event counts.
-
-knitr::kable(daily, digits = 2, col.names = c("Year", "Day Type", "Event Type", "Average Daily Count"), caption = "Average daily activity by year and day type.")
-```
-
-The results show that both calls for service and police stops had higher average daily counts on weekdays than on weekends in both years.
-
-In 2024, there were approximately 173.19 calls for service per weekday compared to 153.22 per weekend day. In 2025, the averages decreased to 171.39 and 146.23, respectively.
-
-Police stops showed a similar pattern. In 2024, there were approximately 13.10 stops per weekday compared to 9.43 per weekend day. In 2025, the averages were 12.99 and 9.12, respectively.
-
-Although police stops occurred less frequently than calls for service, their proportional weekday and weekend differences were larger.
+*Table: Average daily event counts by year and day type.*
 
 #### Hourly Patterns of Calls for Service
 
-```{r}
-#| label: fig-calls-hourly
-#| fig-cap: "Average hourly calls for service by year and day type."
-#| echo: false
-#| out-width: "100%"
+![Average hourly calls for service by year and day type.](outcome/Temporal-Patterns/a1_calls_hourly.png){#fig-a1-calls-hourly}
 
-knitr::include_graphics("outcome/Temporal-Patterns/a1_calls_hourly.png")
-```
+The largest weekday-weekend difference in calls for service occurred at 12 PM in 2024, with approximately 10.68 calls per weekday compared with 7.31 per weekend day. In 2025, the largest difference occurred at 4 PM, with 11.78 calls per weekday compared with 7.90 per weekend day.
 
-The hourly patterns show that the differences between weekdays and weekends vary throughout the day.
-
-In 2024, the largest difference occurred at 12 PM, when there were approximately 10.68 calls per weekday compared to 7.31 calls per weekend day.
-
-In 2025, the largest difference occurred at 4 PM, with approximately 11.78 calls per weekday compared to 7.90 calls per weekend day.
-
-The results suggest that weekday and weekend differences in calls for service are especially noticeable during daytime hours.
+These differences were particularly noticeable during daytime hours.
 
 #### Hourly Patterns of Police Stops
 
-```{r}
-#| label: fig-stops-hourly
-#| fig-cap: "Average hourly police stops by year and day type."
-#| echo: false
-#| out-width: "100%"
+![Average hourly police stops by year and day type.](outcome/Temporal-Patterns/a1_stops_hourly.png){#fig-a1-stops-hourly}
 
-knitr::include_graphics("outcome/Temporal-Patterns/a1_stops_hourly.png")
-```
+Police stops showed a similar pattern. The largest difference occurred at 12 PM in 2024, with approximately 0.89 stops per weekday and 0.29 per weekend day. In 2025, the largest difference occurred at 1 PM, with approximately 0.93 stops per weekday and 0.31 per weekend day.
 
-Police stops also showed differences between weekdays and weekends.
-
-In 2024, the largest difference occurred at 12 PM, with approximately 0.89 stops per weekday compared to 0.29 stops per weekend day.
-
-In 2025, the largest difference occurred at 1 PM, with approximately 0.93 stops per weekday compared to 0.31 stops per weekend day.
-
-The largest differences in police stops were generally observed during the morning and around midday.
-
-#### Hours with the Largest Differences
-
-```{r}
-# Separate weekday and weekend hourly averages.
-
-weekday <- hourly[hourly$day_type == "Weekday", c("year", "event_type", "hour", "average_count")]
-
-weekend <- hourly[hourly$day_type == "Weekend", c("year", "event_type", "hour", "average_count")]
-
-# Rename the average count columns.
-
-names(weekday)[4] <- "Weekday"
-names(weekend)[4] <- "Weekend"
-
-# Match weekday and weekend observations.
-
-differences <- merge(weekday, weekend, by = c("year", "event_type", "hour"))
-
-# Calculate signed and absolute differences.
-
-differences$difference <- differences$Weekday - differences$Weekend
-
-differences$absolute_difference <- abs(differences$difference)
-
-# Separate observations by year and event type.
-
-groups <- split(differences, list(differences$year, differences$event_type), drop = TRUE)
-
-# Function: select_top_hours
-# Purpose: Identify the three largest absolute hourly
-# differences within a group.
-# Input: A data frame containing hourly differences.
-# Output: Three rows with the largest absolute differences.
-# Ties are ordered by hour.
-
-select_top_hours <- function(group) {
-
-    group <- group[order(-group$absolute_difference, group$hour), ]
-
-    return(head(group, 3))
-}
-
-# Apply the function to each year and event type.
-
-top_differences <- do.call(rbind, lapply(groups, select_top_hours))
-
-rownames(top_differences) <- NULL
-
-# Convert numeric hours to a readable time format.
-
-top_differences$hour <- sprintf("%02d:00", top_differences$hour)
-
-# Display the three largest differences for each group.
-
-knitr::kable(top_differences, digits = 3, col.names = c("Year", "Event Type", "Hour", "Weekday", "Weekend", "Difference", "Absolute Difference"), caption = "Hours with the largest weekday and weekend differences.")
-```
-
-The results show that the largest differences for calls for service occurred at 12 PM in 2024 and 4 PM in 2025. For police stops, the largest differences occurred at 12 PM in 2024 and 1 PM in 2025.
-
-Although the exact hours changed between the two years, the largest differences were consistently observed during daytime hours.
-
-All three of the largest absolute differences within each year and event type were positive. This means that weekday activity was higher than weekend activity during these hours.
-
-### Discussion
-
-The findings show that temporal patterns differ between weekdays and weekends for both calls for service and police stops.
-
-One possible explanation is that weekday schedules, such as work, school, and commuting, may influence the number of people traveling and participating in daily activities. However, the datasets do not contain enough information to determine whether these factors caused the observed differences.
-
-The similar patterns across 2024 and 2025 suggest that the weekday and weekend differences were not limited to a single year.
+Across both years and event types, the three largest absolute hourly differences were positive, indicating higher weekday activity during those hours. Although the precise peak hours differed, the overall weekday-weekend pattern was consistent.
 
 ### Limitations
 
-This analysis is descriptive and does not establish causal relationships.
+These results are descriptive and do not establish causal relationships. Calls for service include officer-initiated records, and police stops may reflect enforcement practices and staffing levels rather than underlying crime rates.
 
-Calls for service represent recorded incidents and do not necessarily represent all criminal activity. Police stops may also be influenced by enforcement practices and police staffing.
-
-Public holidays were classified according to their day of the week rather than as a separate category.
-
-The calculation assumes that the datasets provide complete coverage of the study period.
-
-The analysis also does not adjust for seasonal changes, special events, population differences, or changes in police staffing.
-
-### Conclusion
-
-Both calls for service and police stops occurred more frequently on weekdays than weekends in Berkeley during 2024 and 2025.
-
-The largest weekday and weekend differences generally occurred during the morning, midday, and afternoon.
-
-For calls for service, the largest differences occurred at 12 PM in 2024 and 4 PM in 2025. For police stops, the largest differences occurred at 12 PM in 2024 and 1 PM in 2025.
-
-Overall, the findings show a consistent pattern of higher weekday activity during the hours with the largest differences.
+The analysis also does not adjust for seasonal changes, public holidays, special events, population differences, or changes in police staffing. Public holidays were classified by their day of the week, and the analysis assumes adequate coverage of the study period.
 
 ## A2: Hourly Concentration
 
 ### Research Question
 
-Are police stops more concentrated during certain hours of the day than calls for service in Berkeley, California, during 2024 and 2025? How does the hourly concentration of each event type change between the two years?
+Are police stops more concentrated during certain hours of the day than calls for service in Berkeley during 2024 and 2025? How did their hourly concentrations change between the two years?
 
-### Motivation
+### Data and Methods
 
-Calls for service and police stops may follow different patterns throughout the day. Calls for service include recorded requests for service and officer-initiated activity, while police stops may also be influenced by police enforcement practices. Therefore, neither dataset should be interpreted as a direct measure of crime or public demand alone.
+We used the same cleaned calls for service and police stop datasets as A1, covering Berkeley from January 1, 2024, through December 31, 2025.
 
-The purpose of this analysis is to compare the hourly distribution of these two types of events, determine whether one is more concentrated during certain hours of the day, and examine whether their hourly concentration changed between 2024 and 2025.
+To compare hourly distributions despite differences in total event counts, we calculated the proportion of annual events occurring during each hour.
 
-### Data
+We measured concentration using the Herfindahl-Hirschman Index (HHI):
 
-This analysis uses the same cleaned calls for service and police stop datasets as the A1 analysis.
+$$
+HHI = \sum_{h=0}^{23} p_h^2
+$$
 
-The study area is Berkeley, California, and the study period is January 1, 2024, through December 31, 2025.
+Here, $p_h$ represents the proportion of annual events occurring during hour $h$. A higher HHI indicates greater concentration, while the minimum value of approximately 0.04167 represents an equal distribution across all 24 hours.
 
-Calls for service timestamps were converted from UTC to Berkeley local time. Repeated person-level police stop records were removed so that each unique police stop was counted only once.
-
-Each event was classified by its year and hour of the day.
-
-### Methodology
-
-#### Hourly Proportions
-
-Since the total number of calls for service is much larger than the total number of police stops, comparing raw event counts would not provide a fair comparison of their hourly distributions.
-
-Instead, I calculated the proportion of annual events occurring during each hour.
-
-$$p_h = \frac{n_h}{N}$$
-
-where:
-
-- $p_h$ is the proportion of events occurring during hour $h$.
-- $n_h$ is the number of events occurring during hour $h$.
-- $N$ is the total number of events in the corresponding year.
-
-If events were distributed equally across all 24 hours, each hour would contain approximately 4.17% of the annual events.
-
-#### Herfindahl-Hirschman Index
-
-I used the Herfindahl-Hirschman Index (HHI) to measure how concentrated events were across the 24 hours of the day.
-
-$$HHI = \sum_{h=0}^{23} p_h^2$$
-
-The minimum possible HHI occurs when events are distributed equally across all 24 hours.
-
-$$HHI_{\min} = \frac{1}{24} \approx 0.04167$$
-
-The maximum possible HHI is 1, which occurs when all events are concentrated in a single hour.
-
-A higher HHI indicates greater hourly concentration, while a lower HHI indicates a more even distribution throughout the day.
-
-#### Additional Measurements
-
-In addition to HHI, I identified:
-
-- The hour with the highest percentage of annual events.
-- The percentage of annual events during the busiest hour.
-- The combined percentage of annual events during the four busiest hours.
-
-These measurements provide additional information about when events are concentrated.
+We also identified each event type's busiest hour, its percentage of annual events, and the combined percentage occurring during the four busiest hours.
 
 ### Results
 
-#### Load the Summary Data
-
-```{r}
-# Read the hourly proportions and concentration
-# results generated by the A2 analysis script.
-
-hourly <- read.csv("outcome/Temporal-Patterns/a2_hourly_proportions.csv")
-
-concentration <- read.csv("outcome/Temporal-Patterns/a2_concentration_summary.csv")
-```
-
-#### Validate Hourly Proportions
-
-```{r}
-# Calculate the sum of hourly proportions for each
-# year and event type.
-
-proportion_totals <- aggregate(proportion ~ year + event_type, data = hourly, FUN = sum)
-
-# Verify that each group has a total proportion of 1.
-
-stopifnot(all(abs(proportion_totals$proportion - 1) < 1e-8))
-
-# Display the validation results.
-
-knitr::kable(proportion_totals, digits = 4, col.names = c("Year", "Event Type", "Total Proportion"), caption = "Validation of annual hourly proportions.")
-```
-
-The hourly proportions sum to 1 for each year and event type. This confirms that the hourly proportions represent the full distribution of recorded events within each group.
-
 #### Hourly Distribution of Events
 
-```{r}
-#| label: fig-hourly-proportions
-#| fig-cap: "Hourly distribution of calls for service and police stops in Berkeley during 2024 and 2025."
-#| echo: false
-#| out-width: "100%"
+![Hourly distribution of calls for service and police stops during 2024 and 2025.](outcome/Temporal-Patterns/a2_hourly_proportions.png){#fig-a2-hourly-proportions}
 
-knitr::include_graphics("outcome/Temporal-Patterns/a2_hourly_proportions.png")
-```
+Both event types showed relatively low activity during the early morning, followed by increased activity during the daytime.
 
-The hourly distributions show that both calls for service and police stops occurred less frequently during the early morning hours.
-
-Activity increased during the morning and remained relatively high throughout the afternoon.
-
-Calls for service reached their highest hourly percentage at 4 PM in both 2024 and 2025.
-
-Police stops reached their highest hourly percentage at 1 PM in both years.
-
-The hourly distribution of police stops also showed more noticeable fluctuations throughout the day.
-
-Although the two event types followed similar overall patterns, their busiest hours were different.
+Calls for service reached their highest hourly percentage at 4 PM in both years, while police stops peaked at 1 PM. Police stops also showed more variation across hours, although both event types followed similar general daily patterns.
 
 #### Comparison of Hourly Concentration
 
-```{r}
-#| label: fig-hhi-comparison
-#| fig-cap: "Comparison of hourly concentration using the Herfindahl-Hirschman Index."
-#| echo: false
-#| out-width: "100%"
+![Comparison of hourly concentration using the Herfindahl-Hirschman Index.](outcome/Temporal-Patterns/a2_hhi_comparison.png){#fig-a2-hhi-comparison}
 
-knitr::include_graphics("outcome/Temporal-Patterns/a2_hhi_comparison.png")
-```
+| Year | Event Type | HHI | Peak Hour | Peak Hour Share |
+|---|---|---:|---|---:|
+| 2024 | Calls for Service | 0.04719 | 4 PM | 6.14% |
+| 2024 | Police Stops | 0.04947 | 1 PM | 6.84% |
+| 2025 | Calls for Service | 0.04760 | 4 PM | 6.50% |
+| 2025 | Police Stops | 0.04885 | 1 PM | 6.36% |
 
-In 2024, the HHI for calls for service was approximately 0.04719, while the HHI for police stops was 0.04947.
+*Table: Hourly concentration measurements for calls for service and police stops.*
 
-In 2025, the HHI for calls for service was approximately 0.04760, while the HHI for police stops was 0.04885.
+Police stops had slightly higher HHI values than calls for service in both years, indicating greater hourly concentration. However, all four values were relatively close to the minimum possible HHI of 0.04167, suggesting that neither event type was extremely concentrated within a few hours.
 
-Police stops had a higher HHI than calls for service in both years.
+The HHI difference between calls and stops became smaller in 2025. The four busiest hours accounted for approximately 24% of annual events for both event types.
 
-This indicates that police stops were slightly more concentrated during certain hours of the day.
-
-However, all four HHI values were relatively close to the minimum possible value of 0.04167.
-
-Therefore, neither event type showed extreme hourly concentration.
-
-#### Summary of Concentration Measurements
-
-```{r}
-# Select the concentration measurements for display.
-
-summary_table <- concentration[, c("year", "event_type", "hhi", "peak_hour", "peak_percentage", "top_four_percentage")]
-
-# Display the concentration summary.
-
-knitr::kable(summary_table, digits = 5, col.names = c("Year", "Event Type", "HHI", "Peak Hour (24-hour clock)", "Peak Hour (%)", "Top Four Hours (%)"), caption = "Hourly concentration measurements by year and event type.")
-```
-
-In 2024, approximately 6.14% of calls for service occurred during their busiest hour, while approximately 6.84% of police stops occurred during their busiest hour.
-
-In 2025, these percentages were approximately 6.50% for calls for service and 6.36% for police stops.
-
-The four busiest hours accounted for approximately 24% of annual events for both event types.
-
-Although police stops had a higher HHI in both years, they did not always have a higher peak-hour percentage or top-four-hour percentage.
-
-This shows that different concentration measurements capture different characteristics of the hourly distribution.
-
-HHI considers the distribution across all 24 hours, rather than only the busiest hours.
-
-### Discussion
-
-The results show that police stops were slightly more concentrated across hours of the day than calls for service in both 2024 and 2025, based on the HHI.
-
-One possible explanation is that police stops may depend on police staffing, enforcement schedules, traffic patterns, and other daily activities.
-
-Calls for service may follow a different pattern because they include incidents and requests occurring throughout the day.
-
-However, the available data do not allow me to determine whether these factors caused the observed differences.
-
-The results also show that the difference in HHI between the two event types became smaller in 2025.
-
-Although the concentration measurements changed slightly between years, the busiest hour for each event type remained the same.
+Although police stops had higher HHI values, they did not always have higher peak-hour percentages. This is because HHI measures the entire 24-hour distribution rather than only the busiest hour.
 
 ### Limitations
 
-This analysis is descriptive and does not establish causal relationships.
+This analysis is descriptive and does not establish causal relationships. Hourly concentration may be influenced by police staffing, enforcement schedules, traffic patterns, seasonal activity, and special events, which were not directly controlled for.
 
-The HHI measures the concentration of events across hours but does not explain why events occur more frequently during certain hours.
-
-The analysis does not adjust for police staffing, traffic volume, population changes, seasonal patterns, or special events.
-
-The calculation assumes that the datasets provide complete coverage of the study period.
-
-Calls for service do not necessarily represent all criminal activity, and police stops may be influenced by enforcement practices.
-
-No statistical significance test was conducted. Therefore, the observed differences should be interpreted as descriptive findings.
-
-### Conclusion
-
-Police stops had a slightly higher hourly concentration than calls for service in Berkeley during both 2024 and 2025, based on the HHI.
-
-Calls for service reached their highest hourly percentage at 4 PM, while police stops reached their highest hourly percentage at 1 PM in both years.
-
-However, the HHI values for both event types were relatively close to the minimum possible value.
-
-Overall, police stops were slightly more concentrated across hours of the day, but both event types showed similar general temporal patterns.
+Calls for service also include officer-initiated activity, so they do not measure public demand or criminal activity alone. No statistical significance tests were conducted, and the observed differences should not be interpreted as statistically significant.
 
 # Part B: Geographic Distribution
 
@@ -442,7 +135,7 @@ We calculated the percentage of total calls and stops in each area. We then crea
 
 **Are calls for service more geographically concentrated than police stops?**
 
-![Cumulative share of 2025 calls and police stops, with areas ranked separately from highest to lowest count.](outcome/Geographic/concentration_2025.png)
+![Cumulative share of 2025 calls and police stops, with areas ranked separately from highest to lowest count.](outcome/Geographic/concentration_2025.png){#fig-b-concentration}
 
 The figure shows the cumulative percentages of calls and stops as areas are added from highest to lowest count. Each group of areas is ranked separately.
 
@@ -454,7 +147,7 @@ Area 94704 had the largest number of both calls and stops. Overall, the results 
 
 **Which areas show the largest differences between their shares of citywide calls for service and police stops?**
 
-![Difference between stop share and call share in 2025, measured in percentage points.](outcome/Geographic/area_gaps_2025.png)
+![Difference between stop share and call share in 2025, measured in percentage points.](outcome/Geographic/area_gaps_2025.png){#fig-b-area-gaps}
 
 For each area, we calculated its percentage of total calls and total stops. We then subtracted the call percentage from the stop percentage. A positive gap means the area had a larger share of stops, while a negative gap means it had a larger share of calls.
 
@@ -538,7 +231,7 @@ ZIP code 94704 ranked first in all five years, with an average annual share of 2
 
 The following line chart shows how the annual shares changed between 2021 and 2025.
 
-![Annual shares of calls for service for the top three ZIP codes](outcome/Year-to-Year-Stability/d1_top3_share.png)
+![Annual shares of calls for service for the top three ZIP codes](outcome/Year-to-Year-Stability/d1_top3_share.png){#fig-d1-top3-share}
 
 Although the percentages changed slightly across years, the ranking of the three ZIP codes remained the same. This suggests that the geographic concentration of recorded calls was relatively stable during the study period.
 
@@ -546,7 +239,7 @@ Although the percentages changed slightly across years, the ranking of the three
 
 The following heatmap compares the annual shares of calls for service across all 13 ZIP codes.
 
-![Annual geographic distribution of calls for service](outcome/Year-to-Year-Stability/d1_zip_heatmap.png)
+![Annual geographic distribution of calls for service](outcome/Year-to-Year-Stability/d1_zip_heatmap.png){#fig-d1-zip-heatmap}
 
 The heatmap shows that 94704, 94703, and 94710 consistently accounted for large shares of calls. Most other ZIP codes had smaller shares throughout the five-year period.
 
