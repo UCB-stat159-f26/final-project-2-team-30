@@ -5,35 +5,33 @@ title: Team Contributions
 ## Author Contributions
 
 ### Karen Liu Yau
-
 - Conducted Part A: Temporal Patterns, analyzing weekday and weekend activity and hourly concentration of calls for service and police stops.
 - Cleaned and processed temporal data, developed R scripts, generated visualizations, and implemented automated tests.
 - Built and organized the group website, including its structure, navigation, and consistent formatting across all four research sections.
 - Integrated team members' analyses, figures, and findings into the website and prepared shared pages, including the introduction, data descriptions, conclusion, author contributions, and references.
 
 ### Zhixin Xie
+- Conducted Part B: Geographic Distribution, analyzing the geographic concentration of calls for service and police stops, including data cleaning, sensitivity analyses, visualizations, and automated testing.
+- Developed reproducible R scripts, a Makefile, and a Conda environment, and collaborated with teammates to integrate shared datasets and resolve Git merge conflicts.
+- Consolidated all four team members' AI documentation and organized the author contributions and personal reflections.
+- Took responsibility for writing a comprehensive team-level README from scratch, integrating the project's motivation, research questions, datasets, analytical methods, main findings, repository structure, and complete reproduction instructions.
+- Cleaned up redundant files and directories after technical integration and took responsibility for the final reproducibility verification of the entire project.
 
-- Conducted Part B: Geographic Distribution, examining the geographic concentration of calls for service and police stops and identifying areas with the largest differences in their shares.
-- Cleaned police stop records using Berkeley city boundaries and Census ZCTAs, performed ZIP code sensitivity analyses, created visualizations, and implemented automated tests.
-- Developed reproducible R scripts, a Makefile, and a Conda environment for the geographic analysis, and collaborated with teammates to integrate shared datasets and resolve Git merge conflicts.
-- Consolidated the four members' AI documentation into one team document and organized the author contributions and personal reflections.
-- Took responsibility for the final documentation integration, including the root README, repository cleanup, and final reproducibility verification.
+### Siyu Lin
+- Conducted Part C: Incident Categories, investigating call-category composition across high-volume ZIP areas and arrest-charge patterns across different arrest types.
+- Cleaned and processed Calls for Service and Arrests data, including separating multiple charges, handling repeated charges, and defining appropriate analysis samples.
+- Developed three research questions, created summary tables and visualizations, and implemented reusable R functions and automated tests.
+- Organized the Part C code, outputs, Makefile, Conda environment, README, and reproducibility instructions.
+- Contributed Part C's analysis, figures, and explanations to the group website and supported the integration of research findings.
 
 ### Peishan Zhou
-
 - Conducted Part D: Year-to-Year Stability, examining geographic changes in calls for service from 2021 to 2025 and comparing calls and police stops between 2024 and 2025.
 - Cleaned Calls for Service data, developed R analysis scripts, created visualizations, performed sensitivity analyses, and implemented automated tests.
 - Led the technical integration of the team repository, including organizing file paths, consolidating the root Makefile and Conda environment, and ensuring Binder compatibility.
 - Integrated all four research sections into the final Quarto report and consolidated the team's licensing information.
 - Helped correct a category-labeling issue in Part C and tested the integrated workflow for reproducibility.
 
-### Siyu Lin
-
-- Conducted Part C: Category Composition, investigating call-category composition across high-volume ZIP areas and arrest-charge patterns across different arrest types.
-- Cleaned and processed Calls for Service and Arrests data, including separating multiple charges, handling repeated charges, and defining appropriate analysis samples.
-- Developed three research questions, created summary tables and visualizations, and implemented reusable R functions and automated tests.
-- Organized the Part C code, outputs, Makefile, Conda environment, README, and reproducibility instructions.
-- Contributed Part C's analysis, figures, and explanations to the group website and supported the integration of research findings.
+All four team members have reviewed and approved the author contribution statements above.
 
 ## Personal Reflections
 
@@ -50,7 +48,7 @@ I also used AI as a learning and troubleshooting tool throughout the project. In
 
 Overall, this project helped me improve both my technical and collaboration skills. I am still not completely confident in my coding abilities, but I feel more comfortable working with larger projects, identifying problems, and finding solutions independently. The most important thing I learned is that good research is not only about obtaining results but also about making the entire research process transparent, understandable, and reproducible for others.
 
-### Zhixin
+### Zhixin Xie
 One of the biggest challenges in this project was realizing that my original data filtering method was not accurate enough. At first, I used 2024 because it was a complete year in the dataset, and the cleaned data could also be shared with my teammate. I had already finished the 2024 analysis, including data cleaning, calculations, and figures. However, when I reviewed my results, I noticed that the graphs included more ZIP codes than I expected for Berkeley. I looked up some of these ZIP codes and found that they were commonly associated with neighboring cities. This made me realize that filtering the data by the recorded city alone did not necessarily mean that every location was within Berkeley.
 
 I decided to redo the geographic analysis instead of keeping the original results. Since I needed to clean the data, recalculate the summaries, and recreate the figures anyway, I started questioning why I was still using 2024. I realized that 2025 was also a complete year, while 2026 was incomplete. Therefore, I decided to use 2025, the most recent complete year. Although this meant repeating a large amount of work, I felt that it was important to correct the filtering method and improve the analysis rather than simply finish the project with the original results.
@@ -61,7 +59,7 @@ I also learned more about automated testing and reproducibility. At first, I mai
 
 Finally, working with a teammate helped me improve my Git skills and understand the importance of collaboration. We worked on different branches and cleaned different datasets, but we both needed each other's data. Overall, this project taught me that data analysis is not only about writing code and making figures. It is also about questioning the results, finding mistakes, and being willing to redo the work when something is wrong.
 
-### Siyu
+### Siyu Lin
 For Part C, I developed three research questions about call-category composition and arrest charges. I began by identifying the three ZIP areas with the most calls, but realized that total counts alone could not explain how these areas differed. I therefore compared their category percentages with the overall analysis sample. My second question examined whether these areas remained prominent after excluding Traffic Stop, the most common category. This helped me investigate whether their rankings depended heavily on one category. I also learned that an area’s share could increase after exclusion even though its record count decreased, because the denominator changed.
 
 My third question explored common charges and differences across arrest types. Initially, I planned to show only the most frequent charges, but this would overlook multiple charges within records and unequal sample sizes. I expanded the analysis into five visualizations: the ten most frequent charges, charge composition across arrest types, proportions of records with one, two, or three or more charges, a boxplot with individual observations showing charge-count distributions, and sample sizes by arrest type. Together, these figures provided complementary perspectives on frequency, composition, variation, and the evidence supporting each comparison. I learned that deeper analysis can come from examining a question carefully from several angles rather than adding a complicated model.
@@ -74,7 +72,7 @@ The project also strengthened my understanding of reproducibility. Organizing ca
 
 Finally, collaboration showed me why workflow conventions should be agreed upon early. Reorganizing directories required coordinated changes to scripts, tests, documentation, and the Makefile. Git branches, descriptive commits, and pull requests helped organize these changes, while resolving the .gitignore conflict taught me to preserve relevant contributions from both branches. If I repeated the project, I would propose a shared directory structure, environment strategy, and execution convention before substantial coding, then integrate small working changes into main regularly. I would also separate data preparation, analysis, report writing, and website organization earlier. My main lesson was that reliable research depends on making the entire path from source data to interpretation understandable and reproducible.
 
-### Peishan
+### Peishan Zhou
 While working on Part D, one of the biggest challenges for me was deciding how to clean the Calls for Service data. At first, I thought filtering records by City and NonBerkeley_Address would be enough to identify Berkeley calls. However, my teammate later noticed that some ZIP codes in our results were commonly associated with neighboring cities. This made me question whether our filtering decisions were completely reliable. I realized that even when the code runs successfully and the results look reasonable, there may still be problems with the underlying data.
 
 Instead of immediately removing those ZIP codes to make our results look more consistent with Berkeley's geographic boundaries, I decided to investigate the issue further. We conducted additional sensitivity checks by excluding selected ZIP codes and comparing the results with our original analysis. Although the main findings in D1 and D2 remained unchanged, I understood that this did not necessarily mean every geographic assignment was correct. This experience taught me that data cleaning involves making judgments, and those decisions should be clearly explained rather than hidden.
