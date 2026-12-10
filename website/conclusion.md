@@ -2,63 +2,20 @@
 title: Conclusion
 ---
 
-## Overview of Findings
-
-This project examined the temporal patterns, geographic distribution, incident category composition, and year-to-year stability of recorded police activity in Berkeley, California.
-
-By analyzing calls for service and police stops, we identified several consistent patterns as well as important differences between the two types of police activity.
-
 ## Summary of Main Findings
 
-### A. Temporal Patterns
-
-Both calls for service and police stops had higher average daily counts on weekdays than on weekends in 2024 and 2025. The largest differences generally occurred during daytime hours.
-
-Calls for service reached their peak hourly percentage at 4 PM in both years, while police stops reached their peak at 1 PM.
-
-Based on the Herfindahl-Hirschman Index (HHI), police stops were slightly more concentrated across hours of the day than calls for service. However, neither event type showed extreme hourly concentration.
-
-### B. Geographic Distribution
-
-Police stops were more geographically concentrated than calls for service in 2025.
-
-The three highest-volume areas accounted for 69.70% of police stops and 63.37% of calls for service.
-
-Area 94704 accounted for the largest share of both event types and showed the largest positive difference between stop and call shares. In contrast, area 94703 showed the largest negative difference.
-
-These findings demonstrate that the geographic distribution of police stops does not always match the geographic distribution of calls for service.
-
-### C. Incident Category Analysis
-
-The composition of calls for service varied across geographic areas.
-
-Although some areas consistently accounted for large numbers of calls, they did not necessarily have the same distribution of incident categories.
-
-Traffic stops were the most common individual call category citywide. Examining geographic distributions before and after excluding this category helps us understand how individual incident categories contribute to overall geographic patterns.
-
-These findings highlight the importance of examining both the number and types of recorded calls when comparing geographic areas.
-
-### D. Year-to-Year Stability
-
-The geographic distribution of calls for service remained relatively stable from 2021 to 2025.
-
-ZIP codes 94704, 94703, and 94710 consistently ranked as the three highest-volume areas across all five years. Together, they accounted for approximately 63.49% of annual calls on average.
-
-However, changes in call shares and police stop shares were not always aligned between 2024 and 2025.
-
-Three areas, 94702, 94705, and 94720, showed changes in opposite directions.
-
-The main geographic stability findings remained consistent under the sensitivity checks conducted in this section.
+| Research Area | Main Finding |
+| --- | --- |
+| [A. Temporal Patterns](temporal.md) | Both event types had higher average daily counts on weekdays in 2024 and 2025. Calls peaked at 4 PM and stops at 1 PM; stops had slightly higher hourly HHI. |
+| [B. Geographic Distribution](geographic.md) | In 2025, the top three areas accounted for 69.70% of stops and 63.37% of calls. |
+| [D. Year-to-Year Stability](stability.md) | ZIP codes 94704, 94703, and 94710 ranked highest in all five years (2021–2025), averaging 63.49% of annual calls combined. Three areas showed opposite-direction changes in call and stop shares between 2024 and 2025. |
+| [C. Category Composition](category.md) | Call categories differed across areas, but the top three ZIP rankings remained unchanged after excluding traffic stops. On-view arrest records contained more distinct charges on average than the other arrest types in the sample. |
 
 ## Overall Interpretation
 
-Together, the four analyses provide a more comprehensive understanding of recorded police activity in Berkeley.
+The findings show that geographic stability in calls for service can coexist with changes in police stop shares. Police stops were more concentrated than calls both across hours (by HHI) and geographically during the periods examined. Category differences further show why total event counts alone are insufficient to describe recorded activity.
 
-Police activity is not evenly distributed across hours of the day, days of the week, or geographic areas. Police stops showed greater temporal concentration based on HHI and greater geographic concentration than calls for service during the periods examined.
-
-The geographic areas with the largest shares of calls for service remained relatively consistent over time. However, differences in incident category composition and changes in police stop shares show that geographic stability in calls for service does not necessarily imply identical patterns across all types of police activity.
-
-Our findings demonstrate the importance of examining when, where, and what types of police activity occur rather than relying only on total event counts.
+Section C uses historical calls from 2016–2021 and arrest records from October–November 2026, so its findings complement rather than directly validate the more recent analyses in Sections A, B, and D.
 
 ## Limitations
 
@@ -82,12 +39,3 @@ Using more precise geographic information for calls for service could also impro
 Additional years of police stop data could help determine whether the observed temporal and geographic patterns remain consistent over longer periods.
 
 Further statistical analyses could investigate potential factors associated with the observed differences.
-
-## Final Remarks
-
-This project demonstrates how publicly available police activity data can be used to identify meaningful temporal, geographic, and incident-level patterns.
-
-By combining data cleaning, descriptive statistical analysis, visualization, sensitivity analysis, and reproducible research practices, we provide a transparent examination of recorded police activity in Berkeley.
-
-Our results provide a foundation for future research while emphasizing the importance of careful data preparation, appropriate comparisons, and responsible interpretation.
-
