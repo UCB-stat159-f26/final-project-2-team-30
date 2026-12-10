@@ -119,9 +119,6 @@ The main preparation steps include:
 - Validating police stop times.
 - Deduplicating police stops using their unique stop identifiers.
 
-The final cleaned datasets contain 121,253 calls for service
-and 8,752 unique police stops.
-
 ### B. Geographic Distribution
 
 The geographic analysis focuses on how calls for service
@@ -133,9 +130,6 @@ Tabulation Areas (ZCTAs).
 
 The analysis uses recorded ZIP codes from the cleaned
 Calls for Service dataset prepared for Part D.
-
-The 2025 geographic analysis includes 59,369 calls for
-service and 4,310 unique police stops across 13 areas.
 
 ### C. Category Composition
 
@@ -164,12 +158,7 @@ dates, Berkeley city information, and valid five-digit
 ZIP codes. Records with selected uncertain or inconsistent
 address information are excluded.
 
-The final cleaned Calls for Service dataset contains
-304,740 records from 2021 through 2025.
-
-The analysis also uses the geographically cleaned Police
-Stops dataset prepared for Part B, containing 8,672 unique
-stops from 2024 through 2025.
+The analysis also uses the geographically cleaned Police Stops dataset prepared for Part B.
 
 ## Cleaned Datasets
 
@@ -261,14 +250,4 @@ safety, or causal relationships.
 
 ## Data Availability and Reproducibility
 
-The original data snapshots, cleaned datasets, analysis
-scripts, and supporting geographic files are organized
-in our project repository.
-
-Each research section includes its own software environment,
-Makefile, and documentation describing the steps required
-to reproduce the analysis.
-
-For additional information, see our
-[Reproducibility](reproducibility.md) page and
-[GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
+See the [Reproducibility](reproducibility.md) page for instructions to obtain and prepare the data.

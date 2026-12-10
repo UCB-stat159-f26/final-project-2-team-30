@@ -15,27 +15,7 @@ authors:
 
 ## Project Overview
 
-Police records provide an opportunity to understand how
-reported incidents and police activities vary across time,
-geographic areas, and different categories of events.
-
-In this project, we examine publicly available police
-records from the City of Berkeley to better understand
-when and where police activity occurs, whether geographic
-patterns remain stable over time, and how different
-categories contribute to the observed patterns.
-
-Rather than focusing on a single aspect of police activity,
-we approach the topic from four complementary perspectives.
-
-## Research Objective
-
-Our main objective is to identify and describe patterns
-in Berkeley police records through reproducible statistical
-analysis and data visualization.
-
-We investigate four main dimensions: time, geography,
-year-to-year stability, and category composition.
+We examine publicly available Berkeley police records to describe when and where recorded police activity occurs, whether geographic patterns remain stable over time, and how activity categories differ. Our objective is to answer these questions through reproducible statistical analysis and visualization.
 
 ## Research Areas
 
@@ -96,13 +76,7 @@ See the [Data Overview](data.md) for additional details.
 
 ## Reproducibility
 
-This project emphasizes reproducible and collaborative
-statistical research. Our analysis includes documented
-R scripts, reusable functions, unit tests, software
-environments, automated workflows, and saved results.
-
-All project materials are available in our
-[GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
+Explore our [Reproducibility](reproducibility.md) page for instructions, or visit the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30) for the project materials.
 
 ## Interpretation
 
