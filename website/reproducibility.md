@@ -4,63 +4,57 @@ title: Reproducibility
 
 ## Overview
 
-Reproducibility is an important part of this project. Our goal is to make the data preparation, statistical analyses, visualizations, and reported findings transparent and reproducible.
+This project emphasizes transparent and reproducible statistical research. Our data preparation, analysis scripts, statistical calculations, visualizations, and automated tests are organized within a unified project workflow.
 
-Each research section includes documented analysis code, a Conda software environment, a Makefile, automated tests, and detailed reproduction instructions.
-
-The complete project materials are available in our [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
+All project materials are available in our [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
 
 ## Repository Organization
 
-The repository is organized by the purpose of each file, with separate subdirectories for the individual research sections.
-
-| Directory | Description |
+| File or Directory | Description |
 | --- | --- |
 | `code/` | Data preparation, analysis scripts, and reusable functions |
 | `data/` | Original and cleaned datasets |
-| `figures/` | Generated visualizations |
-| `outcome/` | Saved numerical results and additional figures |
-| `report/` and `reports/` | Analysis reports and report source files |
+| `outcome/` | Generated figures, tables, and numerical results |
+| `report/` and `reports/` | Individual research reports |
 | `tests/` | Automated tests |
-| `environments/` | Conda software environment configurations |
-| `makefiles/` | Automated reproduction workflows |
-| `readmes/` | Detailed instructions for each research section |
-| `licenses/` | Licensing information |
-| `ai_documentation/` and `ai documentation/` | Documentation of AI assistance |
-| `website/` | Source files for the group website |
-| `myst.yml` | MyST website configuration and navigation |
+| `environments/` | Individual software environment configurations |
+| `makefiles/` | Individual analysis workflows |
+| `readmes/` | Detailed research section instructions |
+| `website/` | Website source files and assets |
+| `Makefile` | Unified project reproduction workflow |
+| `environment.yml` | Unified Conda environment |
+| `report.qmd` | Integrated Quarto report source |
+| `report.html` | Integrated HTML report |
+| `report.pdf` | Integrated PDF report |
+| `LICENSE.md` | Unified team licensing policy |
+| `myst.yml` | Website configuration and navigation |
 
-The original datasets are preserved separately from the cleaned datasets. This allows the data preparation process to be repeated without modifying the original records.
+The original datasets are preserved separately from the cleaned datasets so that data preparation can be repeated without modifying the original records.
 
 ## Getting Started
 
 ### Software Requirements
 
-The following software is needed to reproduce the project:
+To reproduce the statistical analyses, install:
 
 - Git
 - Conda
 - GNU Make
-- R
-- Quarto
-- MyST Markdown CLI for the group website
 
-The R packages and analysis-specific dependencies are specified in the individual Conda environment files.
+R, Quarto, and the required R packages are managed through the unified Conda environment.
 
 ### Clone the Repository
-
-Open a terminal and run:
 
 ```bash
 git clone https://github.com/UCB-stat159-f26/final-project-2-team-30.git
 cd final-project-2-team-30
 ```
 
-All reproduction commands below should be executed from the repository root.
+All commands below should be executed from the repository root.
 
 ### Required Raw Data
 
-The Temporal Patterns, Geographic Distribution, and Year-to-Year Stability analyses use the following shared data files:
+Parts A, B, and D use the following original data files:
 
 ```text
 data/raw/
@@ -70,7 +64,7 @@ data/raw/
 └── berkeley_area_zcta_2020.geojson
 ```
 
-The Category Composition uses separate data snapshots:
+Part C uses separate data snapshots:
 
 ```text
 data/Category/raw/
@@ -78,248 +72,94 @@ data/Category/raw/
 └── Arrests_Log.csv
 ```
 
-These original data snapshots should be used when reproducing the reported results. Downloading newer versions of the datasets may produce different results because the source datasets can be updated over time.
+The original data snapshots should be used to reproduce the reported findings. Downloading newer versions may produce different results.
 
-See the [Data Overview](data.md) page for additional information about the datasets, study periods, and preparation methods.
+See the [Data Overview](data.md) page for information about the datasets, study periods, and preparation methods.
 
-## Software Environments
+## Reproduce the Complete Project
 
-Each research section has its own Conda environment to manage software dependencies.
+### Step 1: Create the Software Environment
 
-| Research Section | Environment Name |
+```bash
+make env
+```
+
+This command creates or updates the unified Conda environment named `stat159-final-project`.
+
+The environment is defined in `environment.yml` and includes R 4.4, Quarto, Make, Git, and the required R packages.
+
+### Step 2: Run the Complete Workflow
+
+```bash
+make all
+```
+
+The root Makefile automatically:
+
+- Prepares and cleans the required datasets.
+- Generates shared datasets for Parts B and D.
+- Executes all four research analyses.
+- Runs the automated tests.
+- Generates figures and numerical results.
+- Renders the integrated Quarto report to HTML.
+
+Manual activation of the Conda environment is not required because the Makefile manages the environment directly.
+
+### Step 3: View the Results
+
+The generated figures and numerical results are organized in:
+
+```text
+outcome/
+├── Temporal-Patterns/
+├── Geographic/
+├── Year-to-Year-Stability/
+└── Category/
+```
+
+The integrated report is generated as `report.html` in the repository root.
+
+A PDF version, `report.pdf`, is also provided in the repository. The current root Makefile automatically renders the HTML report but does not regenerate the PDF version.
+
+## Reproduce Individual Research Sections
+
+After creating the unified environment, individual analyses can be reproduced using the following commands:
+
+| Command | Research Section |
 | --- | --- |
-| A. Temporal Patterns | `stat159-temporal-patterns` |
-| B. Geographic Distribution | `stat159-geographic` |
-| D. Year-to-Year Stability | `stat159-year-to-year-stability` |
-| C. Category Composition | `stat159-final-project` |
+| `make a` | A. Temporal Patterns |
+| `make b` | B. Geographic Distribution |
+| `make d` | D. Year-to-Year Stability |
+| `make c` | C. Category Composition |
+| `make shared-data` | Shared data preparation for Parts B and D |
+| `make report` | All analyses and integrated HTML report |
 
-Using separate environments allows each analysis to maintain its own software requirements.
+The Makefile manages the shared data dependencies for Parts B and D automatically.
 
-The environment configurations specify the required packages, although not every dependency version is fully pinned.
+Additional analysis-specific instructions are available in the individual READMEs:
 
-## Recommended Reproduction Order
+- [Temporal Patterns](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Temporal-Patterns/README.md)
+- [Geographic Distribution](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Geographic/README.md)
+- [Year-to-Year Stability](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Year-to-Year-Stability/README.md)
+- [Category Composition](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md)
 
-The recommended execution order is:
+## Reproduce the Project Using Binder
 
-1. A. Temporal Patterns
-2. D. Year-to-Year Stability
-3. B. Geographic Distribution
-4. C. Category Composition
+Binder provides a browser-based environment for reproducing the project without manually installing the software environment on a local computer.
 
-This execution order differs from the reading order of the website because some analyses share cleaned datasets.
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-30/main)
 
-The Year-to-Year Stability workflow prepares both the cleaned Calls for Service dataset and the cleaned Police Stops dataset. The Geographic Distribution workflow requires the cleaned Calls for Service dataset produced by the Year-to-Year Stability analysis.
-
-The Temporal Patterns and Category Composition analyses use their own data preparation workflows.
-
-## A. Temporal Patterns
-
-### Create the Environment
+After launching Binder, open a terminal in the repository root and run:
 
 ```bash
-make -f makefiles/Temporal-Patterns/Makefile env
-conda activate stat159-temporal-patterns
+make USE_ACTIVE_ENV=1 all
 ```
 
-### Reproduce the Complete Analysis
-
-```bash
-make -f makefiles/Temporal-Patterns/Makefile all
-```
-
-This command automatically:
-
-1. Validates the original raw datasets.
-2. Cleans the Calls for Service and Police Stops datasets.
-3. Runs the automated tests.
-4. Performs the weekday and weekend analysis.
-5. Performs the hourly concentration analysis.
-6. Generates all four figures.
-7. Renders both Quarto reports to HTML.
-
-### Run Tests Separately
-
-```bash
-make -f makefiles/Temporal-Patterns/Makefile test
-```
-
-This target also runs the data validation and cleaning steps required by the tests.
-
-### Generated Outputs
-
-| Directory | Contents |
-| --- | --- |
-| `data/Temporal-Patterns/` | Cleaned datasets |
-| `figures/Temporal-Patterns/` | Four analysis figures |
-| `outcome/Temporal-Patterns/` | Saved numerical results |
-| `reports/Temporal-Patterns/` | A1 and A2 reports |
-
-For detailed instructions, see the [Temporal Patterns README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Temporal-Patterns/README.md).
-
-After completing this analysis, deactivate the environment:
-
-```bash
-conda deactivate
-```
-
-## D. Year-to-Year Stability
-
-### Create the Environment
-
-```bash
-conda env create -f environments/Year-to-Year-Stability/environment.yml
-```
-
-If the environment already exists, update it instead:
-
-```bash
-conda env update -n stat159-year-to-year-stability -f environments/Year-to-Year-Stability/environment.yml
-```
-
-### Reproduce the Complete Analysis
-
-```bash
-make -f makefiles/Year-to-Year-Stability/Makefile all
-```
-
-The Makefile automatically executes the required commands using the corresponding Conda environment.
-
-This workflow:
-
-1. Cleans the Calls for Service dataset from 2021 to 2025.
-2. Cleans the Police Stops dataset from 2024 to 2025.
-3. Performs the D1 and D2 analyses.
-4. Generates three figures.
-5. Runs geographic ZIP code sensitivity checks.
-6. Renders both Quarto reports to HTML.
-7. Runs the automated function tests.
-
-### Shared Cleaned Datasets
-
-The workflow generates the following datasets:
-
-| Dataset | Expected Records |
-| --- | ---: |
-| `data/Year-to-Year-Stability/calls_clean_2021_2025.csv` | 304,740 |
-| `data/Geographic/stops_clean_2024_2025.csv` | 8,672 |
-
-These datasets are also used in the Geographic Distribution analysis.
-
-### Run Tests Separately
-
-```bash
-make -f makefiles/Year-to-Year-Stability/Makefile test
-```
-
-### Generated Outputs
-
-| Directory | Contents |
-| --- | --- |
-| `data/Year-to-Year-Stability/` | Cleaned Calls for Service dataset |
-| `data/Geographic/` | Shared cleaned Police Stops dataset |
-| `figures/Year-to-Year-Stability/` | Three analysis figures |
-| `reports/Year-to-Year-Stability/` | D1 and D2 reports |
-
-For detailed instructions, see the [Year-to-Year Stability README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Year-to-Year-Stability/README.md).
-
-## B. Geographic Distribution
-
-### Create the Environment
-
-```bash
-conda env create -f environments/Geographic/environment.yml
-```
-
-If the environment already exists, update it instead:
-
-```bash
-conda env update -n stat159-geographic -f environments/Geographic/environment.yml
-```
-
-### Reproduce the Complete Analysis
-
-Before running this workflow, make sure that the cleaned Calls for Service dataset generated by the Year-to-Year Stability analysis is available.
-
-```bash
-make -f makefiles/Geographic/Makefile all
-```
-
-This command automatically:
-
-1. Checks that the cleaned Calls for Service dataset is available.
-2. Cleans the Police Stops dataset.
-3. Generates the 2025 geographic area summary.
-4. Creates the geographic concentration and area gap figures.
-5. Runs the geographic sensitivity analysis.
-6. Renders the Quarto report to HTML.
-7. Runs all four Geographic test scripts.
-
-### Run Tests Separately
-
-```bash
-make -f makefiles/Geographic/Makefile test
-```
-
-### Generated Outputs
-
-| Directory | Contents |
-| --- | --- |
-| `data/Geographic/` | Cleaned Police Stops dataset |
-| `outcome/Geographic/` | Geographic figures, summaries, and sensitivity results |
-| `report/Geographic/` | Geographic analysis report |
-
-For detailed instructions, see the [Geographic Distribution README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Geographic/README.md).
-
-## C. Category Composition
-
-### Create the Environment
-
-```bash
-make -f makefiles/Category/Makefile env
-```
-
-This command creates or updates the `stat159-final-project` Conda environment.
-
-The Makefile manages the environment directly, so manual activation is not required.
-
-### Reproduce the Complete Analysis
-
-```bash
-make -f makefiles/Category/Makefile all
-```
-
-This command automatically:
-
-1. Inspects and prepares the original Calls for Service and Arrests datasets.
-2. Generates cleaned datasets.
-3. Renders the data inspection document to HTML.
-4. Analyzes call-category composition.
-5. Compares geographic area shares before and after excluding the most common call category.
-6. Examines arrest-charge composition across arrest types.
-7. Generates figures and numerical summaries.
-8. Runs all three automated test scripts.
-
-### Run Tests Separately
-
-```bash
-make -f makefiles/Category/Makefile test
-```
-
-### Generated Outputs
-
-| Directory | Contents |
-| --- | --- |
-| `data/Category/processed/` | Prepared Calls and Arrests datasets |
-| `outcome/Category/` | Analysis figures and numerical summaries |
-| `code/Category/` | Data inspection HTML and supporting resources |
-
-The current automated workflow generates the analysis outputs and data inspection HTML. Rendering a separate final PDF report is not included in the current Makefile.
-
-For detailed instructions, see the [Category Composition README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md).
+This command uses the active Binder environment instead of creating a separate Conda environment.
 
 ## Automated Testing
 
-Automated tests are included to verify selected data preparation and statistical calculation functions.
+The project contains nine automated test scripts that verify selected data preparation functions, statistical calculations, and analysis procedures.
 
 | Research Section | Test Scripts | Main Purpose |
 | --- | ---: | --- |
@@ -327,38 +167,35 @@ Automated tests are included to verify selected data preparation and statistical
 | Geographic Distribution | 4 | Stop cleaning, geographic summaries, plotting, and sensitivity calculations |
 | Year-to-Year Stability | 1 | Geographic shares, rankings, and year-to-year changes |
 | Category Composition | 3 | Category shares, area comparisons, and arrest-charge calculations |
+| **Total** | **9** | |
 
-In total, the project contains nine automated test scripts.
+The automated tests are included in the unified reproduction workflow.
 
-These tests help verify that selected functions behave as expected. However, passing the tests does not guarantee that every analytical assumption or interpretation is correct.
+Passing these tests helps verify that selected functions behave as expected, but does not guarantee that every analytical assumption or interpretation is correct.
 
 ## Reproducibility Verification
 
-The individual research section READMEs document successful execution of their analysis workflows and automated tests.
+The individual research section READMEs document the execution of their analysis workflows and automated tests.
 
 The Geographic Distribution and Year-to-Year Stability analyses also compared selected regenerated outputs against previously saved results.
 
-Some visual outputs may have small differences when generated in different software environments. These differences may result from graphics rendering, package versions, or operating system differences.
+Small differences in visual outputs may occur because of package versions, graphics rendering, or operating system differences. Although the unified environment specifies the required dependencies, not every package version is fully pinned.
 
-The original data snapshots, documented software environments, reusable functions, and automated workflows help reduce these sources of variation.
+Using the original data snapshots, documented software environment, reusable functions, and automated workflows helps reduce these sources of variation.
 
 ## Reproducing the Website
 
-The group website was developed using MyST Markdown.
-
-The website integrates the four research sections, data descriptions, visualizations, overall conclusions, reproduction instructions, author contributions, and references.
-
-The website source files are stored in `website/`, and the navigation and website configuration are defined in `myst.yml`.
+The group website was developed using MyST Markdown. Its source files are stored in `website/`, and its configuration and navigation are defined in `myst.yml`.
 
 ### Install MyST
 
-With Node.js and npm installed, install the MyST command-line interface if it is not already available:
+With Node.js and npm installed, run:
 
 ```bash
-npm install -g mystmd
+npm install -g mystmd@1.10.1
 ```
 
-### Preview the Website Locally
+### Preview the Website
 
 From the repository root, run:
 
@@ -376,22 +213,23 @@ To generate a static HTML version of the website, run:
 myst build --html
 ```
 
-The website can be rebuilt from its source files and the saved analysis figures.
+The generated website is stored in `_build/html/`.
 
-The statistical analysis workflows should be completed before rebuilding the website if any required figures or numerical results are missing.
+If any required analysis figures are missing, reproduce the statistical analyses before building the website.
+
+### Website Deployment
+
+The repository includes a GitHub Actions workflow that builds and deploys the website to GitHub Pages.
+
+The generated `_build/` directory is excluded from Git because the website can be rebuilt from its source files and saved analysis outputs.
 
 ## AI Documentation
 
 The team used AI assistance during different stages of the project, including understanding code, debugging, reviewing analysis methods, and resolving technical issues.
 
-Individual AI documentation files provide additional information about how AI was used in each research section.
+Documentation of AI assistance is available in the [project repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
 
-| Research Section | AI Documentation |
-| --- | --- |
-| Temporal Patterns | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai_documentation/Temporal-Patterns/AI_Documentation.md) |
-| Geographic Distribution | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai%20documentation/Geographic/ai_documentation.txt) |
-| Year-to-Year Stability | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai_documentation/Year-to-Year-Stability/AI_Documentation.md) |
-| Category Composition | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai%20documentation/Category/ai_documentation.txt) |
+See the [Team Contributions](contributions.md) page for individual contributions and personal reflections.
 
 ## Licensing
 
