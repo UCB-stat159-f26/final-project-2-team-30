@@ -107,30 +107,6 @@ Postal ZIP codes and Census ZCTAs are related but are not identical geographic u
 
 The original geographic data snapshots are retained in the project repository to support reproducibility. The export links document how the geographic data can be retrieved, although externally hosted data may change over time.
 
-### Berkeley City Boundary
-
-Local file:
-
-`data/raw/berkeley_city_boundary.geojson`
-
-This geographic boundary file is used to determine whether recorded police stop coordinates fall within the Berkeley city boundary.
-
-The original download source and version require confirmation.
-
-### 2020 Census ZIP Code Tabulation Areas
-
-Local file:
-
-`data/raw/berkeley_area_zcta_2020.geojson`
-
-This file contains geographic boundaries representing 2020 Census ZIP Code Tabulation Areas (ZCTAs) used in the Berkeley-area analysis.
-
-For background information about ZCTAs, see the [U.S. Census Bureau](https://www.census.gov/).
-
-The original download source and any preprocessing applied to this geographic file require confirmation.
-
-Postal ZIP codes and Census ZCTAs are related but are not identical geographic units. This distinction is considered when interpreting comparisons between calls for service and police stops.
-
 ## Statistical Methods
 
 The project uses descriptive statistical methods to examine temporal patterns, geographic concentration, year-to-year stability, and incident-category composition.
