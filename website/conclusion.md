@@ -8,7 +8,7 @@ title: Conclusion
 | --- | --- |
 | [A. Temporal Patterns](temporal.md) | Both event types had higher average daily counts on weekdays in 2024 and 2025. Calls peaked at 4 PM and stops at 1 PM; stops had slightly higher hourly HHI. |
 | [B. Geographic Distribution](geographic.md) | In 2025, the top three areas accounted for 69.70% of stops and 63.37% of calls. |
-| [D. Year-to-Year Stability](stability.md) | ZIP codes 94704, 94703, and 94710 ranked highest in all five years (2021–2025), averaging 63.49% of annual calls combined. Three areas showed opposite-direction changes in call and stop shares between 2024 and 2025. |
+| [D. Year-to-Year Stability](stability.md) | ZIP codes 94704, 94703, and 94710 ranked highest in all five years (2021–2025), averaging 63.48% of annual calls combined. Three areas showed opposite-direction changes in call and stop shares between 2024 and 2025. |
 | [C. Category Composition](category.md) | Call categories differed across areas, but the top three ZIP rankings remained unchanged after excluding traffic stops. On-view arrest records contained more distinct charges on average than the other arrest types in the sample. |
 
 ## Overall Interpretation
