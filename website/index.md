@@ -1,10 +1,17 @@
 ---
 title: Understanding Police Activity in Berkeley
+authors:
+  - name: Karen Liu Yau
+  - name: Zhixin Xie
+  - name: Peishan Zhou
+  - name: Siyu Lin
 ---
 
 **STAT 159: Reproducible and Collaborative Statistical Data Science**
 
 **UC Berkeley | Fall 2026 | Team 30**
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-30/main)
 
 ## Project Overview
 
