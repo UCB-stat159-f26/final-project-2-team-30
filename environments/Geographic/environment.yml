@@ -1,0 +1,11 @@
+name: stat159-geographic
+
+channels:
+  - conda-forge
+
+dependencies:
+  - r-base
+  - r-sf
+  - r-ggplot2
+  - r-ggrepel
+  - quarto

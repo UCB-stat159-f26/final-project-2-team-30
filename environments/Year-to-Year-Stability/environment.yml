@@ -1,0 +1,11 @@
+name: stat159-year-to-year-stability
+
+channels:
+  - conda-forge
+
+dependencies:
+  - r-base
+  - r-sf
+  - r-ggplot2
+  - r-ggrepel
+  - quarto
