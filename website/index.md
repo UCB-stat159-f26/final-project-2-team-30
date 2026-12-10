@@ -48,7 +48,7 @@ Builds on the geographic analysis by examining whether
 the distribution of police activity changes across years.
 :::
 
-:::{card} C. Category Composition
+:::{card} C. Incident Categories
 :link: category.md
 
 **What types of activity contribute to these patterns?**

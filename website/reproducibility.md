@@ -130,7 +130,7 @@ After creating the unified environment, individual analyses can be reproduced us
 | `make a` | A. Temporal Patterns |
 | `make b` | B. Geographic Distribution |
 | `make d` | D. Year-to-Year Stability |
-| `make c` | C. Category Composition |
+| `make c` | C. Incident Categories |
 | `make shared-data` | Shared data preparation for Parts B and D |
 | `make report` | All analyses and integrated HTML report |
 
@@ -141,7 +141,7 @@ Additional analysis-specific instructions are available in the individual README
 - [Temporal Patterns](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Temporal-Patterns/README.md)
 - [Geographic Distribution](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Geographic/README.md)
 - [Year-to-Year Stability](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Year-to-Year-Stability/README.md)
-- [Category Composition](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md)
+- [Incident Categories](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md)
 
 ## Reproduce the Project Using Binder
 
@@ -166,7 +166,7 @@ The project contains nine automated test scripts that verify selected data prepa
 | Temporal Patterns | 1 | Temporal classification, data cleaning, and statistical calculations |
 | Geographic Distribution | 4 | Stop cleaning, geographic summaries, plotting, and sensitivity calculations |
 | Year-to-Year Stability | 1 | Geographic shares, rankings, and year-to-year changes |
-| Category Composition | 3 | Category shares, area comparisons, and arrest-charge calculations |
+| Incident Categories | 3 | Category shares, area comparisons, and arrest-charge calculations |
 | **Total** | **9** | |
 
 The automated tests are included in the unified reproduction workflow.

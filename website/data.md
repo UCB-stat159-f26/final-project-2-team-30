@@ -62,8 +62,8 @@ depending on their research questions and available data.
 | --- | --- | --- |
 | A. Temporal Patterns | Calls for Service and Police Stops | 2024–2025 |
 | B. Geographic Distribution | Calls for Service and Police Stops | 2025 |
-| C. Category Composition | Calls for Service | 2016–2021 |
-| C. Category Composition | Arrest Records | October 31–November 25, 2026 |
+| C. Incident Categories | Calls for Service | 2016–2021 |
+| C. Incident Categories | Arrest Records | October 31–November 25, 2026 |
 | D. Year-to-Year Stability | Calls for Service | 2021–2025 |
 | D. Year-to-Year Stability | Calls for Service and Police Stops | 2024–2025 |
 
@@ -85,7 +85,7 @@ to support reproducibility.
 | `data/raw/berkeley_city_boundary.geojson` | Berkeley city boundary |
 | `data/raw/berkeley_area_zcta_2020.geojson` | 2020 Census ZIP Code Tabulation Area boundaries |
 
-### Category Composition Datasets
+### Incident Categories Datasets
 
 Part C uses separate snapshots of calls for service
 and arrest records.
@@ -131,7 +131,7 @@ Tabulation Areas (ZCTAs).
 The analysis uses recorded ZIP codes from the cleaned
 Calls for Service dataset prepared for Part D.
 
-### C. Category Composition
+### C. Incident Categories
 
 The category analysis focuses on the composition of
 calls for service and recorded arrest charges.

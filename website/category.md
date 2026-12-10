@@ -1,5 +1,5 @@
 ---
-title: C. Category Composition
+title: C. Incident Categories
 ---
 
 ## Overview
@@ -48,7 +48,7 @@ The study periods differ according to the research questions and available data 
 
 ### Calls for Service
 
-The Calls for Service analysis uses historical records with valid dates ranging from January 1, 2016, to December 30, 2021.
+The processed Calls for Service dataset contains 429,619 records. After restricting the analysis to Berkeley-labeled records with known ZIP codes and call categories, 428,489 records remain. Observed nonmissing dates range from January 1, 2016, to December 30, 2021. The eligible sample includes 90 records with missing dates.
 
 We focus on three high-volume ZIP areas:
 
@@ -56,15 +56,15 @@ We focus on three high-volume ZIP areas:
 - 94704
 - 94710
 
-The citywide distribution is included as a reference when comparing call category composition.
+The overall eligible sample is included as a reference when comparing call category composition. This reference is labeled Citywide in the figure.
 
-For the category composition analysis, the ten most common citywide call categories are retained, while all remaining categories are combined into an "Other" group.
+For the category composition analysis, the ten most common categories in the eligible sample are retained, while all remaining categories are combined into an "Other" group.
 
 ### Arrest Records
 
 The arrest analysis uses records with displayed dates from October 31 to November 25, 2026.
 
-Only arrest records with usable charge descriptions are included in the analysis.
+Of the 176 original arrest records, one record without a usable charge description is excluded, leaving 175 records for analysis.
 
 | Arrest Type | Number of Records |
 | --- | ---: |
@@ -75,7 +75,7 @@ Only arrest records with usable charge descriptions are included in the analysis
 
 Each distinct charge is counted once per arrest record.
 
-Because an arrest record may contain multiple distinct charges, the total number of charges can exceed the total number of arrest records.
+Because an arrest record may contain multiple distinct charges, the total number of record-charge combinations can exceed the total number of arrest records. The analysis contains 402 distinct record-charge combinations.
 
 Unlike Sections A, B, and D, this section uses different data snapshots and study periods. Therefore, its findings provide complementary information rather than direct comparisons across the same time period.
 
@@ -136,7 +136,8 @@ However, traffic stops account for only 7.8% of calls in ZIP code 94704.
 | Disturbance | 8.1% | 12.8% | 6.4% | 9.4% |
 | Security Check | 8.0% | 5.3% | 8.3% | 5.6% |
 | Audible Alarm | 2.7% | 3.4% | 8.0% | 5.4% |
-| Noise Disturbance | 3.0% | 7.4% | 2.8% | 4.0% |
+| Noise Disturbance | 3.0% | 7.4% | 1.3% | 4.0% |
+| Other | 49.6% | 45.6% | 47.3% | 47.9% |
 
 ZIP code 94704 has a higher proportion of disturbance calls (12.8%) and noise disturbance calls (7.4%) than the citywide proportions of 9.4% and 4.0%, respectively.
 
@@ -161,9 +162,9 @@ High-volume ZIP areas have different call category compositions. ZIP code 94704 
 
 ### Methodology
 
-Traffic stops are the most common individual call category citywide.
+Traffic Stop is the most common individual call category in the eligible sample. It refers to a category recorded in the Calls for Service dataset, not the separate Police Stops dataset used in other sections.
 
-To examine whether geographic concentration is mainly driven by traffic stops, we compare the geographic distribution of calls before and after excluding this category.
+To examine whether geographic concentration is mainly driven by traffic stops, we compare the geographic distribution of calls before and after excluding this category. Removing 43,858 Traffic Stop records reduces the eligible sample from 428,489 to 384,631 records.
 
 The original geographic share for area $i$ is calculated as:
 
@@ -226,7 +227,7 @@ The shares of ZIP codes 94703 and 94710 decrease slightly, but their rankings re
 
 ### Changes in Geographic Shares
 
-Using the reported percentages, we calculate the approximate changes in geographic shares.
+Changes in geographic shares are calculated using unrounded percentages and then rounded for presentation.
 
 | ZIP Code | Change in Share (pp) | Ranking Changed? |
 | --- | ---: | --- |
@@ -308,6 +309,7 @@ Possession of unlawful paraphernalia is the most frequently recorded charge.
 | Probation Violation | 29 |
 | Contempt of Court | 27 |
 | Burglary | 22 |
+| Conspiracy | 19 |
 
 ### Charge Composition by Arrest Type
 
@@ -357,7 +359,7 @@ The distribution of distinct charge counts differs across arrest types.
 | Summoned/Cited | 7.7% |
 | Taken into Custody | 5.9% |
 
-These results suggest that on-view arrest records tend to contain more distinct charges than records in the other two arrest categories.
+These results suggest that on-view arrest records tend to contain more distinct charges than records in the other two arrest categories. A higher number of recorded charges does not necessarily indicate greater offense severity.
 
 ### Number of Charges per Arrest Record
 
@@ -410,7 +412,9 @@ Call volumes alone conceal differences in the types of recorded activity. Catego
 - The arrest analysis covers a relatively short period from October 31 to November 25, 2026.
 - Only arrest records with usable charge descriptions are included.
 - Sample sizes differ substantially across arrest types.
-- Combining less common call categories into an "Other" group may hide differences among individual categories.
+- The "Other" group represents approximately 46%–50% of calls across the displayed areas and overall sample, potentially hiding differences among individual categories.
+- Calls for service and arrest records are not linked at the individual-record level.
+- Recorded charges do not necessarily represent convictions.
 - Excluding traffic stops does not account for every possible factor contributing to geographic concentration.
 - Recorded police calls and arrest charges should not be interpreted directly as measures of crime rates or community safety.
 - The analyses are descriptive and do not establish causal relationships.

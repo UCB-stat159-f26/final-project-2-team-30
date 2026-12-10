@@ -51,7 +51,7 @@ Local dataset:
 
 `data/Category/raw/Arrests_Log.csv`
 
-The arrest records used in the Category Composition contain displayed dates from October 31 to November 25, 2026.
+The arrest records used in the Incident Categories section contain displayed dates from October 31 to November 25, 2026.
 
 This dataset provides information about recorded arrests, arrest types, statutes, and charge descriptions.
 
@@ -109,7 +109,7 @@ The original geographic data snapshots are retained in the project repository to
 
 ## Statistical Methods
 
-Definitions, formulas, and interpretations of the descriptive statistical methods are provided in the [Temporal Patterns](temporal.md), [Geographic Distribution](geographic.md), [Year-to-Year Stability](stability.md), and [Category Composition](category.md) pages.
+Definitions, formulas, and interpretations of the descriptive statistical methods are provided in the [Temporal Patterns](temporal.md), [Geographic Distribution](geographic.md), [Year-to-Year Stability](stability.md), and [Incident Categories](category.md) pages.
 
 ## Software and Tools
 
