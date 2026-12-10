@@ -107,7 +107,7 @@ This allows us to identify areas that consistently account for a large proportio
 
 ### Annual Shares of the Top Three ZIP Codes
 
-:::{figure} ../figures/Year-to-Year-Stability/d1_top3_share.png
+:::{figure} ../outcome/Year-to-Year-Stability/d1_top3_share.png
 :label: fig-stability-top3
 :width: 100%
 :alt: Annual shares of calls for service for the three highest-volume ZIP codes from 2021 to 2025.
@@ -135,7 +135,7 @@ Although their annual percentages changed slightly, their rankings remained unch
 
 ### Geographic Distribution Across All ZIP Codes
 
-:::{figure} ../figures/Year-to-Year-Stability/d1_zip_heatmap.png
+:::{figure} ../outcome/Year-to-Year-Stability/d1_zip_heatmap.png
 :label: fig-stability-heatmap
 :width: 100%
 :alt: Heatmap showing annual geographic shares of calls for service across 13 ZIP codes from 2021 to 2025.
@@ -227,7 +227,7 @@ This approach allows us to examine whether changes in the geographic distributio
 
 ### Geographic Share Changes Between 2024 and 2025
 
-:::{figure} ../figures/Year-to-Year-Stability/d2_share_changes.png
+:::{figure} ../outcome/Year-to-Year-Stability/d2_share_changes.png
 :label: fig-stability-share-changes
 :width: 100%
 :alt: Scatter plot comparing changes in geographic shares of calls for service and police stops between 2024 and 2025.

@@ -91,7 +91,7 @@ Although police stops occurred less frequently than calls for service, their pro
 
 ### Hourly Patterns of Calls for Service
 
-:::{figure} ../figures/Temporal-Patterns/a1_calls_hourly.png
+:::{figure} ../outcome/Temporal-Patterns/a1_calls_hourly.png
 :label: fig-temporal-calls-hourly
 :width: 100%
 :alt: Average hourly calls for service by year and day type.
@@ -109,7 +109,7 @@ These results suggest that weekday and weekend differences in calls for service 
 
 ### Hourly Patterns of Police Stops
 
-:::{figure} ../figures/Temporal-Patterns/a1_stops_hourly.png
+:::{figure} ../outcome/Temporal-Patterns/a1_stops_hourly.png
 :label: fig-temporal-stops-hourly
 :width: 100%
 :alt: Average hourly police stops by year and day type.
@@ -185,7 +185,7 @@ We also compare the busiest hour, the percentage of annual events during that ho
 
 ### Hourly Distribution of Events
 
-:::{figure} ../figures/Temporal-Patterns/a2_hourly_proportions.png
+:::{figure} ../outcome/Temporal-Patterns/a2_hourly_proportions.png
 :label: fig-temporal-hourly-proportions
 :width: 100%
 :alt: Hourly distribution of calls for service and police stops.
@@ -203,7 +203,7 @@ Although the two event types followed similar overall patterns, their busiest ho
 
 ### Comparison of Hourly Concentration
 
-:::{figure} ../figures/Temporal-Patterns/a2_hhi_comparison.png
+:::{figure} ../outcome/Temporal-Patterns/a2_hhi_comparison.png
 :label: fig-temporal-hhi
 :width: 100%
 :alt: Comparison of hourly concentration using HHI.
