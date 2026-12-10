@@ -63,6 +63,52 @@ The Geographic Distribution and Year-to-Year Stability analyses use geographic b
 
 ### Berkeley City Boundary
 
+City of Berkeley. *City of Berkeley Boundary.* ArcGIS Feature Service. Source credits: Alameda County Registrar of Voters.
+
+- [Official Source Page](https://services1.arcgis.com/IYiCpZoSIq9lAxi8/ArcGIS/rest/services/CoB_Boundary/FeatureServer/3)
+- [GeoJSON Export Link](https://services1.arcgis.com/IYiCpZoSIq9lAxi8/ArcGIS/rest/services/CoB_Boundary/FeatureServer/3/query?where=1%3D1&outFields=CityName&returnGeometry=true&outSR=4326&f=geojson)
+
+Local file:
+
+`data/raw/berkeley_city_boundary.geojson`
+
+This geographic boundary file is used to filter police stops based on their recorded coordinates and retain locations within the Berkeley city boundary.
+
+The geographic data were exported in GeoJSON format using the WGS 84 coordinate reference system (EPSG:4326) and saved under a project-specific filename.
+
+### 2020 Census ZIP Code Tabulation Areas
+
+U.S. Census Bureau. *2020 Census ZIP Code Tabulation Areas (ZCTAs).* TIGERweb, Census 2020.
+
+- [Official Source Page](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/84)
+- [GeoJSON Export Link](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/84/query?geometry=-122.36,37.80,-122.22,37.95&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID&returnGeometry=true&outSR=4326&f=geojson)
+
+Local file:
+
+`data/raw/berkeley_area_zcta_2020.geojson`
+
+This geographic boundary file is used to assign police stops to 2020 Census ZIP Code Tabulation Areas based on their recorded geographic coordinates.
+
+The geographic data were exported using a bounding box covering Berkeley and surrounding areas, with the following parameters:
+
+| Parameter | Value |
+| --- | --- |
+| Western longitude | -122.36 |
+| Southern latitude | 37.80 |
+| Eastern longitude | -122.22 |
+| Northern latitude | 37.95 |
+| Coordinate reference system | EPSG:4326 |
+| Geographic identifier | GEOID |
+| File format | GeoJSON |
+
+The exported data were saved under a project-specific filename.
+
+Postal ZIP codes and Census ZCTAs are related but are not identical geographic units. This distinction is considered when interpreting comparisons between calls for service and police stops.
+
+The original geographic data snapshots are retained in the project repository to support reproducibility. The export links document how the geographic data can be retrieved, although externally hosted data may change over time.
+
+### Berkeley City Boundary
+
 Local file:
 
 `data/raw/berkeley_city_boundary.geojson`
