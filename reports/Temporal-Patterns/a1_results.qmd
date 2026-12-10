@@ -97,7 +97,7 @@ Although police stops occurred less frequently than calls for service, their pro
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../../figures/Temporal-Patterns/a1_calls_hourly.png")
+knitr::include_graphics("../../outcome/Temporal-Patterns/a1_calls_hourly.png")
 ```
 
 The hourly patterns show that the differences between weekdays and weekends vary throughout the day.
@@ -116,7 +116,7 @@ The results suggest that weekday and weekend differences in calls for service ar
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../../figures/Temporal-Patterns/a1_stops_hourly.png")
+knitr::include_graphics("../../outcome/Temporal-Patterns/a1_stops_hourly.png")
 ```
 
 Police stops also showed differences between weekdays and weekends.

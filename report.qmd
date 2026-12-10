@@ -1,0 +1,608 @@
+---
+title: Berkeley Police Activity Report
+author:
+  - Karen Liu Yau
+  - Zhixin Xie
+  - Siyu Lin
+  - Peishan Zhou
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+    html-math-method: mathml
+engine: knitr
+execute:
+  warning: false
+  message: false
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+
+# Introduction
+
+## Project Overview
+
+The Berkeley Police Department (BPD) provides publicly available data through the Berkeley Police Transparency Hub, allowing researchers to examine patterns in recorded police activity. However, total numbers of calls for service, police stops, and arrests do not fully explain when these events occur, where they are concentrated, or how their characteristics vary across different areas and years.
+
+In this project, we investigate police activity in Berkeley, California, from four perspectives: temporal patterns, geographic distribution, incident categories, and year-to-year stability. Rather than reproducing findings from an existing police report, we develop our own research questions and use publicly available data to explore these patterns.
+
+## Main Research Questions
+
+Our project is organized around four main research questions:
+
+- **Part A — Temporal Patterns:** When does police activity occur?
+- **Part B — Geographic Distribution:** Where is police activity concentrated?
+- **Part C — Incident Categories:** What types of activity contribute to these patterns?
+- **Part D — Year-to-Year Stability:** Do geographic patterns remain stable over time?
+
+Each part addresses its main question through more specific research questions, supported by data cleaning, statistical summaries, visualizations, and sensitivity analyses.
+
+## Data and Analytical Scope
+
+We use three primary datasets from the Berkeley Police Transparency Hub: Calls for Service, Police Stop Data, and Arrests Data.
+
+Parts A and B primarily examine calls for service and police stops during 2024 and 2025. Part D extends the geographic analysis of calls for service across 2021–2025 and compares changes in calls and stops between 2024 and 2025. Part C uses a separate historical Calls for Service dataset covering 2016–2021 and a more recent Arrests dataset from 2026 to examine category composition.
+
+Because these datasets cover different time periods and represent different types of recorded activity, we analyze them according to their respective research questions rather than treating them as directly matched observations.
+
+Our goal is to identify meaningful descriptive patterns while acknowledging limitations in data coverage, geographic classification, and interpretation. The following sections present each analysis and its findings before discussing the overall implications of the project.
+
+# Part A: Temporal Patterns
+
+## Main Research Question
+
+**When does police activity occur?**
+
+## A1: Weekday and Weekend Patterns
+
+### Research Question
+
+How do hourly patterns of calls for service and police stops differ between weekdays and weekends in Berkeley during 2024 and 2025? Which hours show the largest differences?
+
+### Data and Methods
+
+We used Berkeley Police Department calls for service and police stop records from January 1, 2024, through December 31, 2025. Calls for service include public requests and officer-initiated activity, while duplicate person-level police stop records were removed to count unique stops.
+
+After converting timestamps to Berkeley local time, we classified each event by year, hour, and day type. Weekdays were defined as Monday through Friday, and weekends as Saturday and Sunday.
+
+Because each year has more weekdays than weekend days, we compared average event counts per calendar day rather than total counts. We calculated the difference between weekday and weekend hourly averages and identified the three hours with the largest absolute differences for each year and event type.
+
+### Results
+
+Both calls for service and police stops occurred more frequently on weekdays than weekends in both years.
+
+| Year | Event Type | Weekday Average | Weekend Average |
+|---|---|---:|---:|
+| 2024 | Calls for Service | 173.19 | 153.22 |
+| 2025 | Calls for Service | 171.39 | 146.23 |
+| 2024 | Police Stops | 13.10 | 9.43 |
+| 2025 | Police Stops | 12.99 | 9.12 |
+
+*Table: Average daily event counts by year and day type.*
+
+#### Hourly Patterns of Calls for Service
+
+![Average hourly calls for service by year and day type.](outcome/Temporal-Patterns/a1_calls_hourly.png){#fig-a1-calls-hourly}
+
+The largest weekday-weekend difference in calls for service occurred at 12 PM in 2024, with approximately 10.68 calls per weekday compared with 7.31 per weekend day. In 2025, the largest difference occurred at 4 PM, with 11.78 calls per weekday compared with 7.90 per weekend day.
+
+These differences were particularly noticeable during daytime hours.
+
+#### Hourly Patterns of Police Stops
+
+![Average hourly police stops by year and day type.](outcome/Temporal-Patterns/a1_stops_hourly.png){#fig-a1-stops-hourly}
+
+Police stops showed a similar pattern. The largest difference occurred at 12 PM in 2024, with approximately 0.89 stops per weekday and 0.29 per weekend day. In 2025, the largest difference occurred at 1 PM, with approximately 0.93 stops per weekday and 0.31 per weekend day.
+
+Across both years and event types, the three largest absolute hourly differences were positive, indicating higher weekday activity during those hours. Although the precise peak hours differed, the overall weekday-weekend pattern was consistent.
+
+### Limitations
+
+These results are descriptive and do not establish causal relationships. Calls for service include officer-initiated records, and police stops may reflect enforcement practices and staffing levels rather than underlying crime rates.
+
+The analysis also does not adjust for seasonal changes, public holidays, special events, population differences, or changes in police staffing. Public holidays were classified by their day of the week, and the analysis assumes adequate coverage of the study period.
+
+## A2: Hourly Concentration
+
+### Research Question
+
+Are police stops more concentrated during certain hours of the day than calls for service in Berkeley during 2024 and 2025? How did their hourly concentrations change between the two years?
+
+### Data and Methods
+
+We used the same cleaned calls for service and police stop datasets as A1, covering Berkeley from January 1, 2024, through December 31, 2025.
+
+To compare hourly distributions despite differences in total event counts, we calculated the proportion of annual events occurring during each hour.
+
+We measured concentration using the Herfindahl-Hirschman Index (HHI):
+
+$$
+HHI = \sum_{h=0}^{23} p_h^2
+$$
+
+Here, $p_h$ represents the proportion of annual events occurring during hour $h$. A higher HHI indicates greater concentration, while the minimum value of approximately 0.04167 represents an equal distribution across all 24 hours.
+
+We also identified each event type's busiest hour, its percentage of annual events, and the combined percentage occurring during the four busiest hours.
+
+### Results
+
+#### Hourly Distribution of Events
+
+![Hourly distribution of calls for service and police stops during 2024 and 2025.](outcome/Temporal-Patterns/a2_hourly_proportions.png){#fig-a2-hourly-proportions}
+
+Both event types showed relatively low activity during the early morning, followed by increased activity during the daytime.
+
+Calls for service reached their highest hourly percentage at 4 PM in both years, while police stops peaked at 1 PM. Police stops also showed more variation across hours, although both event types followed similar general daily patterns.
+
+#### Comparison of Hourly Concentration
+
+![Comparison of hourly concentration using the Herfindahl-Hirschman Index.](outcome/Temporal-Patterns/a2_hhi_comparison.png){#fig-a2-hhi-comparison}
+
+| Year | Event Type | HHI | Peak Hour | Peak Hour Share |
+|---|---|---:|---|---:|
+| 2024 | Calls for Service | 0.04719 | 4 PM | 6.14% |
+| 2024 | Police Stops | 0.04947 | 1 PM | 6.84% |
+| 2025 | Calls for Service | 0.04760 | 4 PM | 6.50% |
+| 2025 | Police Stops | 0.04885 | 1 PM | 6.36% |
+
+*Table: Hourly concentration measurements for calls for service and police stops.*
+
+Police stops had slightly higher HHI values than calls for service in both years, indicating greater hourly concentration. However, all four values were relatively close to the minimum possible HHI of 0.04167, suggesting that neither event type was extremely concentrated within a few hours.
+
+The HHI difference between calls and stops became smaller in 2025. The four busiest hours accounted for approximately 24% of annual events for both event types.
+
+Although police stops had higher HHI values, they did not always have higher peak-hour percentages. This is because HHI measures the entire 24-hour distribution rather than only the busiest hour.
+
+### Limitations
+
+This analysis is descriptive and does not establish causal relationships. Hourly concentration may be influenced by police staffing, enforcement schedules, traffic patterns, seasonal activity, and special events, which were not directly controlled for.
+
+Calls for service also include officer-initiated activity, so they do not measure public demand or criminal activity alone. No statistical significance tests were conducted, and the observed differences should not be interpreted as statistically significant.
+
+# Part B: Geographic Distribution
+
+## Main Research Question
+
+**Where is police activity concentrated?**
+
+## Data and Approach
+
+For this part, we studied the geographic distribution of calls for service and police stops in Berkeley in 2025. We wanted to understand whether calls or stops were more concentrated in certain areas, and which areas had the largest differences between their shares of calls and stops.
+
+We used cleaned data containing 59,369 calls for service and 4,310 unique police stops, covering 13 area codes. For calls, we selected Berkeley records with valid ZIP codes and excluded flagged non-Berkeley addresses. For stops, we counted each stop ID once, filtered locations using the Berkeley city boundary, and assigned each stop to a 2020 Census ZIP Code Tabulation Area (ZCTA).
+
+We calculated the percentage of total calls and stops in each area. We then created two visualizations to compare geographic concentration and the differences between call and stop shares.
+
+## B1. Geographic Concentration
+
+**Are calls for service more geographically concentrated than police stops?**
+
+![Cumulative share of 2025 calls and police stops, with areas ranked separately from highest to lowest count.](outcome/Geographic/concentration_2025.png){#fig-b-concentration}
+
+The figure shows the cumulative percentages of calls and stops as areas are added from highest to lowest count. Each group of areas is ranked separately.
+
+We found that police stops were more geographically concentrated than calls for service. The top three areas accounted for 69.70% of stops, compared with 63.37% of calls. For stops, the top three areas were 94704, 94710, and 94702. For calls, they were 94704, 94703, and 94710.
+
+Area 94704 had the largest number of both calls and stops. Overall, the results suggest that stops were more concentrated in a few areas, while calls were more spread across the included areas.
+
+## B2. Differences Between Call and Stop Shares
+
+**Which areas show the largest differences between their shares of citywide calls for service and police stops?**
+
+![Difference between stop share and call share in 2025, measured in percentage points.](outcome/Geographic/area_gaps_2025.png){#fig-b-area-gaps}
+
+For each area, we calculated its percentage of total calls and total stops. We then subtracted the call percentage from the stop percentage. A positive gap means the area had a larger share of stops, while a negative gap means it had a larger share of calls.
+
+Area 94704 had the largest positive gap. It accounted for 31.44% of stops but only 25.87% of calls, giving a difference of +5.57 percentage points.
+
+Area 94703 had the largest negative gap. It accounted for 20.80% of calls and 16.26% of stops, giving a difference of −4.53 percentage points.
+
+Other areas with relatively large gaps included 94702, 94705, and 94720. These results show that the geographic distribution of stops did not always match the distribution of calls for service.
+
+## Sensitivity Analysis
+
+While checking the cleaned Calls data, we noticed that some records had ZIP codes usually associated with neighboring cities, even though their recorded city was Berkeley. For example, one call at 1200 Haskell Street was recorded with ZIP code 94608.
+
+Instead of changing the original data, we conducted a sensitivity analysis to see whether excluding some of these ZIP codes would change our results.
+
+We compared three scenarios:
+
+| Scenario | Calls Top 3 Share | Stops Top 3 Share |
+|---|---:|---:|
+| Original data | 63.37% | 69.70% |
+| Exclude 94608, 94609, and 94618 | 63.44% | 69.70% |
+| Also exclude 94706 | 64.00% | 69.70% |
+
+For Part 1, police stops remained more concentrated than calls in all three scenarios. The HHI results also supported this finding. The Stops HHI was approximately 0.2044, while the Calls HHI ranged from 0.1757 to 0.1791.
+
+For Part 2, the five areas with the largest absolute gaps remained the same. However, 94702 and 94705 switched positions in the most restrictive scenario. Areas 94704 and 94703 continued to have the largest positive and negative gaps.
+
+These results suggest that our main findings are reasonably stable under the tested ZIP code exclusions.
+
+## Limitations and Conclusion
+
+One limitation is that calls and stops use different geographic information. Calls are grouped by recorded postal ZIP codes, while stops are assigned to Census ZCTAs using coordinates. ZIP codes and ZCTAs do not always have exactly the same boundaries, so our comparison is approximate.
+
+Also, we used the recorded city and address flags to filter calls rather than checking every call against the Berkeley city boundary. Some ZIP codes may be incorrectly recorded, and we cannot confirm the exact location of every call. The sensitivity scenarios are hypothetical checks, not evidence that all excluded calls occurred outside Berkeley.
+
+Overall, our analysis found that police stops were more geographically concentrated than calls for service in 2025. We also found noticeable differences between the geographic shares of calls and stops, especially in areas 94704 and 94703. Although the ZIP code inconsistencies are a limitation, our main findings remained similar in the sensitivity analysis.
+
+# Part C: Incident Categories
+
+## Main Research Question
+
+**What types of activity contribute to these patterns?**
+
+Part C examines how the composition of recorded police activity differs across geographic areas and arrest types, using data from the Berkeley Police Transparency Hub. It uses a historical Calls for Service dataset for Questions C1 and C2 and a separate, more recent Arrests dataset for C3. These datasets cover different periods and are not linked to one another.
+
+## C1: Call-Category Composition in High-Volume Areas
+
+### Research Question
+
+How does the composition of call categories differ between Berkeley's three highest-volume ZIP areas and the overall eligible Calls for Service sample?
+
+### Data and Methods
+
+We used the Calls for Service dataset containing 429,619 records, with observed dates from January 1, 2016, through December 30, 2021. For the category analysis, we retained 428,489 Berkeley-labeled records with known ZIP codes and call categories. The term *overall sample* refers to these eligible records, not to all activity in Berkeley.
+
+We identified the three highest-volume ZIP areas using Berkeley-labeled calls with recorded ZIP codes: 94704, 94703, and 94710. We then calculated the percentage of eligible calls assigned to each category within each area and compared it with the overall eligible sample. The figure displays the ten most common overall categories; all remaining categories are grouped as *Other*.
+
+### Results
+
+![Call-category composition in the three highest-volume ZIP areas and the overall eligible sample.](outcome/Category/q1_category_composition.png){#fig-c1-category-composition}
+
+The three areas had different mixtures of recorded calls. In ZIP 94703, **Traffic Stop** accounted for approximately 12.3% of eligible calls versus 10.2% overall, while **Security Check** accounted for 8.0% versus 5.6% overall. In ZIP 94704, **Disturbance** accounted for 12.8% versus 9.4% overall, and **Noise Disturbance** accounted for 7.4% versus 4.0% overall.
+
+In ZIP 94710, Traffic Stop (13.5%), Security Check (8.3%), and Audible Alarm (8.0%) all exceeded their overall sample shares of approximately 10.2%, 5.6%, and 5.4%, respectively. The *Other* group still represented approximately 46–50% of calls across the displayed areas, so the named categories do not describe every recorded activity.
+
+These comparisons show that high call volumes can reflect different types of recorded activity. The Traffic Stop category here is a **Calls for Service classification**, not a count from the separate police stops dataset used elsewhere in the report.
+
+## C2: Geographic Rankings After Excluding the Most Common Category
+
+### Research Question
+
+Do the original three high-volume ZIP areas remain prominent after the most common call category is excluded?
+
+### Data and Methods
+
+Using the same 428,489 eligible Calls for Service records, we identified **CFS T - Traffic Stop** as the most frequent category, with 43,858 records. We excluded that category, recalculated each ZIP area's share of the remaining calls, and compared the rankings before and after exclusion. Shares were calculated using the corresponding total number of eligible records in each sample.
+
+### Results
+
+![ZIP-area shares before and after excluding the Traffic Stop call category.](outcome/Category/q2_area_shares_before_after.png){#fig-c2-area-exclusion}
+
+Excluding Traffic Stop records reduced the eligible sample from **428,489 to 384,631 calls**. The original three areas retained their rankings: 94704 remained first, 94703 second, and 94710 third.
+
+| ZIP Area | Before Exclusion | After Exclusion | Rank Before | Rank After |
+|:---|---:|---:|---:|---:|
+| 94704 | 26.54% | 27.25% | 1 | 1 |
+| 94703 | 21.19% | 20.71% | 2 | 2 |
+| 94710 | 16.54% | 15.94% | 3 | 3 |
+
+*Table: Shares and rankings of the original three high-volume ZIP areas before and after excluding Traffic Stop records.*
+
+ZIP 94704's share increased slightly even though its call count decreased. This is possible because both the area's count and the overall denominator declined. The unchanged rankings suggest that the three areas' prominence is not explained solely by Traffic Stop records, although this finding applies only to the particular exclusion examined here.
+
+## C3: Recorded Charges Across Arrest Types
+
+### Research Question
+
+Which charge descriptions occur most frequently, and how do charge composition and the number of distinct charges per record differ across arrest types?
+
+### Data and Methods
+
+We analyzed a separate Arrests data snapshot containing **176 records**, with displayed dates from October 31 through November 25, 2026. We excluded one record without a usable charge description, leaving **175 records**: 132 On-View Arrest IBR, 26 Summoned/Cited IBR, and 17 Taken into Custody IBR.
+
+We split charge-description fields into individual descriptions, removed empty entries, and counted each distinct description only once per arrest record. This produced 402 distinct record-charge combinations. Because a record may contain several charges, charge frequencies can overlap. We also calculated percentages within each arrest type and grouped records by whether they contained one, two, or three or more distinct charges.
+
+### Results
+
+#### Most Frequent Recorded Charges
+
+![Ten most frequent recorded charge descriptions, counted once per arrest record.](outcome/Category/q3_top_arrest_charges.png){#fig-c3-top-charges}
+
+The most frequent charge description was **Possession of Unlawful Paraphernalia** (34 records), followed by **Probation Violation** (29), **Contempt of Court** (27), **Burglary** (22), and **Conspiracy** (19). These are counts of records containing each description, not counts of distinct arrests or convictions.
+
+#### Charge Composition by Arrest Type
+
+![Percentage of eligible records containing selected charge descriptions within each arrest type.](outcome/Category/q3_charges_by_arrest_type.png){#fig-c3-charges-by-type}
+
+Charge patterns differed across the three arrest types. Possession of Unlawful Paraphernalia appeared in **50.0%** of Summoned/Cited records. Probation Violation and Contempt of Court appeared in approximately **21.2%** and **20.5%** of On-View records, respectively. Outside Warrant Misdemeanor and Outside Warrant Felony appeared in approximately **41.2%** and **35.3%** of Taken into Custody records.
+
+These percentages use the number of eligible records *within each arrest type* as their denominator. They need not sum to 100%, because a single arrest record can include more than one charge.
+
+#### Number of Distinct Charges per Record
+
+![Distribution of records containing one, two, or three or more distinct charges by arrest type.](outcome/Category/q3_charge_count_distribution.png){#fig-c3-charge-groups}
+
+Approximately **43.9%** of On-View records contained three or more distinct charges, compared with **7.7%** of Summoned/Cited records and **5.9%** of Taken into Custody records. By contrast, records with a single distinct charge accounted for 76.9% of Summoned/Cited records and 58.8% of Taken into Custody records.
+
+![Distribution of distinct charge counts per arrest record, including individual observations.](outcome/Category/q3_charge_count_boxplot.png){#fig-c3-charge-count-spread}
+
+| Arrest Type | Usable Records | Mean Charges | Median Charges | Maximum Charges |
+|:---|---:|---:|---:|---:|
+| On-View Arrest IBR | 132 | 2.58 | 2 | 7 |
+| Summoned/Cited IBR | 26 | 1.42 | 1 | 5 |
+| Taken into Custody IBR | 17 | 1.47 | 1 | 3 |
+
+*Table: Summary of distinct charge counts per record, by arrest type.*
+
+The larger mean and median for On-View records indicate that they generally included more distinct charge descriptions in this sample. However, a higher number of descriptions does not necessarily indicate more severe offenses.
+
+```{=latex}
+\clearpage
+```
+
+![Number of eligible arrest records supporting each arrest-type comparison.](outcome/Category/q3_sample_size_by_arrest_type.png){#fig-c3-arrest-sample-sizes}
+
+The groups are unequal in size, particularly the 17 Taken into Custody records. A single record in that group represents approximately 5.9 percentage points, so apparent differences should be interpreted cautiously.
+
+### Limitations
+
+This section is descriptive and does not estimate causal effects or perform formal significance tests. The Calls and Arrests datasets cover different periods, were analyzed separately, and cannot identify which calls resulted in arrests. Recorded ZIP codes are not equivalent to precise geographic coordinates, and the analysis compares counts and proportions rather than population-adjusted rates.
+
+The Calls analysis excludes records without required ZIP or category information, while undated records may remain when those fields are available. Charge descriptions were treated as recorded: similar legal terms, warrants, procedural violations, and other labels were not combined into a single underlying offense. The Arrests dataset covers a short period and includes small groups, so these results should not be generalized to all arrests or interpreted as direct measures of crime or individual risk.
+
+```{=latex}
+\clearpage
+```
+
+# Part D: Year-to-Year Stability
+
+## Main Research Question
+
+**Do geographic patterns remain stable over time?**
+
+## D1: Geographic Stability
+
+### Research Question
+
+This section examines whether the geographic distribution of calls for service remained stable in Berkeley from 2021 to 2025.
+
+Our research question is:
+
+**Which areas consistently account for a large share of calls for service across complete years?**
+
+We focus on the annual share of calls for service in each ZIP code to identify areas that consistently account for a large proportion of citywide records.
+
+### Data and Methods
+
+We used the Berkeley Police Department's Calls for Service dataset to examine geographic patterns from 2021 to 2025. The original dataset contains 351,184 records, including information about incident dates, ZIP codes, and call sources.
+
+First, we converted the recorded timestamps from UTC to Berkeley local time. We kept records from 2021 through 2025 with City recorded as Berkeley and valid five-digit ZIP codes. After these basic filters, 306,590 records remained.
+
+We then applied additional geographic cleaning rules. We excluded 1,847 records with nonempty NonBerkeley_Address fields because their geographic assignments were potentially inconsistent or uncertain. This included 20 records with possible Berkeley addresses but uncertain ZIP assignments. We also excluded three records associated with Santa Rita Jail, located outside Berkeley. The final cleaned dataset contained 304,740 records. These steps are implemented in `code/Year-to-Year-Stability/clean_calls.R`.
+
+Next, we grouped the records by year and ZIP code. For each year, we calculated the percentage of calls belonging to each ZIP code by dividing the number of calls in that ZIP code by the total number of retained calls in the same year.
+
+Finally, we ranked ZIP codes by their annual shares and identified the three areas with the highest shares each year. We compared these rankings across five years to examine whether the geographic concentration of calls for service remained stable.
+
+### Results
+
+Our analysis shows that the geographic distribution of calls for service remained relatively stable from 2021 to 2025. The same three ZIP codes consistently accounted for the largest shares of calls each year.
+
+ZIP code 94704 ranked first in all five years, with an average annual share of 25.96%. ZIP code 94703 ranked second, with an average share of 20.16%, followed by 94710 with 17.37%.
+
+| ZIP Code | Years in Top 3 | Average Annual Share |
+|----------|----------------|----------------------|
+| 94704 | 5 | 25.96% |
+| 94703 | 5 | 20.16% |
+| 94710 | 5 | 17.37% |
+
+#### Annual Changes in the Top Three ZIP Codes
+
+The following line chart shows how the annual shares changed between 2021 and 2025.
+
+![Annual shares of calls for service for the top three ZIP codes](outcome/Year-to-Year-Stability/d1_top3_share.png){#fig-d1-top3-share}
+
+Although the percentages changed slightly across years, the ranking of the three ZIP codes remained the same. This suggests that the geographic concentration of recorded calls was relatively stable during the study period.
+
+#### Geographic Distribution Across All ZIP Codes
+
+The following heatmap compares the annual shares of calls for service across all 13 ZIP codes.
+
+![Annual geographic distribution of calls for service](outcome/Year-to-Year-Stability/d1_zip_heatmap.png){#fig-d1-zip-heatmap}
+
+The heatmap shows that 94704, 94703, and 94710 consistently accounted for large shares of calls. Most other ZIP codes had smaller shares throughout the five-year period.
+
+### Sensitivity Analysis
+
+To check whether our findings depend on officer-initiated calls, we repeated the analysis after excluding records classified as "Officer Initiated."
+
+Excluding officer-initiated records reduced the annual number of calls, but the three highest-ranked ZIP codes remained the same across all five years.
+
+ZIP code 94704 still ranked first, followed by 94703 and 94710. This ranking was consistent across all five years.
+
+These results suggest that our main finding about geographic stability does not depend on including officer-initiated calls. However, removing these records may still change the exact percentage of calls in each ZIP code.
+
+#### Geographic ZIP Code Sensitivity Check
+
+We also conducted a sensitivity check to examine whether ZIP codes commonly associated with neighboring cities affected our main findings. As a hypothetical test, we excluded records assigned to ZIP codes 94608, 94609, and 94618. These ZIP codes were selected for sensitivity testing, not because all records associated with them were confirmed to be outside Berkeley.
+
+This exclusion removed 287 calls from the cleaned dataset across 2021–2025. After recalculating the annual geographic shares and rankings, ZIP codes 94704, 94703, and 94710 remained the top three areas in the same order for all five years.
+
+These results suggest that our main finding about geographic stability is robust to this particular exclusion. However, this check does not resolve possible ZIP code assignment errors within the retained records.
+
+### Limitations
+
+This analysis has several limitations.
+
+First, we excluded records with missing or invalid geographic information, including records with nonempty NonBerkeley_Address fields and three Santa Rita Jail records. Some excluded records may have represented actual activity in Berkeley. These exclusions could affect the geographic shares if missing or uncertain locations were not distributed evenly across ZIP codes.
+
+Second, we relied on the ZIP codes recorded in the Calls for Service dataset rather than independently verifying every location with geographic coordinates. Some retained records have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley and their NonBerkeley_Address field is empty. This does not necessarily mean these calls occurred outside Berkeley, because postal ZIP codes do not always align with city boundaries. However, some records may contain incorrect ZIP code assignments, which could affect the geographic shares in our analysis. ZIP code areas also differ in population and geographic size, so a higher share of calls does not necessarily mean a higher crime rate or greater public safety risk.
+
+Third, although we checked that records were available throughout 2021 to 2025, we cannot confirm that every incident was recorded in the dataset. Changes in reporting practices may also affect comparisons across years.
+
+Finally, our analysis describes the geographic distribution of recorded calls for service. It does not explain why some areas have more calls or whether police resources are distributed appropriately.
+
+## D2: Changes in Calls and Stops
+
+### Research Question
+
+How did the geographic distributions of calls for service and police stops change between 2024 and 2025, and which areas showed changes in opposite directions?
+
+This analysis compares the geographic distribution of calls for service and police stops in Berkeley across 2024 and 2025. Rather than focusing only on the total number of records, we examine how each area's share of recorded activity changed between the two years. We also identify areas where the share of calls for service increased while the share of police stops decreased, or vice versa.
+
+### Data and Methods
+
+#### Data Sources and Geographic Matching
+
+We used two Berkeley Police Department datasets: Calls for Service and Police Stops. Our analysis compares geographic distributions in 2024 and 2025 using separately cleaned datasets.
+
+For calls for service, we converted UTC timestamps to Berkeley local time and retained records from 2021 through 2025 with City recorded as Berkeley and valid five-digit ZIP codes. We excluded 1,847 records with nonempty NonBerkeley_Address fields because their geographic assignments were potentially inconsistent or uncertain. We also excluded three records associated with Santa Rita Jail, which is located outside Berkeley. The resulting cleaned Calls dataset contains 304,740 records across 2021–2025.
+
+For police stops, we used the cleaned dataset prepared by the geographic distribution team. Stops were restricted to records identified as Berkeley, checked against the Berkeley city boundary using geographic coordinates, and assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs). Duplicate stop IDs and records that did not meet the geographic matching requirements were excluded.
+
+The final D2 analysis includes 60,642 calls and 4,362 stops in 2024, and 59,369 calls and 4,310 stops in 2025. We used the union of geographic areas represented in the cleaned Calls and Stops datasets, resulting in 13 study areas. Areas with no records in a dataset were assigned zero counts.
+
+#### Annual Shares and Changes
+
+For each year, we calculated the number of calls for service and police stops in each geographic area. We then divided each area's count by the total number of records across the 13 study areas in that year to calculate its annual share.
+
+We calculated the change in each area's share by subtracting its 2024 share from its 2025 share. These changes are measured in percentage points (pp), not percent changes.
+
+Finally, we identified areas with opposite-direction changes. An area was classified as having opposite-direction changes if its share of calls increased while its share of stops decreased, or if its share of calls decreased while its share of stops increased.
+
+### Results
+
+#### Geographic Changes in Calls and Stops
+
+The geographic distributions of calls for service and police stops changed between 2024 and 2025. The scatter plot below compares the percentage-point changes in each area's share of calls and stops across the 13 study areas.
+
+![Changes in geographic shares of calls for service and police stops from 2024 to 2025.](outcome/Year-to-Year-Stability/d2_share_changes.png){#fig-d2-changes width="85%"}
+
+Each point represents one geographic area. The horizontal axis shows the change in its share of calls for service, while the vertical axis shows the change in its share of police stops. Red points indicate areas where the two shares changed in opposite directions, while blue points indicate areas without opposite-direction changes.
+
+#### Key Findings
+
+Three of the 13 study areas showed opposite-direction changes between 2024 and 2025: 94702, 94705, and 94720. These areas experienced increases in one measure's geographic share and decreases in the other.
+
+Area 94702 showed an increase of 0.367 percentage points in its share of calls for service, while its share of police stops decreased by 2.042 percentage points. Area 94705 showed a similar pattern, with call share increasing by 0.124 percentage points and stop share decreasing by 0.728 percentage points.
+
+Area 94720 showed the reverse pattern. Its call share decreased slightly by 0.008 percentage points, while its stop share increased by 0.334 percentage points.
+
+In contrast, area 94704 experienced increases in both measures. Its share of calls increased by 0.357 percentage points, while its share of stops increased by 5.029 percentage points. This was the largest increase in stop share among the 13 study areas.
+
+Overall, the results indicate that changes in the geographic distributions of calls for service and police stops were not always aligned. However, opposite-direction changes were limited to three areas after applying the revised geographic cleaning rules.
+
+### Sensitivity Analysis
+
+#### Geographic ZIP Code Sensitivity Check
+
+We conducted an additional sensitivity check to examine whether ZIP codes commonly associated with neighboring cities affected our results. As a hypothetical test, we excluded calls assigned to ZIP codes 94608, 94609, and 94618 while keeping the cleaned police stops dataset unchanged. This exclusion was not intended to classify all records in these ZIP codes as outside Berkeley.
+
+The exclusion removed 145 calls from the 2024–2025 dataset. After recalculating geographic call shares and year-to-year changes, the opposite-direction classifications remained unchanged across all 13 study areas. ZIP codes 94702, 94705, and 94720 continued to show changes in opposite directions between calls and stops.
+
+These results suggest that the identified opposite-direction patterns are robust to this particular exclusion. However, the sensitivity check does not resolve possible ZIP code assignment errors or the geographic differences between postal ZIP codes and Census ZCTAs.
+
+### Limitations
+
+This analysis has several limitations.
+
+First, calls for service were grouped using ZIP codes recorded in the original dataset, while police stops were assigned to 2020 Census ZIP Code Tabulation Areas (ZCTAs) using geographic coordinates. ZIP codes and ZCTAs are not exactly the same, so these geographic comparisons are approximate. In addition, some calls retained in our dataset have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley. These records may reflect differences between postal and city boundaries or incorrect ZIP code assignments. Since we could not independently verify every call location, these geographic inconsistencies may affect our results.
+
+Second, the two datasets required different geographic cleaning methods. Calls lacked the coordinates needed for direct boundary verification, so potentially inconsistent or uncertain address records were excluded. Police stops could be checked using coordinates and the Berkeley city boundary. These exclusions improve consistency but may also remove some relevant records. The results therefore describe the included records rather than every police activity record associated with Berkeley.
+
+Third, the analysis covers only 2024 and 2025. Differences in geographic shares may reflect changes in recorded activity, reporting practices, or other unobserved factors.
+
+Finally, these results are descriptive and do not establish a causal relationship between calls for service and police stops. A change in an area's share also does not necessarily mean that its total record count changed in the same direction.
+
+# Overall Discussion and Conclusion
+
+## Synthesis of Findings
+
+This project examined recorded police activity in Berkeley through four related dimensions: time, geography, incident categories, and year-to-year stability. Together, these analyses show that aggregate counts alone do not fully describe how police activity is distributed or how different types of recorded events relate to one another.
+
+Part A found that calls for service and police stops generally had higher average daily counts on weekdays than on weekends during 2024 and 2025. Both event types showed greater activity during daytime hours than in the early morning. Police stops were also slightly more concentrated across hours of the day, as measured by the Herfindahl-Hirschman Index (HHI).
+
+Part B examined geographic concentration in 2025 and found that police stops were more concentrated than calls for service. The three highest-volume areas accounted for 69.70% of stops, compared with 63.37% of calls. Differences in area-level shares also showed that areas with relatively large numbers of calls did not always have equally large shares of police stops.
+
+Part C added information about the types of recorded activity. The three highest-volume ZIP areas in its historical Calls dataset had different mixtures of call categories. After excluding Traffic Stop records, the original three leading ZIP areas remained in the same order. The separate Arrests analysis also revealed differences in recorded charge descriptions and the number of distinct charges across arrest types.
+
+Part D examined geographic stability over time. From 2021 through 2025, ZIP codes 94704, 94703, and 94710 consistently ranked as the three highest-volume areas for calls for service. However, comparisons between 2024 and 2025 showed that changes in the geographic shares of calls and police stops did not always move in the same direction. This suggests that stable rankings can coexist with changes in the relative distribution of different recorded activities.
+
+## Interpretation and Shared Limitations
+
+These findings provide complementary descriptions of Berkeley police activity, but they should not be interpreted as evidence of causal relationships.
+
+Calls for service include both public requests and officer-initiated activities, while police stops and arrest records represent different administrative processes. As a result, differences between these datasets do not necessarily indicate differences in underlying crime rates or public safety risks.
+
+Geographic comparisons also require caution. Calls are grouped using recorded ZIP codes, whereas police stops are assigned to Census ZIP Code Tabulation Areas (ZCTAs) using coordinates. These geographic units are not identical. The analyses also use record counts and shares rather than rates adjusted for population, visitors, traffic, or other measures of exposure.
+
+Furthermore, the four parts do not always cover the same periods. The temporal and geographic analyses primarily use 2024–2025 data, while the longer stability analysis includes Calls records from 2021–2025. The incident-category analysis uses a separate historical Calls dataset and a short Arrests snapshot from 2026. Findings from these periods should not be treated as directly matched observations.
+
+Although the project includes data-cleaning checks and sensitivity analyses, limitations in geographic information, reporting practices, and data coverage remain. The analyses are descriptive, and no causal effects are estimated.
+
+## Conclusion
+
+The results indicate that Berkeley's recorded police activity varies across hours, geographic areas, and incident categories, while some geographic patterns remain relatively stable over time.
+
+Examining these dimensions together provides a more informative picture than relying on total counts alone. Differences between calls for service and police stops, variations in incident categories, and year-to-year changes highlight the importance of carefully defining analytical samples and interpreting administrative data in context.
+
+Finally, this project demonstrates how reproducible workflows, documented data-cleaning decisions, reusable functions, automated tests, and sensitivity analyses can support transparent research using publicly available police data.
+
+# References and Data Sources
+
+## Police Activity Data
+
+Berkeley Police Department. (n.d.). *Berkeley Police Transparency Hub*.
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/
+
+### Calls for Service
+
+Berkeley Police Department. (n.d.). *Calls for Service*.
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats
+
+Two separate data snapshots were used:
+
+- `data/raw/callsforservice_csv.csv` — Parts A, B, and D, covering selected records from 2021–2025.
+- `data/Category/raw/callsforservice_pst_15-19.csv` — Part C, covering selected records from 2016–2021.
+
+### Police Stop Data
+
+Berkeley Police Department. (n.d.). *Police Stop Data*.
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data
+
+The local dataset is `data/raw/Berkeley_PD_Stop_Data_2024-Current.csv`. Our analyses use selected records from 2024 and 2025.
+
+### Arrests Data
+
+Berkeley Police Department. (n.d.). *Crime Data*.
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/crimes
+
+The local dataset is `data/Category/raw/Arrests_Log.csv`. Part C uses a 2026 arrest data snapshot.
+
+## Geographic Boundary Data
+
+### Berkeley City Boundary
+
+City of Berkeley. (n.d.). *City of Berkeley Boundary* [GIS polygon dataset]. ArcGIS Feature Service. Source credits: Alameda County Registrar of Voters.
+
+https://services1.arcgis.com/IYiCpZoSIq9lAxi8/ArcGIS/rest/services/CoB_Boundary/FeatureServer/3
+
+Local file: `data/raw/berkeley_city_boundary.geojson`.
+
+This boundary was used to identify police stops located within the Berkeley city boundary.
+
+### 2020 Census ZIP Code Tabulation Areas
+
+U.S. Census Bureau. (2020). *2020 Census ZIP Code Tabulation Areas (ZCTAs)* [GIS polygon dataset]. TIGERweb, Census 2020.
+
+https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/84
+
+Local file: `data/raw/berkeley_area_zcta_2020.geojson`.
+
+These boundaries were used to assign police stops to Census ZCTAs based on geographic coordinates. Postal ZIP codes and Census ZCTAs are related but not identical geographic units.
+
+For detailed GeoJSON export links, data acquisition parameters, software documentation, and reproducibility instructions, see the accompanying project website.

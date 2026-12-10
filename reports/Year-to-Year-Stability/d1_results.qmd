@@ -41,7 +41,7 @@ ZIP code 94704 ranked first in all five years, with an average annual share of 2
 
 The following line chart shows how the annual shares changed between 2021 and 2025.
 
-![Annual shares of calls for service for the top three ZIP codes](../../figures/Year-to-Year-Stability/d1_top3_share.png)
+![Annual shares of calls for service for the top three ZIP codes](../../outcome/Year-to-Year-Stability/d1_top3_share.png)
 
 Although the percentages changed slightly across years, the ranking of the three ZIP codes remained the same. This suggests that the geographic concentration of recorded calls was relatively stable during the study period.
 
@@ -49,7 +49,7 @@ Although the percentages changed slightly across years, the ranking of the three
 
 The following heatmap compares the annual shares of calls for service across all 13 ZIP codes.
 
-![Annual geographic distribution of calls for service](../../figures/Year-to-Year-Stability/d1_zip_heatmap.png)
+![Annual geographic distribution of calls for service](../../outcome/Year-to-Year-Stability/d1_zip_heatmap.png)
 
 The heatmap shows that 94704, 94703, and 94710 consistently accounted for large shares of calls. Most other ZIP codes had smaller shares throughout the five-year period.
 
