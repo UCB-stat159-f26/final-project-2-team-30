@@ -113,3 +113,14 @@ crime rates, community safety, or causal relationships.
 Differences in reporting practices, police activity,
 data coverage, and geographic definitions may influence
 the observed results.
+
+## License
+
+Original project source code is licensed under the MIT License.
+Original reports, figures, and documentation are licensed under
+CC BY 4.0.
+
+Third-party data remain subject to their original providers'
+terms and conditions.
+
+See our [License](license.md) page for more information.

@@ -18,6 +18,7 @@ project:
     - file: website/reproducibility.md
     - file: website/contributions.md
     - file: website/references.md
+    - file: website/license.md
 
 site:
   template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
@@ -26,3 +27,6 @@ site:
     logo: website/assets/cat-logo.png
     logo_text: "Berkeley Police Activity"
     favicon: website/assets/cat-logo.png
+    style: website/assets/custom.css
+  parts:
+    primary_sidebar_footer: website/assets/sidebar.md
