@@ -6,11 +6,34 @@ title: Team Contributions
 
 ### Karen Liu Yau
 
+- Conducted Part A: Temporal Patterns, analyzing weekday and weekend activity and hourly concentration of calls for service and police stops.
+- Cleaned and processed temporal data, developed R scripts, generated visualizations, and implemented automated tests.
+- Built and organized the group website, including its structure, navigation, and consistent formatting across all four research sections.
+- Integrated team members' analyses, figures, and findings into the website and prepared shared pages, including the introduction, data descriptions, conclusion, author contributions, and references.
+
 ### Zhixin Xie
+
+- Conducted Part B: Geographic Distribution, examining the geographic concentration of calls for service and police stops and identifying areas with the largest differences in their shares.
+- Cleaned police stop records using Berkeley city boundaries and Census ZCTAs, performed ZIP code sensitivity analyses, created visualizations, and implemented automated tests.
+- Developed reproducible R scripts, a Makefile, and a Conda environment for the geographic analysis, and collaborated with teammates to integrate shared datasets and resolve Git merge conflicts.
+- Consolidated the four members' AI documentation into one team document and organized the author contributions and personal reflections.
+- Took responsibility for the final documentation integration, including the root README, repository cleanup, and final reproducibility verification.
 
 ### Peishan Zhou
 
+- Conducted Part D: Year-to-Year Stability, examining geographic changes in calls for service from 2021 to 2025 and comparing calls and police stops between 2024 and 2025.
+- Cleaned Calls for Service data, developed R analysis scripts, created visualizations, performed sensitivity analyses, and implemented automated tests.
+- Led the technical integration of the team repository, including organizing file paths, consolidating the root Makefile and Conda environment, and ensuring Binder compatibility.
+- Integrated all four research sections into the final Quarto report and consolidated the team's licensing information.
+- Helped correct a category-labeling issue in Part C and tested the integrated workflow for reproducibility.
+
 ### Siyu Lin
+
+- Conducted Part C: Category Composition, investigating call-category composition across high-volume ZIP areas and arrest-charge patterns across different arrest types.
+- Cleaned and processed Calls for Service and Arrests data, including separating multiple charges, handling repeated charges, and defining appropriate analysis samples.
+- Developed three research questions, created summary tables and visualizations, and implemented reusable R functions and automated tests.
+- Organized the Part C code, outputs, Makefile, Conda environment, README, and reproducibility instructions.
+- Contributed Part C's analysis, figures, and explanations to the group website and supported the integration of research findings.
 
 ## Personal Reflections
 
