@@ -83,7 +83,7 @@ The absolute difference is used to identify the hours with the largest differenc
 | Calls for Service | 2024 | 173.19 | 153.22 |
 | Calls for Service | 2025 | 171.39 | 146.23 |
 | Police Stops | 2024 | 13.10 | 9.43 |
-| Police Stops | 2025 | 12.99 | 9.13 |
+| Police Stops | 2025 | 12.99 | 9.12 |
 
 Both calls for service and police stops had higher average daily counts on weekdays than on weekends in both years.
 
@@ -234,7 +234,7 @@ This shows that different concentration measurements capture different character
 
 HHI considers the distribution across all 24 hours rather than only the busiest hours.
 
-The difference in HHI between the two event types also became smaller in 2025.
+Between 2024 and 2025, the hourly concentration of calls for service increased slightly, while the hourly concentration of police stops decreased slightly. As a result, the difference in HHI between the two event types became smaller in 2025.
 
 :::{note} Key Finding — A2
 
@@ -271,8 +271,7 @@ The complete analysis, documented R code, reusable functions, tests, software en
 | --- | --- |
 | `code/Temporal-Patterns/` | Data preparation and analysis code |
 | `data/Temporal-Patterns/` | Cleaned datasets |
-| `outcome/Temporal-Patterns/` | Generated figures |
-| `outcome/Temporal-Patterns/` | Saved numerical results |
+| `outcome/Temporal-Patterns/` | Generated figures and saved numerical results |
 | `reports/Temporal-Patterns/` | Detailed A1 and A2 reports |
 | `tests/Temporal-Patterns/` | Analysis tests |
 | `environments/Temporal-Patterns/` | Software environment |
