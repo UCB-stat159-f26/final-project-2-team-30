@@ -129,7 +129,7 @@ The same three ZIP codes consistently ranked highest in every year.
 
 ZIP code 94704 ranked first in all five years, followed by 94703 and 94710.
 
-Together, these three areas accounted for an average of approximately 63.49% of annual calls.
+Together, these three areas accounted for an average of approximately 63.48% of annual calls.
 
 Although their annual percentages changed slightly, their rankings remained unchanged.
 
@@ -177,7 +177,7 @@ These sensitivity checks support the stability of the main findings. However, th
 
 :::{note} Key Finding — D1
 
-ZIP codes 94704, 94703, and 94710 consistently ranked as the three highest-volume areas for calls for service from 2021 to 2025. Together, they accounted for approximately 63.49% of annual calls on average. Their rankings remained unchanged under both sensitivity checks.
+ZIP codes 94704, 94703, and 94710 consistently ranked as the three highest-volume areas for calls for service from 2021 to 2025. Together, they accounted for approximately 63.48% of annual calls on average. Their rankings remained unchanged under both sensitivity checks.
 :::
 
 ## D2. Changes in Geographic Shares
