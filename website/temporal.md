@@ -263,16 +263,6 @@ The similar patterns across 2024 and 2025 suggest that the observed temporal pat
 - The analyses do not adjust for seasonal changes, special events, traffic volume, population differences, or changes in police staffing.
 - No statistical significance test was conducted for the hourly concentration comparison.
 
-## Conclusion
-
-Both calls for service and police stops had higher average daily counts on weekdays than on weekends in Berkeley during 2024 and 2025.
-
-The largest weekday and weekend differences generally occurred during daytime hours.
-
-Police stops also showed slightly greater hourly concentration than calls for service, although neither event type showed extreme concentration.
-
-Overall, the results demonstrate consistent temporal patterns across the two years while also showing differences between the two types of recorded police activity.
-
 ## Reproducibility
 
 The complete analysis, documented R code, reusable functions, tests, software environment, Makefile, original reports, and saved results are available in the project repository.
@@ -289,7 +279,4 @@ The complete analysis, documented R code, reusable functions, tests, software en
 | `makefiles/Temporal-Patterns/` | Automated analysis workflow |
 | `readmes/Temporal-Patterns/` | Reproduction instructions |
 
-For the complete project materials, visit the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
-
 See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.
-

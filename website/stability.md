@@ -295,17 +295,7 @@ Three areas, 94702, 94705, and 94720, showed opposite-direction changes in call 
 
 ## Discussion
 
-Together, the two analyses provide different perspectives on the stability of geographic patterns in recorded police activity.
-
-The first analysis shows that the highest-volume areas for calls for service remained consistent over five complete years.
-
-The second analysis shows that changes in the geographic shares of calls for service and police stops were not always aligned between 2024 and 2025.
-
-These findings suggest that stable geographic rankings for calls for service can coexist with changes in the relative distribution of police stops.
-
-The sensitivity analyses also demonstrate the importance of examining how geographic data preparation and record inclusion decisions may affect the results.
-
-Although the main findings remained consistent under the tested scenarios, additional information would be needed to explain the reasons behind the observed geographic patterns.
+Stable geographic rankings for calls for service can coexist with changes in the relative distribution of police stops. The sensitivity checks illustrate the importance of examining geographic data preparation and record inclusion decisions, but additional information is needed to explain the observed patterns.
 
 ## Limitations
 
@@ -320,25 +310,7 @@ Although the main findings remained consistent under the tested scenarios, addit
 
 Although the sensitivity analyses support the main findings, they do not eliminate all possible geographic measurement uncertainties.
 
-## Conclusion
-
-The geographic distribution of calls for service remained relatively stable in Berkeley from 2021 to 2025.
-
-ZIP codes 94704, 94703, and 94710 consistently ranked as the three highest-volume areas and together accounted for approximately 63.49% of annual calls on average.
-
-Their geographic rankings remained unchanged after excluding officer-initiated calls and conducting additional geographic sensitivity checks.
-
-However, changes in the geographic distributions of calls for service and police stops were not always aligned between 2024 and 2025.
-
-Three areas, 94702, 94705, and 94720, showed opposite-direction changes, while area 94704 experienced the largest increase in police stop share.
-
-Overall, this analysis complements the geographic distribution analysis by showing that some geographic patterns remain stable across years, while the relative distributions of different types of police activity can change over time.
-
 ## Reproducibility
-
-The year-to-year stability analysis was conducted using R, with documented data preparation, reusable functions, automated tests, sensitivity analyses, and saved results.
-
-The workflow is managed through a dedicated Conda environment and Makefile.
 
 | Resource | Description |
 | --- | --- |
@@ -349,7 +321,5 @@ The workflow is managed through a dedicated Conda environment and Makefile.
 | `environments/Year-to-Year-Stability/` | Software environment |
 | `makefiles/Year-to-Year-Stability/` | Automated analysis workflow |
 | `readmes/Year-to-Year-Stability/` | Reproduction instructions |
-
-For the complete project materials, visit the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
 
 See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.

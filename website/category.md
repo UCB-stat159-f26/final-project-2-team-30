@@ -300,9 +300,7 @@ where:
 Ten most frequent charges among the arrest records included in the analysis.
 :::
 
-The most frequently recorded charge is possession of unlawful paraphernalia, appearing in 34 arrest records.
-
-This is followed by probation violation, contempt of court, and burglary.
+Possession of unlawful paraphernalia is the most frequently recorded charge.
 
 | Charge | Number of Arrest Records |
 | --- | ---: |
@@ -310,10 +308,6 @@ This is followed by probation violation, contempt of court, and burglary.
 | Probation Violation | 29 |
 | Contempt of Court | 27 |
 | Burglary | 22 |
-
-Each distinct charge is counted once per arrest record.
-
-Since a record may contain multiple charges, the total number of charges can exceed the number of arrest records.
 
 ### Charge Composition by Arrest Type
 
@@ -363,8 +357,6 @@ The distribution of distinct charge counts differs across arrest types.
 | Summoned/Cited | 7.7% |
 | Taken into Custody | 5.9% |
 
-Approximately 43.9% of on-view arrest records contain three or more distinct charges, compared with 7.7% of summoned or cited records and 5.9% of records classified as taken into custody.
-
 These results suggest that on-view arrest records tend to contain more distinct charges than records in the other two arrest categories.
 
 ### Number of Charges per Arrest Record
@@ -397,9 +389,7 @@ The median number of distinct charges is two for on-view arrests and one for bot
 Number of arrest records with usable charge descriptions by arrest type.
 :::
 
-The analysis includes 175 arrest records with usable charge descriptions.
-
-However, the sample sizes are unequal across arrest types, with 132 on-view arrests, 26 summoned or cited records, and 17 records classified as taken into custody.
+The sample sizes shown above are unequal.
 
 Because the latter two groups have relatively small sample sizes, their percentages may be more sensitive to individual observations.
 
@@ -412,17 +402,7 @@ Recorded charge composition differs across arrest types. On-view arrest records 
 
 ## Discussion
 
-Together, the three analyses provide complementary perspectives on the composition of recorded police activity.
-
-The first analysis shows that high-volume geographic areas do not necessarily have similar call category compositions.
-
-The second analysis shows that geographic concentration remains even after excluding traffic stops, suggesting that the concentration of recorded calls is not driven solely by one individual call category.
-
-The third analysis shows that recorded charge composition and the number of distinct charges differ across arrest types.
-
-These findings demonstrate the importance of examining the types of recorded activity in addition to their geographic and temporal distributions.
-
-However, the analyses use different data snapshots and study periods. The results should therefore be interpreted within their respective datasets rather than as direct comparisons across a common time period.
+Call volumes alone conceal differences in the types of recorded activity. Category composition and arrest-charge distributions provide complementary context, but the different data snapshots prevent direct comparisons across a common study period.
 
 ## Limitations
 
@@ -435,25 +415,7 @@ However, the analyses use different data snapshots and study periods. The result
 - Recorded police calls and arrest charges should not be interpreted directly as measures of crime rates or community safety.
 - The analyses are descriptive and do not establish causal relationships.
 
-## Conclusion
-
-The composition of recorded police calls differs across high-volume ZIP areas in Berkeley.
-
-ZIP code 94704 has relatively high proportions of disturbance and noise disturbance calls, while ZIP codes 94703 and 94710 have relatively high proportions of traffic stops.
-
-Despite these differences, the three highest-volume ZIP areas remain unchanged after excluding traffic stops.
-
-The arrest analysis also shows differences in recorded charge composition and the number of distinct charges across arrest types.
-
-On-view arrest records contain more distinct charges on average than summoned or cited records and records classified as taken into custody.
-
-Overall, this analysis complements the temporal, geographic, and year-to-year stability analyses by showing that examining call and charge categories provides additional context for understanding recorded police activity in Berkeley.
-
 ## Reproducibility
-
-The category composition analysis was conducted using R, with documented data preparation, reusable analysis code, automated tests, and saved results.
-
-The workflow is managed through a dedicated Conda environment and Makefile.
 
 | Resource | Description |
 | --- | --- |
@@ -463,7 +425,5 @@ The workflow is managed through a dedicated Conda environment and Makefile.
 | `environments/Category/` | Software environment |
 | `makefiles/Category/` | Automated analysis workflow |
 | `readmes/Category/` | Reproduction instructions |
-
-For the complete project materials, visit the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
 
 See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.

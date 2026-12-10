@@ -233,15 +233,7 @@ The main geographic findings remained consistent across all three scenarios. Pol
 
 ## Discussion
 
-Together, the two analyses show that recorded police activity is not evenly distributed across geographic areas in Berkeley.
-
-Although some areas account for large shares of both calls for service and police stops, their relative shares are not always similar.
-
-Differences in population, land use, traffic patterns, reporting practices, and police enforcement activities may contribute to these geographic patterns.
-
-However, the available datasets do not allow us to determine whether these factors caused the observed differences.
-
-The sensitivity analysis also demonstrates the importance of examining geographic inconsistencies during data preparation rather than relying entirely on recorded ZIP codes.
+Differences in population, land use, traffic patterns, reporting practices, and police enforcement activities may contribute to the geographic patterns. The available data cannot establish whether these factors caused the differences. The sensitivity analysis highlights the importance of investigating geographic inconsistencies rather than relying entirely on recorded ZIP codes.
 
 ## Limitations
 
@@ -255,23 +247,7 @@ The sensitivity analysis also demonstrates the importance of examining geographi
 
 Although the sensitivity analysis supports the stability of our main findings, it does not eliminate all geographic measurement uncertainties.
 
-## Conclusion
-
-Police stops were more geographically concentrated than calls for service in Berkeley in 2025.
-
-The three highest-volume areas accounted for 69.70% of police stops and 63.37% of calls for service.
-
-Area 94704 had the largest positive difference between stop and call shares, while area 94703 had the largest negative difference.
-
-The main findings remained consistent across the three sensitivity analysis scenarios.
-
-Overall, the geographic analysis demonstrates that police stops and calls for service were distributed differently across Berkeley. These findings complement the temporal analysis by providing additional information about where recorded police activity occurs.
-
 ## Reproducibility
-
-The geographic analysis was conducted using R, with automated data preparation, analysis, visualization, sensitivity checks, and testing.
-
-The workflow is managed through a dedicated Conda environment and Makefile.
 
 The analysis includes four test scripts covering data cleaning, geographic summaries, plotting functions, and sensitivity calculations.
 
@@ -285,7 +261,5 @@ The analysis includes four test scripts covering data cleaning, geographic summa
 | `environments/Geographic/` | Software environment |
 | `makefiles/Geographic/` | Automated analysis workflow |
 | `readmes/Geographic/` | Reproduction instructions |
-
-For the complete project materials, visit the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
 
 See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.
