@@ -151,7 +151,7 @@ charges_per_arrest <- arrest_charges |>
 charge_distribution <- charges_per_arrest |>
 	mutate(
 		charge_group = ifelse(
-			charge_count >= 3, "3 or more", as.character(charge_count))) |>
+			charge_count >= 3, "3+", as.character(charge_count))) |>
     count(arrest_type, charge_group, name = "n") |>
     complete(
       arrest_type,

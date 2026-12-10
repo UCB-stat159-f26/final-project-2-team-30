@@ -11,7 +11,7 @@ hourly_summary <- read.csv("outcome/Temporal-Patterns/a1_hourly_summary.csv")
 
 
 # 2. Create the figure directory
-dir.create("figures/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
+dir.create("outcome/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
 
 
 # 3. Define a reusable plotting function
@@ -96,16 +96,16 @@ plot_hourly_patterns <- function(data, event, output_file) {
 
 
 # 4. Plot calls for service
-plot_hourly_patterns(hourly_summary, "Calls for Service", "figures/Temporal-Patterns/a1_calls_hourly.png")
+plot_hourly_patterns(hourly_summary, "Calls for Service", "outcome/Temporal-Patterns/a1_calls_hourly.png")
 
 
 # 5. Plot police stops
-plot_hourly_patterns(hourly_summary, "Police Stops", "figures/Temporal-Patterns/a1_stops_hourly.png")
+plot_hourly_patterns(hourly_summary, "Police Stops", "outcome/Temporal-Patterns/a1_stops_hourly.png")
 
 
 # 6. Confirm that both figures were generated
-stopifnot(file.exists("figures/Temporal-Patterns/a1_calls_hourly.png"))
+stopifnot(file.exists("outcome/Temporal-Patterns/a1_calls_hourly.png"))
 
-stopifnot(file.exists("figures/Temporal-Patterns/a1_stops_hourly.png"))
+stopifnot(file.exists("outcome/Temporal-Patterns/a1_stops_hourly.png"))
 
 cat("\nA1 figures generated successfully.\n")

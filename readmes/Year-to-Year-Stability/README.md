@@ -117,7 +117,7 @@ data/                                      # Raw and cleaned datasets
 └── Geographic/                           # Cleaned Stops data shared by teammate
     └── stops_clean_2024_2025.csv         # Final cleaned Stops dataset
 
-figures/                                   # Generated analysis visualizations
+outcome/                                   # Generated analysis visualizations
 └── Year-to-Year-Stability/
     ├── d1_top3_share.png                 # Annual shares of the top 3 ZIP codes
     ├── d1_zip_heatmap.png                # Heatmap of annual shares by ZIP code
@@ -245,8 +245,8 @@ calls for service from 2021 to 2025.
 
 It generates two figures:
 
-- `figures/Year-to-Year-Stability/d1_top3_share.png`
-- `figures/Year-to-Year-Stability/d1_zip_heatmap.png`
+- `outcome/Year-to-Year-Stability/d1_top3_share.png`
+- `outcome/Year-to-Year-Stability/d1_zip_heatmap.png`
 
 **D2: Changes in Calls and Police Stops (2024–2025)**
 
@@ -261,7 +261,7 @@ opposite directions.
 
 It generates:
 
-- `figures/Year-to-Year-Stability/d2_share_changes.png`
+- `outcome/Year-to-Year-Stability/d2_share_changes.png`
 
 Both analyses use the cleaned datasets generated in Step 2.
 

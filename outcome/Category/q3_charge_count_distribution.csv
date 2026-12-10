@@ -1,13 +1,10 @@
 "arrest_type","charge_group","n","percentage"
 "On-View Arrest IBR","1",36,27.2727272727273
 "On-View Arrest IBR","2",38,28.7878787878788
-"On-View Arrest IBR","3+",0,0
+"On-View Arrest IBR","3+",58,43.9393939393939
 "Summoned/Cited IBR","1",20,76.9230769230769
 "Summoned/Cited IBR","2",4,15.3846153846154
-"Summoned/Cited IBR","3+",0,0
+"Summoned/Cited IBR","3+",2,7.69230769230769
 "Taken into Custody IBR","1",10,58.8235294117647
 "Taken into Custody IBR","2",6,35.2941176470588
-"Taken into Custody IBR","3+",0,0
-"On-View Arrest IBR","3 or more",58,43.9393939393939
-"Summoned/Cited IBR","3 or more",2,7.69230769230769
-"Taken into Custody IBR","3 or more",1,5.88235294117647
+"Taken into Custody IBR","3+",1,5.88235294117647

@@ -35,7 +35,7 @@ Finally, we identified areas with opposite-direction changes. An area was classi
 
 The geographic distributions of calls for service and police stops changed between 2024 and 2025. The scatter plot below compares the percentage-point changes in each area's share of calls and stops across the 13 study areas.
 
-![Changes in geographic shares of calls for service and police stops from 2024 to 2025.](../../figures/Year-to-Year-Stability/d2_share_changes.png){#fig-d2-changes width="85%"}
+![Changes in geographic shares of calls for service and police stops from 2024 to 2025.](../../outcome/Year-to-Year-Stability/d2_share_changes.png){#fig-d2-changes width="85%"}
 
 Each point represents one geographic area. The horizontal axis shows the change in its share of calls for service, while the vertical axis shows the change in its share of police stops. Red points indicate areas where the two shares changed in opposite directions, while blue points indicate areas without opposite-direction changes.
 
