@@ -13,7 +13,7 @@ concentration <- read.csv("outcome/Temporal-Patterns/a2_concentration_summary.cs
 
 
 # 2. Create the figure directory
-dir.create("figures/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
+dir.create("outcome/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
 
 
 # 3. Define plot settings
@@ -71,7 +71,7 @@ plot_hourly_proportions <- function(data, selected_year) {
 
 
 # 4. Generate hourly proportion visualization
-png("figures/Temporal-Patterns/a2_hourly_proportions.png", width = 1800, height = 900, res = 150)
+png("outcome/Temporal-Patterns/a2_hourly_proportions.png", width = 1800, height = 900, res = 150)
 
 par(mfrow = c(1, 2), mar = c(5, 5, 3, 2), oma = c(3, 0, 5, 0))
 
@@ -105,7 +105,7 @@ rownames(hhi_matrix) <- c("Calls for Service", "Police Stops")
 
 
 # 6. Generate HHI comparison visualization
-png("figures/Temporal-Patterns/a2_hhi_comparison.png", width = 1500, height = 1000, res = 150)
+png("outcome/Temporal-Patterns/a2_hhi_comparison.png", width = 1500, height = 1000, res = 150)
 
 par(mar = c(5, 5, 4, 2), oma = c(3, 0, 3, 0))
 

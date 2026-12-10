@@ -196,7 +196,7 @@ All files specific to Part A are organized into Temporal-Patterns subdirectories
 | `data/Temporal-Patterns/` | Cleaned datasets |
 | `code/Temporal-Patterns/` | Cleaning, analysis, and plotting scripts |
 | `outcome/Temporal-Patterns/` | Saved statistical results |
-| `figures/Temporal-Patterns/` | Generated visualizations |
+| `outcome/Temporal-Patterns/` | Generated visualizations |
 | `reports/Temporal-Patterns/` | Quarto source files and HTML reports |
 | `tests/Temporal-Patterns/` | Automated unit tests |
 | `environments/Temporal-Patterns/` | Conda environment specification |
@@ -329,10 +329,10 @@ Rscript code/Temporal-Patterns/plot_a2.R
 
 The generated figures are:
 
-- `figures/Temporal-Patterns/a1_calls_hourly.png`
-- `figures/Temporal-Patterns/a1_stops_hourly.png`
-- `figures/Temporal-Patterns/a2_hhi_comparison.png`
-- `figures/Temporal-Patterns/a2_hourly_proportions.png`
+- `outcome/Temporal-Patterns/a1_calls_hourly.png`
+- `outcome/Temporal-Patterns/a1_stops_hourly.png`
+- `outcome/Temporal-Patterns/a2_hhi_comparison.png`
+- `outcome/Temporal-Patterns/a2_hourly_proportions.png`
 
 ### 5. Render the Quarto Reports
 

@@ -114,7 +114,7 @@ The hourly proportions sum to 1 for each year and event type. This confirms that
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../../figures/Temporal-Patterns/a2_hourly_proportions.png")
+knitr::include_graphics("../../outcome/Temporal-Patterns/a2_hourly_proportions.png")
 ```
 
 The hourly distributions show that both calls for service and police stops occurred less frequently during the early morning hours.
@@ -137,7 +137,7 @@ Although the two event types followed similar overall patterns, their busiest ho
 #| echo: false
 #| out-width: "100%"
 
-knitr::include_graphics("../../figures/Temporal-Patterns/a2_hhi_comparison.png")
+knitr::include_graphics("../../outcome/Temporal-Patterns/a2_hhi_comparison.png")
 ```
 
 In 2024, the HHI for calls for service was approximately 0.04719, while the HHI for police stops was 0.04947.
