@@ -1,65 +1,50 @@
-# Licensing Information
+# License
 
-STAT 159 Final Project — Team 30
-Berkeley Police Activity
-
-This repository combines original code, reports, figures, and documentation developed by multiple contributors. Different project components have different licensing terms.
-
-This document summarizes the existing section-specific licenses. It does not replace those licenses or grant additional permissions.
-
-## Part A: Temporal Patterns
-
-Author: Karen Liu Yau
-
-- Original source code: BSD 3-Clause License.
-- Original reports, documentation, and figures: Creative Commons Attribution 4.0 International (CC BY 4.0).
-
-See [Part A License](licenses/Temporal-Patterns/LICENSE.md) for the full terms and copyright notice.
-
-## Part B: Geographic Distribution
-
-Copyright (c) 2026 Zhixin Xie
-
-- Original software and associated documentation: MIT License.
-
-See [Part B License](licenses/Geographic/LICENSE.md) for the full terms and copyright notice.
-
-## Part C: Incident Categories
+## Berkeley Police Activity Report
+**STAT 159 Final Project — Team 30**
 
 Copyright (c) 2026 Final Project Team 30 contributors
 
-- Original software and associated documentation: MIT License.
+Contributors: Karen Liu Yau, Zhixin Xie, Siyu Lin, and Peishan Zhou.
 
-See [Part C License](licenses/Category/LICENSE) for the full terms and copyright notice.
+This project was developed collaboratively by Team 30. Parts A, B, C, and D represent research responsibilities within a single team project.
 
-## Part D: Year-to-Year Stability
+## 1. Source Code — MIT License
 
-Copyright (c) 2026 STAT 159 Team 30 Part D contributor(s).
+All original source code, R scripts, reusable functions, automated tests, Makefiles, and software developed by Team 30 for this project are licensed under the MIT License.
 
-The Part D license document proposes:
+### MIT License
 
-- Original source code: MIT License.
-- Original reports and visualizations: Creative Commons Attribution 4.0 International (CC BY 4.0).
+Copyright (c) 2026 Final Project Team 30 contributors
 
-These proposed terms require confirmation from the relevant contributors.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-See [Part D License](licenses/Year-to-Year-Stability/LICENSE.md) for the full terms and scope.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-## Integrated Report and Shared Materials
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-The integrated report combines materials from multiple sections. The licensing conditions of each original section continue to apply to its respective content.
+## 2. Reports, Figures, and Documentation — CC BY 4.0
 
-This document does not establish a separate repository-wide license for newly created shared or integration materials. Any additional licensing of such materials should be agreed upon by the relevant contributors.
+All original research reports, written analyses, documentation, tables, figures, and visualizations created by Team 30 are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
-## Third-Party Data
+These materials may be shared, adapted, and reused, including for commercial purposes, provided that appropriate credit is given, a link to the license is provided, and any changes are indicated.
 
-This project uses publicly available data from the Berkeley Police Department Transparency Hub and geographic boundary information from external sources.
+Full license: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-Third-party datasets remain subject to their original providers' applicable terms and conditions. The project does not claim ownership of these datasets or grant additional permissions for their reuse.
+## 3. Data
 
-Berkeley Police Department Transparency Hub:
-https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/
+This project uses publicly available data from the Berkeley Police Department Transparency Hub, the U.S. Census Bureau, and the City of Berkeley.
 
-## Attribution
+Team 30 does not claim ownership of these external datasets.
 
-When reusing materials from this repository, follow the attribution and notice requirements of the applicable section-specific license.
+Original and derived data remain subject to applicable terms and conditions of their original providers. This project does not grant additional rights over third-party data.
+
+## 4. Attribution and Scope
+
+Please credit the following when reusing original materials from this project:
+
+**Suggested citation:** STAT 159 Final Project — Team 30,
+*Berkeley Police Activity Report*,
+University of California, Berkeley (2026).
+
+This unified licensing policy applies to original Team 30 materials in the final project release. It does not revoke permissions previously granted under earlier licenses, or remove copyright notices that must be retained under those licenses.

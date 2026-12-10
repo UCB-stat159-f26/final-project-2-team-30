@@ -10,7 +10,15 @@ else
 RUN := conda run --no-capture-output -n $(CONDA_ENV) env -u R_HOME -u R_LIBS -u R_LIBS_USER -u R_LIBS_SITE
 endif
 
-.PHONY: all shared-data a b c d report
+.PHONY: env all shared-data a b c d report
+
+# Create or update the project Conda environment.
+env:
+	@if conda env list | grep -Eq '^$(CONDA_ENV)[[:space:]]'; then \
+		conda env update -n $(CONDA_ENV) -f environment.yml --prune; \
+	else \
+		conda env create -f environment.yml; \
+	fi
 
 all: report
 
