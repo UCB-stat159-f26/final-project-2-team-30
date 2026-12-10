@@ -70,7 +70,7 @@ data/raw/
 └── berkeley_area_zcta_2020.geojson
 ```
 
-The Incident Category Analysis uses separate data snapshots:
+The Category Composition uses separate data snapshots:
 
 ```text
 data/Category/raw/
@@ -91,7 +91,7 @@ Each research section has its own Conda environment to manage software dependenc
 | A. Temporal Patterns | `stat159-temporal-patterns` |
 | B. Geographic Distribution | `stat159-geographic` |
 | D. Year-to-Year Stability | `stat159-year-to-year-stability` |
-| C. Incident Category Analysis | `stat159-final-project` |
+| C. Category Composition | `stat159-final-project` |
 
 Using separate environments allows each analysis to maintain its own software requirements.
 
@@ -104,13 +104,13 @@ The recommended execution order is:
 1. A. Temporal Patterns
 2. D. Year-to-Year Stability
 3. B. Geographic Distribution
-4. C. Incident Category Analysis
+4. C. Category Composition
 
 This execution order differs from the reading order of the website because some analyses share cleaned datasets.
 
 The Year-to-Year Stability workflow prepares both the cleaned Calls for Service dataset and the cleaned Police Stops dataset. The Geographic Distribution workflow requires the cleaned Calls for Service dataset produced by the Year-to-Year Stability analysis.
 
-The Temporal Patterns and Incident Category analyses use their own data preparation workflows.
+The Temporal Patterns and Category Composition analyses use their own data preparation workflows.
 
 ## A. Temporal Patterns
 
@@ -270,7 +270,7 @@ make -f makefiles/Geographic/Makefile test
 
 For detailed instructions, see the [Geographic Distribution README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Geographic/README.md).
 
-## C. Incident Category Analysis
+## C. Category Composition
 
 ### Create the Environment
 
@@ -315,7 +315,7 @@ make -f makefiles/Category/Makefile test
 
 The current automated workflow generates the analysis outputs and data inspection HTML. Rendering a separate final PDF report is not included in the current Makefile.
 
-For detailed instructions, see the [Incident Category README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md).
+For detailed instructions, see the [Category Composition README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md).
 
 ## Automated Testing
 
@@ -326,7 +326,7 @@ Automated tests are included to verify selected data preparation and statistical
 | Temporal Patterns | 1 | Temporal classification, data cleaning, and statistical calculations |
 | Geographic Distribution | 4 | Stop cleaning, geographic summaries, plotting, and sensitivity calculations |
 | Year-to-Year Stability | 1 | Geographic shares, rankings, and year-to-year changes |
-| Incident Category Analysis | 3 | Category shares, area comparisons, and arrest-charge calculations |
+| Category Composition | 3 | Category shares, area comparisons, and arrest-charge calculations |
 
 In total, the project contains nine automated test scripts.
 
@@ -391,21 +391,8 @@ Individual AI documentation files provide additional information about how AI wa
 | Temporal Patterns | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai_documentation/Temporal-Patterns/AI_Documentation.md) |
 | Geographic Distribution | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai%20documentation/Geographic/ai_documentation.txt) |
 | Year-to-Year Stability | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai_documentation/Year-to-Year-Stability/AI_Documentation.md) |
-| Incident Category Analysis | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai%20documentation/Category/ai_documentation.txt) |
+| Category Composition | [AI Documentation](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai%20documentation/Category/ai_documentation.txt) |
 
 ## Licensing
 
-Licensing information is documented separately for each research section in the `licenses/` directory.
-
-The original code, documentation, and visualizations are subject to the licenses specified by their respective contributors.
-
-The original Berkeley Police Department datasets and externally sourced geographic materials remain subject to the terms of their original providers.
-
-See the [Licenses Directory](https://github.com/UCB-stat159-f26/final-project-2-team-30/tree/main/licenses) for additional information.
-
-## Summary
-
-This project combines preserved raw datasets, documented data preparation, reusable R functions, automated testing, Conda environments, Makefiles, saved results, and an integrated research website.
-
-These components make our analysis more transparent and allow other researchers to examine our methods, reproduce our findings, and build upon our work.
-
+See the [License](license.md) page for the unified team licensing policy and third-party data terms.

@@ -51,7 +51,7 @@ Local dataset:
 
 `data/Category/raw/Arrests_Log.csv`
 
-The arrest records used in the Incident Category Analysis contain displayed dates from October 31 to November 25, 2026.
+The arrest records used in the Category Composition contain displayed dates from October 31 to November 25, 2026.
 
 This dataset provides information about recorded arrests, arrest types, statutes, and charge descriptions.
 
@@ -109,26 +109,7 @@ The original geographic data snapshots are retained in the project repository to
 
 ## Statistical Methods
 
-The project uses descriptive statistical methods to examine temporal patterns, geographic concentration, year-to-year stability, and incident-category composition.
-
-The main methods include:
-
-- Daily and hourly averages.
-- Relative frequencies and percentage shares.
-- Weekday and weekend comparisons.
-- Geographic rankings.
-- Cumulative concentration measures.
-- Herfindahl–Hirschman Index (HHI).
-- Percentage-point differences.
-- Year-to-year changes in geographic shares.
-- Category composition comparisons.
-- Sensitivity analyses.
-
-The Herfindahl–Hirschman Index is calculated as the sum of squared proportional shares. In this project, it is adapted to measure the concentration of recorded police activity across hours of the day and geographic areas.
-
-Detailed definitions, calculations, and interpretations are provided in the individual research sections.
-
-The analyses are descriptive and do not establish causal relationships.
+Definitions, formulas, and interpretations of the descriptive statistical methods are provided in the [Temporal Patterns](temporal.md), [Geographic Distribution](geographic.md), [Year-to-Year Stability](stability.md), and [Category Composition](category.md) pages.
 
 ## Software and Tools
 
@@ -182,18 +163,10 @@ The repository contains the original data snapshots, cleaned datasets, analysis 
 
 ## AI Assistance
 
-AI assistance was used during different stages of the project, including code explanation, troubleshooting, reviewing analytical methods, and resolving technical issues.
-
-Documentation of AI usage is provided separately for each research section.
-
-Additional information and links to the individual AI documentation files are available on the [Reproducibility](reproducibility.md) page.
+See [Reproducibility](reproducibility.md) for the individual AI documentation links.
 
 ## Licensing and Data Attribution
 
-The original code, documentation, and visualizations created for this project are subject to the licenses specified by their respective contributors.
-
-Licensing information is available in the [Licenses Directory](https://github.com/UCB-stat159-f26/final-project-2-team-30/tree/main/licenses).
-
-The original police datasets and externally sourced geographic materials remain subject to the terms and conditions of their original providers.
+See the [License](license.md) page for the unified team licensing policy and third-party data terms.
 
 The research findings and interpretations presented on this website are the work of the project team and do not represent official conclusions of the Berkeley Police Department or the University of California, Berkeley.
