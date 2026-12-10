@@ -315,7 +315,7 @@ Although the sensitivity analyses support the main findings, they do not elimina
 | Resource | Description |
 | --- | --- |
 | `code/Year-to-Year-Stability/` | Data preparation and analysis code |
-| `figures/Year-to-Year-Stability/` | Generated figures |
+| `outcome/Year-to-Year-Stability/` | Generated figures |
 | `reports/Year-to-Year-Stability/` | Detailed analysis reports |
 | `tests/Year-to-Year-Stability/` | Analysis tests |
 | `environments/Year-to-Year-Stability/` | Software environment |

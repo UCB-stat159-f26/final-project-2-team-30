@@ -271,7 +271,7 @@ The complete analysis, documented R code, reusable functions, tests, software en
 | --- | --- |
 | `code/Temporal-Patterns/` | Data preparation and analysis code |
 | `data/Temporal-Patterns/` | Cleaned datasets |
-| `figures/Temporal-Patterns/` | Generated figures |
+| `outcome/Temporal-Patterns/` | Generated figures |
 | `outcome/Temporal-Patterns/` | Saved numerical results |
 | `reports/Temporal-Patterns/` | Detailed A1 and A2 reports |
 | `tests/Temporal-Patterns/` | Analysis tests |
