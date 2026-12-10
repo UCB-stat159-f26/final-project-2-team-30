@@ -75,4 +75,5 @@ This unified licensing policy applies to original Team 30 materials in the final
 
 It does not revoke permissions previously granted under earlier licenses or remove copyright notices that must be retained under those licenses.
 
-For the complete licensing information, source code, and project materials, visit our [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
+For the complete licensing policy, see the
+[project LICENSE.md](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/LICENSE.md).
