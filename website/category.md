@@ -1,8 +1,12 @@
 ---
-title: c. Category Composition
+title: C. Category Composition
 ---
 
 This section examines the composition of police calls across different ZIP areas in Berkeley, whether high-volume areas remain prominent after excluding the most common call category, and how charge patterns differ across arrest types.
+
+The Calls for Service analysis uses historical records with valid dates ranging from January 1, 2016, to December 30, 2021. The Arrests analysis uses records with displayed dates from October 31 to November 25, 2026.
+
+Unlike Sections A, B, and D, this section uses different data snapshots and study periods. Therefore, its findings provide complementary information about recorded police activity rather than direct comparisons across the same time period.
 
 ## Research Question 1: How does call category composition differ across high-volume areas?
 
@@ -62,7 +66,7 @@ ZIP code 94704 remains the area with the largest share of calls, and its share i
 
 These results suggest that the geographic concentration of police calls is not driven solely by traffic stops. The highest-volume areas remain prominent even when the most common individual call category is excluded.
 
-This comparison provides a sensitivity check for the geographic findings discussed in Section B.
+This comparison complements the geographic findings discussed in Section B by examining whether geographic concentration persists after excluding the most common call category. However, because the two sections use different study periods, this analysis should not be interpreted as a direct sensitivity check of the 2025 geographic results.
 
 ## Research Question 3: How do charge patterns differ across arrest types?
 
@@ -100,6 +104,21 @@ Among records classified as taken into custody, outside warrant misdemeanors and
 
 These findings show that different arrest types have different recorded charge compositions. However, the percentages are descriptive and do not establish a causal relationship between charge type and arrest type.
 
+### Charge Count Distribution by Arrest Type
+
+```{figure} ../outcome/Category/q3_charge_count_distribution.png
+:name: fig-category-charge-distribution
+:width: 100%
+
+Percentage of arrest records containing one, two, or three or more distinct charges, grouped by arrest type.
+```
+
+The distribution of distinct charge counts differs across arrest types.
+
+Approximately 43.9% of on-view arrest records contain three or more distinct charges, compared with 7.7% of summoned or cited records and 5.9% of records classified as taken into custody.
+
+These results suggest that on-view arrest records tend to contain more distinct charges than records in the other two arrest categories. However, the differences are descriptive and should be interpreted cautiously because the sample sizes differ across arrest types.
+
 ### Number of Charges per Arrest Record
 
 ```{figure} ../outcome/Category/q3_charge_count_boxplot.png
@@ -116,8 +135,6 @@ Distribution of the number of distinct charges per arrest record across arrest t
 | Taken into Custody | 17 | 1.47 | 1 | 3 |
 
 On-view arrests have a higher average number of distinct charges and a wider distribution of charge counts than the other two arrest types.
-
-Approximately 43.9% of on-view arrest records contain three or more distinct charges, compared with 7.7% of summoned or cited records and 5.9% of records classified as taken into custody.
 
 ### Sample Size and Limitations
 
