@@ -2,7 +2,13 @@
 # Run all commands from the repository root.
 
 CONDA_ENV := stat159-final-project
+# Use the active environment in Binder.
+# Run: make USE_ACTIVE_ENV=1 all
+ifeq ($(USE_ACTIVE_ENV),1)
+RUN := env -u R_HOME -u R_LIBS -u R_LIBS_USER -u R_LIBS_SITE
+else
 RUN := conda run --no-capture-output -n $(CONDA_ENV) env -u R_HOME -u R_LIBS -u R_LIBS_USER -u R_LIBS_SITE
+endif
 
 .PHONY: all shared-data a b c d report
 
