@@ -1,5 +1,5 @@
 ---
-title: Berkeley Police Activity Report
+title: 'Beyond the Numbers: Patterns in Berkeley Police Activity'
 author:
   - Karen Liu Yau
   - Zhixin Xie
@@ -60,7 +60,7 @@ Each part addresses its main question through more specific research questions, 
 
 We use three primary datasets from the Berkeley Police Transparency Hub: Calls for Service, Police Stop Data, and Arrests Data.
 
-Parts A and B primarily examine calls for service and police stops during 2024 and 2025. Part D extends the geographic analysis of calls for service across 2021–2025 and compares changes in calls and stops between 2024 and 2025. Part C uses a separate historical Calls for Service dataset covering 2016–2021 and a more recent Arrests dataset from 2026 to examine category composition.
+Part A examines temporal patterns during 2024–2025, while Part B focuses on geographic distribution in 2025. Part D extends the geographic analysis of calls for service across 2021–2025 and compares changes in calls and stops between 2024 and 2025. Part C uses a separate historical Calls for Service dataset covering 2016–2021 and a more recent Arrests dataset from 2026 to examine category composition.
 
 Because these datasets cover different time periods and represent different types of recorded activity, we analyze them according to their respective research questions rather than treating them as directly matched observations.
 
