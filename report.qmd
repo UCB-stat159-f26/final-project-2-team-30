@@ -37,6 +37,14 @@ The Berkeley Police Department (BPD) provides publicly available data through th
 
 In this project, we investigate police activity in Berkeley, California, from four perspectives: temporal patterns, geographic distribution, incident categories, and year-to-year stability. Rather than reproducing findings from an existing police report, we develop our own research questions and use publicly available data to explore these patterns.
 
+## Project Website
+
+Our interactive MyST website presents all four research sections,
+including statistical findings, visualizations, methodologies,
+and reproducibility instructions.
+
+[View Our Project Website](https://ucb-stat159-f26.github.io/final-project-2-team-30/)
+
 ## Main Research Questions
 
 Our project is organized around four main research questions:
