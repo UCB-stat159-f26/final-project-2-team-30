@@ -233,7 +233,7 @@ The generated `_build/` directory is excluded from Git because the website can b
 
 The team used AI assistance during different stages of the project, including understanding code, debugging, reviewing analysis methods, and resolving technical issues.
 
-Documentation of AI assistance is available in the [project repository](https://github.com/UCB-stat159-f26/final-project-2-team-30).
+The team's complete AI usage documentation is available in [ai-documentation.txt](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/ai-documentation.txt).
 
 See the [Team Contributions](contributions.md) page for individual contributions and personal reflections.
 

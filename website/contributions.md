@@ -2,6 +2,8 @@
 title: Team Contributions
 ---
 
+The team's consolidated author contributions and personal reflections are also available in the [original Quarto document](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/author_contributions_reflections.qmd).
+
 ## Author Contributions
 
 ### Karen Liu Yau
