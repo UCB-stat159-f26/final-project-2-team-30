@@ -15,12 +15,13 @@ All project materials are available in our [GitHub repository](https://github.co
 | `code/` | Data preparation, analysis scripts, and reusable functions |
 | `data/` | Original and cleaned datasets |
 | `outcome/` | Generated figures, tables, and numerical results |
-| `report/` and `reports/` | Individual research reports |
 | `tests/` | Automated tests |
-| `environments/` | Individual software environment configurations |
-| `makefiles/` | Individual analysis workflows |
-| `readmes/` | Detailed research section instructions |
 | `website/` | Website source files and assets |
+| `.github/workflows/` | Automated website deployment |
+| `README.md` | Project overview and reproduction instructions |
+| `ai-documentation.txt` | Consolidated team AI documentation |
+| `author_contributions_reflections.qmd` | Author contributions and personal reflections |
+| `instructions.md` | Original project instructions |
 | `Makefile` | Unified project reproduction workflow |
 | `environment.yml` | Unified Conda environment |
 | `report.qmd` | Integrated Quarto report source |
@@ -119,6 +120,12 @@ outcome/
 
 The integrated report is generated as `report.html` in the repository root.
 
+The final report files are available in the repository:
+
+- [Quarto source document](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.qmd)
+- [Rendered HTML report](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.html)
+- [PDF report](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.pdf)
+
 A PDF version, `report.pdf`, is also provided in the repository. The current root Makefile automatically renders the HTML report but does not regenerate the PDF version.
 
 ## Reproduce Individual Research Sections
@@ -136,12 +143,7 @@ After creating the unified environment, individual analyses can be reproduced us
 
 The Makefile manages the shared data dependencies for Parts B and D automatically.
 
-Additional analysis-specific instructions are available in the individual READMEs:
-
-- [Temporal Patterns](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Temporal-Patterns/README.md)
-- [Geographic Distribution](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Geographic/README.md)
-- [Year-to-Year Stability](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Year-to-Year-Stability/README.md)
-- [Incident Categories](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/readmes/Category/README.md)
+Additional project documentation and reproduction instructions are available in the [unified README](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/README.md).
 
 ## Reproduce the Project Using Binder
 
@@ -175,7 +177,11 @@ Passing these tests helps verify that selected functions behave as expected, but
 
 ## Reproducibility Verification
 
-The individual research section READMEs document the execution of their analysis workflows and automated tests.
+The complete project workflow was successfully tested in a separate Git worktree using the unified `stat159-final-project` Conda environment.
+
+The `make all` command completed successfully with exit status 0. All four research sections completed, all nine automated test scripts passed, and the integrated HTML report was successfully generated.
+
+No tracked files were modified after completing the reproduction test.
 
 The Geographic Distribution and Year-to-Year Stability analyses also compared selected regenerated outputs against previously saved results.
 
