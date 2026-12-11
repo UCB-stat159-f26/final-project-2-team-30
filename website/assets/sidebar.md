@@ -1,0 +1,1 @@
+![Berkeley Police Activity Logo](cat-logo.png)

@@ -1,0 +1,52 @@
+/* Increase the size of author names */
+.myst-fm-author,
+.myst-fm-author-name {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+
+/* Increase the size of author separators */
+.myst-fm-author-comma {
+    font-size: 18px !important;
+}
+
+/* Add spacing between authors */
+.myst-fm-authors-list {
+    line-height: 1.8;
+    margin-top: 12px;
+    margin-bottom: 16px;
+}
+
+/* Move the cat logo above the sidebar navigation */
+.myst-primary-sidebar-footer {
+    order: -1 !important;
+    padding: 20px 0 12px 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+/* Reduce spacing below the logo */
+.myst-primary-sidebar-nav {
+    padding-top: 0 !important;
+}
+
+/* Remove unnecessary spacing around the logo */
+.myst-primary-sidebar-footer p,
+.myst-primary-sidebar-footer figure {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Customize the sidebar cat logo */
+.myst-primary-sidebar-footer img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 230px !important;
+    height: auto !important;
+    border-radius: 12px;
+    margin: 0 auto !important;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}

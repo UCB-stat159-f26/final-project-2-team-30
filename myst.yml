@@ -1,0 +1,32 @@
+version: 1
+
+project:
+  title: "Understanding Police Activity in Berkeley"
+  description: "An analysis of temporal patterns, geographic distribution, year-to-year stability, and category composition in Berkeley police records."
+  github: https://github.com/UCB-stat159-f26/final-project-2-team-30
+
+  toc:
+    - file: website/index.md
+    - file: website/data.md
+    - title: Research Analysis
+      children:
+        - file: website/temporal.md
+        - file: website/geographic.md
+        - file: website/stability.md
+        - file: website/category.md
+    - file: website/conclusion.md
+    - file: website/reproducibility.md
+    - file: website/contributions.md
+    - file: website/references.md
+    - file: website/license.md
+
+site:
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
+  title: "Understanding Police Activity in Berkeley"
+  options:
+    logo: website/assets/cat-logo.png
+    logo_text: "Berkeley Police Activity"
+    favicon: website/assets/cat-logo.png
+    style: website/assets/custom.css
+  parts:
+    primary_sidebar_footer: website/assets/sidebar.md
