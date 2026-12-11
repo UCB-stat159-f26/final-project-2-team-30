@@ -1,8 +1,12 @@
 # Understanding Police Activity in Berkeley
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-30/main)
+
 **STAT 159 Final Project — Team 30**
 
 **Authors:** Karen Liu Yau, Zhixin Xie, Siyu Lin, and Peishan Zhou
+
+**Project Website**: https://ucb-stat159-f26.github.io/final-project-2-team-30/
 
 ## 1. Description
 
