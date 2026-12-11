@@ -425,9 +425,12 @@ Call volumes alone conceal differences in the types of recorded activity. Catego
 | --- | --- |
 | `code/Category/` | Data preparation and analysis code |
 | `outcome/Category/` | Generated figures and result tables |
+| `report.qmd` | Integrated Quarto report |
 | `tests/Category/` | Analysis tests |
-| `environments/Category/` | Software environment |
-| `makefiles/Category/` | Automated analysis workflow |
-| `readmes/Category/` | Reproduction instructions |
+| `environment.yml` | Unified Conda environment |
+| `Makefile` | Unified reproduction workflow |
+| `README.md` | Project documentation and reproduction instructions |
 
-See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.
+After setting up the unified environment with `make env`, run `make c` from the repository root to reproduce this section.
+
+See the [Reproducibility](reproducibility.md) page for the complete project workflow.

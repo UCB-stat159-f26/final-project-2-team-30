@@ -265,17 +265,19 @@ The similar patterns across 2024 and 2025 suggest that the observed temporal pat
 
 ## Reproducibility
 
-The complete analysis, documented R code, reusable functions, tests, software environment, Makefile, original reports, and saved results are available in the project repository.
+The analysis code, reusable functions, automated tests, and saved results are available in the project repository.
 
 | Resource | Description |
 | --- | --- |
 | `code/Temporal-Patterns/` | Data preparation and analysis code |
 | `data/Temporal-Patterns/` | Cleaned datasets |
 | `outcome/Temporal-Patterns/` | Generated figures and saved numerical results |
-| `reports/Temporal-Patterns/` | Detailed A1 and A2 reports |
+| `report.qmd` | Integrated Quarto report |
 | `tests/Temporal-Patterns/` | Analysis tests |
-| `environments/Temporal-Patterns/` | Software environment |
-| `makefiles/Temporal-Patterns/` | Automated analysis workflow |
-| `readmes/Temporal-Patterns/` | Reproduction instructions |
+| `environment.yml` | Unified Conda environment |
+| `Makefile` | Unified reproduction workflow |
+| `README.md` | Project documentation and reproduction instructions |
 
-See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.
+After setting up the unified environment with `make env`, run `make a` from the repository root to reproduce this section.
+
+See the [Reproducibility](reproducibility.md) page for the complete project workflow.

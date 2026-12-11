@@ -316,10 +316,12 @@ Although the sensitivity analyses support the main findings, they do not elimina
 | --- | --- |
 | `code/Year-to-Year-Stability/` | Data preparation and analysis code |
 | `outcome/Year-to-Year-Stability/` | Generated figures |
-| `reports/Year-to-Year-Stability/` | Detailed analysis reports |
+| `report.qmd` | Integrated Quarto report |
 | `tests/Year-to-Year-Stability/` | Analysis tests |
-| `environments/Year-to-Year-Stability/` | Software environment |
-| `makefiles/Year-to-Year-Stability/` | Automated analysis workflow |
-| `readmes/Year-to-Year-Stability/` | Reproduction instructions |
+| `environment.yml` | Unified Conda environment |
+| `Makefile` | Unified reproduction workflow |
+| `README.md` | Project documentation and reproduction instructions |
 
-See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.
+After setting up the unified environment with `make env`, run `make d` from the repository root to reproduce this section.
+
+See the [Reproducibility](reproducibility.md) page for the complete project workflow.

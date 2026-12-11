@@ -258,10 +258,12 @@ The analysis includes four test scripts covering data cleaning, geographic summa
 | `code/Geographic/` | Data preparation and analysis code |
 | `data/Geographic/` | Geographic analysis data |
 | `outcome/Geographic/` | Generated figures and saved results |
-| `report/Geographic/` | Detailed geographic analysis report |
+| `report.qmd` | Integrated Quarto report |
 | `tests/Geographic/` | Analysis tests |
-| `environments/Geographic/` | Software environment |
-| `makefiles/Geographic/` | Automated analysis workflow |
-| `readmes/Geographic/` | Reproduction instructions |
+| `environment.yml` | Unified Conda environment |
+| `Makefile` | Unified reproduction workflow |
+| `README.md` | Project documentation and reproduction instructions |
 
-See the [Reproducibility](reproducibility.md) page for additional information about the project workflow.
+After setting up the unified environment with `make env`, run `make b` from the repository root to reproduce this section.
+
+See the [Reproducibility](reproducibility.md) page for the complete project workflow.
