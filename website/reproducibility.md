@@ -123,7 +123,7 @@ The integrated report is generated as `report.html` in the repository root.
 The final report files are available in the repository:
 
 - [Quarto source document](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.qmd)
-- [Rendered HTML report](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.html)
+- [HTML report file](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.html)
 - [PDF report](https://github.com/UCB-stat159-f26/final-project-2-team-30/blob/main/report.pdf)
 
 A PDF version, `report.pdf`, is also provided in the repository. The current root Makefile automatically renders the HTML report but does not regenerate the PDF version.
@@ -151,6 +151,8 @@ Binder provides a browser-based environment for reproducing the project without 
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-30/main)
 
+The initial Binder launch may take several minutes because Binder needs to build the software environment and start a server. Subsequent launches may be faster if the environment has already been built.
+
 After launching Binder, open a terminal in the repository root and run:
 
 ```bash
@@ -177,11 +179,25 @@ Passing these tests helps verify that selected functions behave as expected, but
 
 ## Reproducibility Verification
 
-The complete project workflow was successfully tested in a separate Git worktree using the unified `stat159-final-project` Conda environment.
+The complete project workflow was successfully tested in two separate computing environments.
+
+### Berkeley JupyterHub
+
+The project was tested in a separate Git worktree using the unified `stat159-final-project` Conda environment.
 
 The `make all` command completed successfully with exit status 0. All four research sections completed, all nine automated test scripts passed, and the integrated HTML report was successfully generated.
 
 No tracked files were modified after completing the reproduction test.
+
+### Binder
+
+The complete project workflow was also successfully reproduced in an independent Binder environment using R 4.4.3 and Quarto 1.11.9.
+
+Running `make USE_ACTIVE_ENV=1 all` completed successfully with exit status 0. All four research sections completed, all nine automated test scripts passed, the analytical outputs were regenerated, and the integrated HTML report was successfully rendered.
+
+The key numerical results were consistent with those obtained in the original development environment.
+
+### Reproducibility Limitations
 
 The Geographic Distribution and Year-to-Year Stability analyses also compared selected regenerated outputs against previously saved results.
 
