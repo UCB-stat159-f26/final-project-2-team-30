@@ -1,4 +1,4 @@
-# Understanding Police Activity in Berkeley
+# Beyond the Numbers: Patterns in Berkeley Police Activity
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-30/main)
 
@@ -153,6 +153,26 @@ final-project-2-team-30/
 │   │
 │   └── Year-to-Year-Stability/
 │       └── test_analysis_functions.R
+├── website/
+│   ├── assets/
+│   │   ├── cat-logo.png
+│   │   ├── custom.css
+│   │   └── sidebar.md
+│   ├── index.md
+│   ├── data.md
+│   ├── temporal.md
+│   ├── geographic.md
+│   ├── stability.md
+│   ├── category.md
+│   ├── conclusion.md
+│   ├── reproducibility.md
+│   ├── contributions.md
+│   ├── references.md
+│   └── license.md
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+├── myst.yml
 ├── README.md
 ├── Makefile
 ├── environment.yml
@@ -196,6 +216,12 @@ This folder contains the generated figures, CSV summaries, and tables used in th
 ### tests/
 
 This folder contains automated R tests for the reusable functions and selected calculations in each research section.
+
+### website/
+
+Contains the MyST website pages, including the project overview, data descriptions, four research sections, conclusion, reproducibility instructions, team contributions, references, and licensing information.
+
+The root `myst.yml` contains the website configuration, and `.github/workflows/deploy.yml` defines the GitHub Pages deployment workflow.
 
 ### Other Files
 
