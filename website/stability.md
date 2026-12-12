@@ -141,11 +141,7 @@ Although their annual percentages changed slightly, their rankings remained unch
 Annual geographic distribution of calls for service across 13 ZIP codes.
 :::
 
-The heatmap provides a broader comparison of geographic patterns across all 13 ZIP codes.
-
-ZIP codes 94704, 94703, and 94710 consistently accounted for larger shares of calls, while most other areas accounted for smaller shares throughout the study period.
-
-The heatmap shows that ZIP codes 94704, 94703, and 94710 consistently accounted for the largest shares of recorded calls from 2021 to 2025. Their rankings remained unchanged, although their annual shares varied over time.
+The heatmap compares annual geographic shares across all 13 ZIP codes from 2021 to 2025. ZIP codes 94704, 94703, and 94710 consistently accounted for the largest shares of recorded calls, while most other areas had smaller shares. Although their annual shares varied, the rankings of these three ZIP codes remained unchanged throughout the study period.
 
 ### Sensitivity Analysis
 
