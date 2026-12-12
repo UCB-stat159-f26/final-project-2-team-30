@@ -12,6 +12,10 @@
 
 This project investigates patterns in recorded police activity in Berkeley, California, using publicly available data from the Berkeley Police Transparency Hub.
 
+### Motivation
+
+Overall counts of calls for service, police stops, and arrests do not fully explain patterns in recorded police activity. They do not show when these events occur, where they are concentrated, what types of incidents are recorded, or whether these patterns change over time. Using publicly available Berkeley Police Department data, our project aims to provide a clearer understanding of these patterns across different time periods, geographic areas, and incident categories.
+
 We examine police activity from four perspectives:
 
 - **Part A — Temporal Patterns:** When does police activity occur?
