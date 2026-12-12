@@ -1,5 +1,5 @@
 ---
-title: Understanding Police Activity in Berkeley
+title: "Beyond the Numbers: Patterns in Berkeley Police Activity"
 authors:
   - name: Karen Liu Yau
   - name: Zhixin Xie
