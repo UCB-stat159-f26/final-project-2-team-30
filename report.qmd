@@ -230,7 +230,7 @@ We compared three scenarios:
 |---|---:|---:|
 | Original data | 63.37% | 69.70% |
 | Exclude 94608, 94609, and 94618 | 63.44% | 69.70% |
-| Also exclude 94706 | 64.00% | 69.70% |
+| Also exclude 94706 | 64.01% | 69.70% |
 
 For Part 1, police stops remained more concentrated than calls in all three scenarios. The HHI results also supported this finding. The Stops HHI was approximately 0.2044, while the Calls HHI ranged from 0.1757 to 0.1791.
 
@@ -312,7 +312,7 @@ Which charge descriptions occur most frequently, and how do charge composition a
 
 We analyzed a separate Arrests data snapshot containing **176 records**, with displayed dates from October 31 through November 25, 2026. We excluded one record without a usable charge description, leaving **175 records**: 132 On-View Arrest IBR, 26 Summoned/Cited IBR, and 17 Taken into Custody IBR.
 
-We split charge-description fields at semicolons, trimmed surrounding whitespace, removed empty entries, and counted each distinct description only once per arrest record. Descriptions were otherwise retained as recorded, without combining synonymous or legally similar labels. This produced 402 distinct record-charge combinations. Because a record may contain several charges, charge frequencies can overlap. We also calculated percentages within each arrest type and grouped records by whether they contained one, two, or three or more distinct charges.
+We excluded records with missing charge descriptions, split charge-description fields at semicolons, trimmed surrounding whitespace, and counted each distinct description only once within each arrest ID and arrest type combination. Descriptions were otherwise retained as recorded, without combining synonymous or legally similar labels. This produced 402 distinct record-charge combinations. Because a record may contain several charges, charge frequencies can overlap. We also calculated percentages within each arrest type and grouped records by whether they contained one, two, or three or more distinct charges.
 
 ### Results
 
@@ -452,7 +452,7 @@ First, we excluded records with missing or invalid geographic information, inclu
 
 Second, we relied on the ZIP codes recorded in the Calls for Service dataset rather than independently verifying every location with geographic coordinates. Some retained records have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley and their NonBerkeley_Address field is empty. This does not necessarily mean these calls occurred outside Berkeley, because postal ZIP codes do not always align with city boundaries. However, some records may contain incorrect ZIP code assignments, which could affect the geographic shares in our analysis. ZIP code areas also differ in population and geographic size, so a higher share of calls does not necessarily mean a higher crime rate or greater public safety risk.
 
-Third, although the dataset contains records from 2021 through 2025, we cannot confirm that every incident was recorded. Changes in reporting practices may also affect comparisons across years. Changes in reporting practices may also affect comparisons across years.
+Third, although the dataset contains records from 2021 through 2025, we cannot confirm that every incident was recorded. Changes in reporting practices may also affect comparisons across years.
 
 Finally, our analysis describes the geographic distribution of recorded calls for service. It does not explain why some areas have more calls or whether police resources are distributed appropriately.
 
@@ -500,7 +500,7 @@ Three of the 13 study areas showed opposite-direction changes between 2024 and 2
 
 Area 94702 showed an increase of 0.367 percentage points in its share of calls for service, while its share of police stops decreased by 2.042 percentage points. Area 94705 showed a similar pattern, with call share increasing by 0.124 percentage points and stop share decreasing by 0.728 percentage points.
 
-Area 94720 showed the reverse pattern. Its call share decreased slightly by 0.008 percentage points, while its stop share increased by 0.334 percentage points.The decrease in call share for ZIP code 94720 was very small (0.008 percentage points), so this opposite-direction pattern should be interpreted cautiously.
+Area 94720 showed the reverse pattern. Its call share decreased by 0.008 percentage points, while its stop share increased by 0.334 percentage points. Because the decrease in call share was very small, this pattern should be interpreted cautiously.
 
 In contrast, area 94704 experienced increases in both measures. Its share of calls increased by 0.357 percentage points, while its share of stops increased by 5.029 percentage points. This was the largest increase in stop share among the 13 study areas.
 
