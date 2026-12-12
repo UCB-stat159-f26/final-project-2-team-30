@@ -202,8 +202,22 @@ colSums(is.na(calls_clean))
 colSums(is.na(arrests_clean))
 
 # Website-only output (computed from the objects above).
-show_table(data.frame(Variable=names(calls_clean), Missing=colSums(is.na(calls_clean))), caption = "Calls missing values")
-show_table(data.frame(Variable=names(arrests_clean), Missing=colSums(is.na(arrests_clean))), caption = "Arrests missing values")
+show_table(
+  data.frame(
+    Variable = names(calls_clean),
+    Missing = colSums(is.na(calls_clean))
+  ),
+  n = ncol(calls_clean),
+  caption = "Calls missing values"
+)
+show_table(
+  data.frame(
+    Variable = names(arrests_clean),
+    Missing = colSums(is.na(arrests_clean))
+  ),
+  n = ncol(arrests_clean),
+  caption = "Arrests missing values"
+)
 ```
 
 ### Part D — Year-to-Year Stability
@@ -224,10 +238,18 @@ show_counts(table(calls_clean$Year), "Annual geographic calls")
 ```{code-cell} r
 :tags: [hide-input]
 
-table(stops$year)
+# Read the shared cleaned geographic stops dataset.
+stops <- read.csv(
+  "data/Geographic/stops_clean_2024_2025.csv",
+  colClasses = c(area = "character")
+)
 
-# Website-only output (computed from the objects above).
-show_counts(table(stops$year), "Annual geographic stops")
+# Read the shared cleaned geographic stops dataset.
+stops <- read.csv(
+  "data/Geographic/stops_clean_2024_2025.csv",
+  colClasses = c(area = "character")
+)
+
 ```
 
 ## 4. Dataset Summary
@@ -238,7 +260,11 @@ show_counts(table(stops$year), "Annual geographic stops")
 eda_d <- data.frame(Dataset = c("D: calls", "D: stops"),
                     Rows = c(nrow(calls_clean), nrow(stops)),
                     Columns = c(ncol(calls_clean), ncol(stops)))
-show_table(rbind(eda_a, eda_b, eda_c, eda_d), caption = "Datasets used in Parts A–D")
+show_table(
+  rbind(eda_a, eda_b, eda_c, eda_d),
+  n = 8,
+  caption = "Datasets used in Parts A–D"
+)
 ```
 
 The samples overlap across sections and should not be added together. These records describe reported police activity, not crime rates or causal effects. See the individual analysis pages for cleaning criteria and limitations.
