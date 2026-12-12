@@ -10,7 +10,7 @@ else
 RUN := conda run --no-capture-output -n $(CONDA_ENV) env -u R_HOME -u R_LIBS -u R_LIBS_USER -u R_LIBS_SITE
 endif
 
-.PHONY: env all shared-data a b c d report
+.PHONY: env all shared-data a b c d report website
 
 # Create or update the project Conda environment.
 env:
@@ -20,7 +20,7 @@ env:
 		conda env create -f environment.yml; \
 	fi
 
-all: report
+all: website
 
 # Shared data used by Parts B and D.
 shared-data:
@@ -70,3 +70,8 @@ d: shared-data
 # Integrated final report.
 report: a b c d
 	$(RUN) quarto render report.qmd --to html
+
+# Execute all analysis notebooks and build the website.
+website: report
+	$(RUN) npm install --no-save --package-lock=false mystmd@1.10.1
+	$(RUN) bash -c 'export PATH="$(CURDIR)/node_modules/.bin:$$PATH"; myst clean --execute --yes && bash website/assets/build_notebooks.sh'
