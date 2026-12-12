@@ -22,3 +22,4 @@ dependencies:
   - r-irdisplay
   - jupyterlab
   - jupyter_server
+  - nodejs=22
