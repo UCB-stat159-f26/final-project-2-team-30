@@ -42,7 +42,7 @@ To reproduce the statistical analyses, install:
 - Conda
 - GNU Make
 
-R, Quarto, and the required R packages are managed through the unified Conda environment.
+R, Quarto, Node.js, npm, Jupyter, and the required R packages are managed through the unified Conda environment.
 
 ### Clone the Repository
 
@@ -87,7 +87,7 @@ make env
 
 This command creates or updates the unified Conda environment named `stat159-final-project`.
 
-The environment is defined in `environment.yml` and includes R 4.4, Quarto, Make, Git, and the required R packages.
+The environment is defined in `environment.yml` and includes R 4.4, Quarto, Make, Git, Node.js 22, Jupyter, IRkernel, IRdisplay, and the required R packages.
 
 ### Step 2: Run the Complete Workflow
 
@@ -103,6 +103,11 @@ The root Makefile automatically:
 - Runs the automated tests.
 - Generates figures and numerical results.
 - Renders the integrated Quarto report to HTML.
+- Registers the R kernel in the project environment.
+- Installs the pinned MyST version (1.10.1).
+- Clears the previous notebook execution cache.
+- Executes all five computational notebooks, including EDA and Parts A, B, C, and D.
+- Builds the static MyST website.
 
 Manual activation of the Conda environment is not required because the Makefile manages the environment directly.
 
@@ -119,6 +124,8 @@ outcome/
 ```
 
 The integrated report is generated as `report.html` in the repository root.
+
+The complete static website, including all five executed computational notebooks, is generated in `_build/html/`.
 
 The final report files are available in the repository:
 
@@ -140,6 +147,7 @@ After creating the unified environment, individual analyses can be reproduced us
 | `make c` | C. Incident Categories |
 | `make shared-data` | Shared data preparation for Parts B and D |
 | `make report` | All analyses and integrated HTML report |
+| `make website` | All analyses, tests, integrated report, computational notebooks, and static website |
 
 The Makefile manages the shared data dependencies for Parts B and D automatically.
 
@@ -179,7 +187,7 @@ Passing these tests helps verify that selected functions behave as expected, but
 
 ## Reproducibility Verification
 
-The complete project workflow was successfully tested in two separate computing environments.
+The earlier analysis and report workflow was successfully tested in two separate computing environments. The workflow was subsequently extended to execute all five computational notebooks and generate the complete MyST website.
 
 ### Berkeley JupyterHub
 
@@ -187,11 +195,13 @@ The project was tested in a separate Git worktree using the unified `stat159-fin
 
 The `make all` command completed successfully with exit status 0. All four research sections completed, all nine automated test scripts passed, and the integrated HTML report was successfully generated.
 
-No tracked files were modified after completing the reproduction test.
+No tracked files were modified after completing the earlier reproduction test.
+
+The expanded workflow was subsequently tested in Berkeley JupyterHub using the active project Conda environment. Running `make USE_ACTIVE_ENV=1 all` completed successfully with exit status 0. All four research analyses and nine automated test scripts passed, all five computational notebooks were executed after clearing the execution cache, and all 16 MyST website pages were successfully built.
 
 ### Binder
 
-The complete project workflow was also successfully reproduced in an independent Binder environment using R 4.4.3 and Quarto 1.11.9.
+The earlier analysis and report workflow was also successfully reproduced in an independent Binder environment using R 4.4.3 and Quarto 1.11.9. The expanded workflow, including computational notebook execution, has not yet been independently verified in Binder.
 
 Running `make USE_ACTIVE_ENV=1 all` completed successfully with exit status 0. All four research sections completed, all nine automated test scripts passed, the analytical outputs were regenerated, and the integrated HTML report was successfully rendered.
 
@@ -211,7 +221,9 @@ The group website was developed using MyST Markdown. Its source files are stored
 
 ### Install MyST
 
-With Node.js and npm installed, run:
+The Makefile automatically installs MyST 1.10.1 locally when running `make all` or `make website`. No separate MyST installation is required for the automated workflow.
+
+For manual website preview, MyST can also be installed globally:
 
 ```bash
 npm install -g mystmd@1.10.1
@@ -229,15 +241,15 @@ Open the local website address displayed in the terminal.
 
 ### Build the Website
 
-To generate a static HTML version of the website, run:
+To reproduce the complete website, including all computational notebooks, run:
 
 ```bash
-myst build --html
+make website
 ```
 
-The generated website is stored in `_build/html/`.
+The Makefile automatically registers the R kernel, installs MyST 1.10.1, clears the previous notebook execution cache, executes the notebooks, and builds the static website.
 
-If any required analysis figures are missing, reproduce the statistical analyses before building the website.
+The generated website is stored in `_build/html/`.
 
 ### Website Deployment
 
