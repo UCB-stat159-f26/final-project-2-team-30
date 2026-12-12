@@ -282,8 +282,17 @@ cat("\nTop 3 ZIP codes for each year:\n")
 print(top3)
 
 # Website-only output (computed from the objects above).
-show_table(annual_counts, n=15)
-show_table(top3)
+show_table(
+  annual_counts,
+  n = 5,
+  caption = "Preview of annual call counts"
+)
+
+show_table(
+  top3,
+  n = nrow(top3),
+  caption = "Top three ZIP codes by year"
+)
 ```
 
 ```{code-cell} r
@@ -342,7 +351,7 @@ show_table(stability_summary)
 suppressPackageStartupMessages(library(ggplot2))
 # Create output directory
 dir.create(
-  "figures/Year-to-Year-Stability",
+  "outcome/Year-to-Year-Stability",
   recursive = TRUE,
   showWarnings = FALSE
 )
@@ -377,7 +386,7 @@ p1 <- ggplot(
 
 # Save figure
 ggsave(
-  "figures/Year-to-Year-Stability/d1_top3_share.png",
+  "outcome/Year-to-Year-Stability/d1_top3_share.png",
   plot = p1,
   width = 9,
   height = 5,
@@ -387,7 +396,7 @@ ggsave(
 cat("\nD1 line chart saved successfully.\n")
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Year-to-Year-Stability/d1_top3_share.png")
+IRdisplay::display_png(file = "outcome/Year-to-Year-Stability/d1_top3_share.png")
 ```
 
 ```{code-cell} r
@@ -423,7 +432,7 @@ p2 <- ggplot(
 
 # Save heatmap
 ggsave(
-  "figures/Year-to-Year-Stability/d1_zip_heatmap.png",
+  "outcome/Year-to-Year-Stability/d1_zip_heatmap.png",
   plot = p2,
   width = 9,
   height = 6,
@@ -433,7 +442,7 @@ ggsave(
 cat("\nD1 heatmap saved successfully.\n")
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Year-to-Year-Stability/d1_zip_heatmap.png")
+IRdisplay::display_png(file = "outcome/Year-to-Year-Stability/d1_zip_heatmap.png")
 ```
 
 ### 3.3 Sensitivity Checks
@@ -486,7 +495,11 @@ print(
 )
 
 # Website-only output (computed from the objects above).
-show_table(top3_non_officer)
+show_table(
+  top3_non_officer,
+  n = nrow(top3_non_officer),
+  caption = "Top three ZIP codes by year excluding Officer Initiated"
+)
 ```
 
 ```{code-cell} r
@@ -554,7 +567,11 @@ stopifnot(nrow(comparison) == 15, all(comparison$Same_ZIP))
 cat("\nSensitivity check passed: Top 3 rankings unchanged.\n")
 
 # Website-only output (computed from the objects above).
-show_table(comparison)
+show_table(
+  comparison,
+  n = nrow(comparison),
+  caption = "D1 sensitivity comparison of annual ZIP rankings"
+)
 ```
 
 ## 4. D2 — Changes in Geographic Shares
@@ -684,7 +701,11 @@ print(
 )
 
 # Website-only output (computed from the objects above).
-show_table(d2_yearly)
+show_table(
+  d2_yearly,
+  n = nrow(d2_yearly),
+  caption = "Geographic counts and shares in 2024 and 2025"
+)
 ```
 
 Calculate the percentage-point change for each measure; opposite directions satisfy $\Delta Calls_i\,\Delta Stops_i<0$.
@@ -735,8 +756,16 @@ print(
 )
 
 # Website-only output (computed from the objects above).
-show_table(share_changes)
-show_table(share_changes[share_changes$Opposite_Direction, ])
+show_table(
+  share_changes,
+  n = nrow(share_changes),
+  caption = "Geographic share changes from 2024 to 2025"
+)
+
+show_table(
+  share_changes[share_changes$Opposite_Direction, ],
+  caption = "Areas with opposite-direction changes"
+)
 ```
 
 ### 4.2 Visualization
@@ -749,7 +778,7 @@ show_table(share_changes[share_changes$Opposite_Direction, ])
 suppressPackageStartupMessages(library(ggplot2))
 # Create output directory
 dir.create(
-  "figures/Year-to-Year-Stability",
+  "outcome/Year-to-Year-Stability",
   recursive = TRUE,
   showWarnings = FALSE
 )
@@ -827,7 +856,7 @@ p_d2 <- ggplot(
 
 # Save the figure
 ggsave(
-  "figures/Year-to-Year-Stability/d2_share_changes.png",
+  "outcome/Year-to-Year-Stability/d2_share_changes.png",
   plot = p_d2,
   width = 10,
   height = 6,
@@ -837,7 +866,7 @@ ggsave(
 cat("\nD2 scatter plot saved successfully.\n")
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Year-to-Year-Stability/d2_share_changes.png")
+IRdisplay::display_png(file = "outcome/Year-to-Year-Stability/d2_share_changes.png")
 ```
 
 ### 4.3 Sensitivity Check
@@ -930,7 +959,11 @@ stopifnot(all(comparison$Same_Pattern))
 cat("\nD2 sensitivity check passed: Opposite-direction patterns unchanged.\n")
 
 # Website-only output (computed from the objects above).
-show_table(comparison)
+show_table(
+  comparison,
+  n = nrow(comparison),
+  caption = "D2 sensitivity comparison of geographic share changes"
+)
 ```
 
 ## Conclusion
