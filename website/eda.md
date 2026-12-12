@@ -244,10 +244,10 @@ stops <- read.csv(
   colClasses = c(area = "character")
 )
 
-# Read the shared cleaned geographic stops dataset.
-stops <- read.csv(
-  "data/Geographic/stops_clean_2024_2025.csv",
-  colClasses = c(area = "character")
+# Display the number of cleaned stops by year.
+show_counts(
+  table(stops$year),
+  "Annual geographic stops"
 )
 
 ```
