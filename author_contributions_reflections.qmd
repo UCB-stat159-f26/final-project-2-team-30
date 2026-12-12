@@ -16,40 +16,44 @@ jupyter:
 
 ## Author Contributions
 
-### Karen
-- Conducted Part A: Temporal Patterns, analyzing weekday and weekend activity and hourly concentration of calls for service and police stops.
-- Cleaned and processed temporal data, developed R scripts, generated visualizations, and implemented automated tests.
-- Built and organized the group website, including its structure, navigation, and consistent formatting across all four research sections.
-- Integrated team members' analyses, figures, and findings into the website and prepared shared pages, including the introduction, data descriptions, conclusion, author contributions, and references.
-- Extended the unified Makefile to execute all five computational notebooks and automatically build the complete MyST website, including dependency installation and R kernel registration.
-- Verified the expanded reproduction workflow in Berkeley JupyterHub, reviewed website content for consistency with the analytical results, and updated the reproducibility documentation.
+### Karen Liu Yau
 
-### Zhixin
-- Conducted Part B: Geographic Distribution, analyzing the geographic concentration of calls for service and police stops, including data cleaning, sensitivity analyses, visualizations, and automated testing.
-- Developed reproducible R scripts, a Makefile, and a Conda environment, and collaborated with teammates to integrate shared datasets and resolve Git merge conflicts.
-- Consolidated all four team members' AI documentation and organized the author contributions and personal reflections.
-- Took responsibility for writing a comprehensive team-level README from scratch, integrating the project's motivation, research questions, datasets, analytical methods, main findings, repository structure, and complete reproduction instructions.
-- Cleaned up redundant files and directories after technical integration and took responsibility for the final reproducibility verification of the entire project.
+- Worked on Part A — Temporal Patterns
+- Developed the overall project website structure
+- Configured GitHub Pages deployment
+- Integrated all four parts' analyses, figures, and findings into the website
+- Developed the website's research analysis pages, project overview, introduction, and conclusion
+- Added website badges
+- Tested and validated the website build and deployment
+- Integrated website reproduction into `make all`
 
-### Siyu
-- Conducted Part C: Incident Categories, investigating call-category composition across high-volume ZIP areas and arrest-charge patterns across different arrest types.
-- Cleaned and processed Calls for Service and Arrests data, including separating multiple charges, handling repeated charges, and defining appropriate analysis samples.
-- Developed three research questions, created summary tables and visualizations, and implemented reusable R functions and automated tests.
-- Organized the Part C code, outputs, Makefile, Conda environment, README, and reproducibility instructions.
-- Contributed Part C's analysis, figures, and explanations to the group website and supported the integration of research findings.
-- Revised and refined the Part D report, improving its organization, presentation, formatting, and consistency with the integrated group report.
-- Developed and integrated all five executable Analysis Notebooks for the group website, including Exploratory Data Analysis and Parts A, B, C, and D, based on each team member's original R code and analytical workflow.
-- Implemented shared website presentation utilities, including collapsible and executable code blocks, automatically generated data tables, visualization outputs, and consistent notebook formatting.
-- Configured the computational environment, R kernel, Binder integration, MyST build workflow, and GitHub Pages deployment configuration to support website reproducibility.
-- Built, tested, and refined the complete group website on Berkeley DataHub and through local browser previews.
-- Updated the project reproducibility documentation to include notebook execution, website generation, dependency installation, and local website preview instructions.
+### Zhixin Xie
 
-### Peishan
-- Conducted Part D: Year-to-Year Stability, examining geographic changes in calls for service from 2021 to 2025 and comparing calls and police stops between 2024 and 2025.
-- Cleaned Calls for Service data, developed R analysis scripts, created visualizations, performed sensitivity analyses, and implemented automated tests.
-- Led the technical integration of the team repository, including organizing file paths, consolidating the root Makefile and Conda environment, and ensuring Binder compatibility.
-- Integrated all four research sections into the final Quarto report and consolidated the team's licensing information.
-- Helped correct a category-labeling issue in Part C and tested the integrated workflow for reproducibility.
+- Worked on Part B — Geographic Distribution
+- Developed the root `README.md` for the entire project
+- Compiled all four members' AI Documentation, Author Contributions, and Personal Reflections
+- Cleaned up redundant files after project integration
+- Reviewed the final project reproducibility
+- Checked project requirements, identified issues
+
+### Siyu Lin
+
+- Worked on Part C — Incident Categories
+- Developed the analysis notebooks for Parts A–D on the project website
+- Created the website's Exploratory Data Analysis (EDA) notebook
+- Updated the root `README.md` to reflect the completed website structure and setup instructions
+- Completed the final website build and execution validation
+- Coordinated fixes with teammates
+
+### Peishan Zhou
+
+- Worked on Part D — Year-to-Year Stability
+- Integrated all four members' contributions into the Final Report (`report.qmd`)
+- Unified the root `Makefile` for the entire project
+- Consolidated the Conda environment configuration (`environment.yml`)
+- Organized project licensing and documentation
+- Addressed Binder compatibility issues
+- Integrated and verified the overall project reproduction workflow
 
 All four team members have reviewed and approved the author contribution statements above.
 
