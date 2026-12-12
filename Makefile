@@ -73,5 +73,6 @@ report: a b c d
 
 # Execute all analysis notebooks and build the website.
 website: report
+	$(RUN) Rscript -e 'IRkernel::installspec(sys_prefix = TRUE)'
 	$(RUN) npm install --no-save --package-lock=false mystmd@1.10.1
 	$(RUN) bash -c 'export PATH="$(CURDIR)/node_modules/.bin:$$PATH"; myst clean --execute --yes && bash website/assets/build_notebooks.sh'
