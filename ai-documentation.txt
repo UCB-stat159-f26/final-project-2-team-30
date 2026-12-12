@@ -98,7 +98,7 @@ ChatGPT helped me understand problems and debug code, but I reviewed the results
 ## Part C — Incident Categories
 Author: Siyu
 AI Tool: ChatGPT (OpenAI)
-Model: GPT-6.1
+Model: GPT-6.1 and GPT-6.2
 Use During: November–December 2026
 
 I used ChatGPT to help redefine my research questions, debug and revise R code, troubleshoot errors, and organize the documentation and reproducible workflow for Part C.
@@ -145,6 +145,24 @@ Example prompts:
 - "Can we write simpler tests without using testthat?"
 
 I reviewed the small test datasets and their expected counts and percentages. ChatGPT also helped with  README instructions such as the project structure, a demonstration of the project introduction, and the rephrasing of the demonstrations.
+
+Integrated Report Revision
+
+I used ChatGPT to help revise Part D of the integrated report, improve its organization and formatting, and troubleshoot Quarto rendering issues.
+
+### Website Development and Reproducibility
+
+I used ChatGPT to generate and revise five executable Analysis Notebooks (EDA and Parts A–D) based on each team member's original R code and report. ChatGPT also assisted with Markdown organization, R output formatting, CSS, JavaScript, MyST configuration, Binder integration, and GitHub Pages deployment configuration.
+
+Example prompts:
+
+"Can we display executable R code with corresponding tables and visualizations?"
+
+"Can the code blocks be expanded by default while remaining collapsible?"
+
+"Can we display only the first five rows without affecting the analysis?"
+
+I reviewed multiple website versions and simplified the notebook content, removed redundant outputs, and retained essential computational steps and visualizations. ChatGPT also helped troubleshoot execution errors and update the reproducibility instructions in README.
 
 ### Verification and Responsibility
 ChatGPT provided idea discussion, debugging, revision suggestions, and documentation rephrasing. I used follow-up questions to understand the suggestions and identify approaches that matched my intended analysis.
