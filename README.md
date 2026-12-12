@@ -165,6 +165,11 @@ final-project-2-team-30/
 │   ├── stability.md
 │   ├── category.md
 │   ├── conclusion.md
+│   ├── eda.md
+│   ├── notebook-temporal.md
+│   ├── notebook-geographic.md
+│   ├── notebook-category.md
+│   ├── notebook-stability.md
 │   ├── reproducibility.md
 │   ├── contributions.md
 │   ├── references.md
@@ -276,6 +281,29 @@ make env
 This creates the `stat159-final-project` environment using `environment.yml`. If the environment already exists, the Makefile updates it.
 
 The Makefile uses `conda run` to execute commands within this environment, so manual activation is not required.
+
+#### Using an Existing R Environment (Optional)
+
+All required R packages, including `testthat`, `IRkernel`,
+and `IRdisplay`, are specified in `environment.yml`.
+
+When using an existing computational environment, such as
+Berkeley DataHub, some required R packages may not be
+installed. If `testthat` is missing, install it using:
+
+```bash
+Rscript -e 'install.packages("testthat", repos="https://cloud.r-project.org")'
+```
+
+Verify the installation using:
+
+```bash
+Rscript -e 'library(testthat); packageVersion("testthat")'
+```
+
+This additional installation step is not required if all
+dependencies have already been installed through the shared
+Conda environment.
 
 ### 3. Run the Full Workflow
 

@@ -74,6 +74,10 @@ and available data.
 
 See the [Data Overview](data.md) for additional details.
 
+## Analysis Notebooks
+
+Explore the [Exploratory Data Analysis](eda.md) and original analysis workflows: [Part A](notebook-temporal.md), [Part B](notebook-geographic.md), [Part C](notebook-category.md), and [Part D](notebook-stability.md).
+
 ## Reproducibility
 
 Explore our [Reproducibility](reproducibility.md) page for instructions, or visit the [GitHub repository](https://github.com/UCB-stat159-f26/final-project-2-team-30) for the project materials.
