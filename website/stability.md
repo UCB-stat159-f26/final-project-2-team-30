@@ -247,7 +247,7 @@ Three of the 13 study areas showed opposite-direction changes.
 
 Areas 94702 and 94705 experienced increases in their shares of calls for service but decreases in their shares of police stops.
 
-The decrease in call share was only 0.008 percentage points, so this pattern should be interpreted cautiously.
+For ZIP code 94720, the decrease in call share was only 0.008 percentage points, so this opposite-direction pattern should be interpreted cautiously.
 
 These results indicate that changes in calls for service and police stops were not always aligned across geographic areas.
 
