@@ -115,7 +115,7 @@ This allows us to identify areas that consistently account for a large proportio
 Annual shares of calls for service for the top three ZIP codes, 2021–2025.
 :::
 
-The geographic distribution of calls for service remained relatively stable throughout the five-year study period.
+The three highest-volume ZIP codes maintained the same rankings throughout the five-year study period, although their annual shares varied over time.
 
 The same three ZIP codes consistently ranked highest in every year.
 
@@ -147,7 +147,7 @@ The heatmap provides a broader comparison of geographic patterns across all 13 Z
 
 ZIP codes 94704, 94703, and 94710 consistently accounted for larger shares of calls, while most other areas accounted for smaller shares throughout the study period.
 
-These findings suggest that the geographic concentration of recorded calls for service was relatively stable from 2021 to 2025.
+The heatmap shows that ZIP codes 94704, 94703, and 94710 consistently accounted for the largest shares of recorded calls from 2021 to 2025. Their rankings remained unchanged, although their annual shares varied over time.
 
 ### Sensitivity Analysis
 
@@ -253,7 +253,7 @@ Three of the 13 study areas showed opposite-direction changes.
 
 Areas 94702 and 94705 experienced increases in their shares of calls for service but decreases in their shares of police stops.
 
-Area 94720 showed the opposite pattern, with a small decrease in call share and an increase in stop share.
+The decrease in call share was only 0.008 percentage points, so this pattern should be interpreted cautiously.
 
 These results indicate that changes in calls for service and police stops were not always aligned across geographic areas.
 
