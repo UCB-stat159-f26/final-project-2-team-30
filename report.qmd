@@ -264,7 +264,7 @@ How does the composition of call categories differ between Berkeley's three high
 
 We used the Calls for Service dataset containing 429,619 records, with observed dates from January 1, 2016, through December 30, 2021. For the category analysis, we retained 428,489 Berkeley-labeled records with known ZIP codes and call categories. The term *overall sample* refers to these eligible records, not to all activity in Berkeley.
 
-We identified the three highest-volume ZIP areas using Berkeley-labeled calls with recorded ZIP codes: 94704, 94703, and 94710. We then calculated the percentage of eligible calls assigned to each category within each area and compared it with the overall eligible sample. The figure displays the ten most common overall categories; all remaining categories are grouped as *Other*.
+We identified the three highest-volume ZIP areas using Berkeley-labeled calls with recorded ZIP codes: 94704, 94703, and 94710. Area selection required a known ZIP code, while category percentages additionally required a known call category. Consequently, an area's count during selection may be slightly larger than its count in the category analysis. We then calculated the percentage of eligible calls assigned to each category within each area and compared it with the overall eligible sample. The figure displays the ten most common overall categories; all remaining categories are grouped as *Other*. The overall baseline includes records from the three selected ZIP areas, and it is not a comparison with the remainder of the city alone.
 
 ### Results
 
@@ -312,7 +312,7 @@ Which charge descriptions occur most frequently, and how do charge composition a
 
 We analyzed a separate Arrests data snapshot containing **176 records**, with displayed dates from October 31 through November 25, 2026. We excluded one record without a usable charge description, leaving **175 records**: 132 On-View Arrest IBR, 26 Summoned/Cited IBR, and 17 Taken into Custody IBR.
 
-We split charge-description fields into individual descriptions, removed empty entries, and counted each distinct description only once per arrest record. This produced 402 distinct record-charge combinations. Because a record may contain several charges, charge frequencies can overlap. We also calculated percentages within each arrest type and grouped records by whether they contained one, two, or three or more distinct charges.
+We split charge-description fields at semicolons, trimmed surrounding whitespace, removed empty entries, and counted each distinct description only once per arrest record. Descriptions were otherwise retained as recorded, without combining synonymous or legally similar labels. This produced 402 distinct record-charge combinations. Because a record may contain several charges, charge frequencies can overlap. We also calculated percentages within each arrest type and grouped records by whether they contained one, two, or three or more distinct charges.
 
 ### Results
 
@@ -320,7 +320,7 @@ We split charge-description fields into individual descriptions, removed empty e
 
 ![Ten most frequent recorded charge descriptions, counted once per arrest record.](outcome/Category/q3_top_arrest_charges.png){#fig-c3-top-charges}
 
-The most frequent charge description was **Possession of Unlawful Paraphernalia** (34 records), followed by **Probation Violation** (29), **Contempt of Court** (27), **Burglary** (22), and **Conspiracy** (19). These are counts of records containing each description, not counts of distinct arrests or convictions.
+The most frequent charge description was **Possession of Unlawful Paraphernalia** (34 records), followed by **Probation Violation** (29), **Contempt of Court** (27), **Burglary** (22), and **Conspiracy** (19). Each count represents the number of eligible arrest records containing that charge description. A record may contribute to several charge categories, and recorded charges do not establish guilt or conviction.
 
 #### Charge Composition by Arrest Type
 
@@ -328,15 +328,18 @@ The most frequent charge description was **Possession of Unlawful Paraphernalia*
 
 Charge patterns differed across the three arrest types. Possession of Unlawful Paraphernalia appeared in **50.0%** of Summoned/Cited records. Probation Violation and Contempt of Court appeared in approximately **21.2%** and **20.5%** of On-View records, respectively. Outside Warrant Misdemeanor and Outside Warrant Felony appeared in approximately **41.2%** and **35.3%** of Taken into Custody records.
 
-These percentages use the number of eligible records *within each arrest type* as their denominator. They need not sum to 100%, because a single arrest record can include more than one charge.
+These percentages use the number of eligible records *within each arrest type* as their denominator. They need not sum to 100%, because a single arrest record can include more than one charge. The denominator includes all eligible records within each arrest type, not only those containing one of the ten displayed charges.
 
 #### Number of Distinct Charges per Record
 
 ![Distribution of records containing one, two, or three or more distinct charges by arrest type.](outcome/Category/q3_charge_count_distribution.png){#fig-c3-charge-groups}
 
-Approximately **43.9%** of On-View records contained three or more distinct charges, compared with **7.7%** of Summoned/Cited records and **5.9%** of Taken into Custody records. By contrast, records with a single distinct charge accounted for 76.9% of Summoned/Cited records and 58.8% of Taken into Custody records.
+Approximately **43.9%** of On-View records contained three or more distinct charges, compared with **7.7%** of Summoned/Cited records and **5.9%** of Taken into Custody records. By contrast, records with a single distinct charge accounted for 76.9% of Summoned/Cited records and 58.8% of Taken into Custody records. Unlike the individual charge categories, the one-, two-, and
+three-or-more-charge groups are mutually exclusive and exhaustive within the eligible sample, so their percentages sum to 100% within each arrest type.
 
 ![Distribution of distinct charge counts per arrest record, including individual observations.](outcome/Category/q3_charge_count_boxplot.png){#fig-c3-charge-count-spread}
+
+Each point represents one eligible arrest record. Horizontal jitter separates overlapping observations for visibility and does not represent an additional measured variable.
 
 | Arrest Type | Usable Records | Mean Charges | Median Charges | Maximum Charges |
 |:---|---:|---:|---:|---:|
@@ -397,8 +400,7 @@ Next, we grouped the records by year and ZIP code. For each year, we calculated 
 Finally, we ranked ZIP codes by their annual shares and identified the three areas with the highest shares each year. We compared these rankings across five years to examine whether the geographic concentration of calls for service remained stable.
 
 ### Results
-
-Our analysis shows that the geographic distribution of calls for service remained relatively stable from 2021 to 2025. The same three ZIP codes consistently accounted for the largest shares of calls each year.
+Our analysis shows that the three highest-volume ZIP codes maintained the same rankings from 2021 to 2025, although their annual shares varied over time. The same three ZIP codes consistently accounted for the largest shares of calls each year.
 
 ZIP code 94704 ranked first in all five years, with an average annual share of 25.96%. ZIP code 94703 ranked second, with an average share of 20.16%, followed by 94710 with 17.37%.
 
@@ -414,7 +416,7 @@ The following line chart shows how the annual shares changed between 2021 and 20
 
 ![Annual shares of calls for service for the top three ZIP codes](outcome/Year-to-Year-Stability/d1_top3_share.png){#fig-d1-top3-share}
 
-Although the percentages changed slightly across years, the ranking of the three ZIP codes remained the same. This suggests that the geographic concentration of recorded calls was relatively stable during the study period.
+Although the percentages changed slightly across years, the ranking of the three ZIP codes remained the same. This demonstrates stability in the rankings of the three highest-volume ZIP codes, while their annual shares varied over time.
 
 #### Geographic Distribution Across All ZIP Codes
 
@@ -450,7 +452,7 @@ First, we excluded records with missing or invalid geographic information, inclu
 
 Second, we relied on the ZIP codes recorded in the Calls for Service dataset rather than independently verifying every location with geographic coordinates. Some retained records have ZIP codes commonly associated with neighboring cities, even though their City field is recorded as Berkeley and their NonBerkeley_Address field is empty. This does not necessarily mean these calls occurred outside Berkeley, because postal ZIP codes do not always align with city boundaries. However, some records may contain incorrect ZIP code assignments, which could affect the geographic shares in our analysis. ZIP code areas also differ in population and geographic size, so a higher share of calls does not necessarily mean a higher crime rate or greater public safety risk.
 
-Third, although we checked that records were available throughout 2021 to 2025, we cannot confirm that every incident was recorded in the dataset. Changes in reporting practices may also affect comparisons across years.
+Third, although the dataset contains records from 2021 through 2025, we cannot confirm that every incident was recorded. Changes in reporting practices may also affect comparisons across years. Changes in reporting practices may also affect comparisons across years.
 
 Finally, our analysis describes the geographic distribution of recorded calls for service. It does not explain why some areas have more calls or whether police resources are distributed appropriately.
 
@@ -498,7 +500,7 @@ Three of the 13 study areas showed opposite-direction changes between 2024 and 2
 
 Area 94702 showed an increase of 0.367 percentage points in its share of calls for service, while its share of police stops decreased by 2.042 percentage points. Area 94705 showed a similar pattern, with call share increasing by 0.124 percentage points and stop share decreasing by 0.728 percentage points.
 
-Area 94720 showed the reverse pattern. Its call share decreased slightly by 0.008 percentage points, while its stop share increased by 0.334 percentage points.
+Area 94720 showed the reverse pattern. Its call share decreased slightly by 0.008 percentage points, while its stop share increased by 0.334 percentage points.The decrease in call share for ZIP code 94720 was very small (0.008 percentage points), so this opposite-direction pattern should be interpreted cautiously.
 
 In contrast, area 94704 experienced increases in both measures. Its share of calls increased by 0.357 percentage points, while its share of stops increased by 5.029 percentage points. This was the largest increase in stop share among the 13 study areas.
 
