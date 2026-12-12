@@ -117,8 +117,6 @@ Annual shares of calls for service for the top three ZIP codes, 2021–2025.
 
 The three highest-volume ZIP codes maintained the same rankings throughout the five-year study period, although their annual shares varied over time.
 
-The same three ZIP codes consistently ranked highest in every year.
-
 ### Comparison of the Highest-Volume Areas
 
 | ZIP Code | Years in Top 3 | Average Annual Share |
