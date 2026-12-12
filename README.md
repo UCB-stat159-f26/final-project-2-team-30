@@ -327,15 +327,21 @@ Generate CSV summaries and figures
      |
      v
 Render the final Quarto report
+     |
+     v
+Execute all five MyST notebooks
+     |
+     v
+Build the final project website
 ```
 
-To reproduce all four analyses and generate the integrated HTML report, run:
+To reproduce all four analyses, execute all five computational notebooks, and generate the integrated HTML report and project website, run:
 
 ```bash
 make all
 ```
 
-The Makefile runs Parts A, B, C, and D, including shared data preparation, analysis scripts, and automated tests. It then renders `report.qmd` into `report.html`.
+The Makefile runs Parts A, B, C, and D, including shared data preparation, analysis scripts, and automated tests. It then renders `report.qmd` into `report.html`, installs the pinned MyST version (1.10.1), clears the notebook execution cache, executes all five computational notebooks, and builds the website in `_build/html/`.
 
 ### 4. Run Individual Sections
 
@@ -399,7 +405,7 @@ make all
 
 ### Validation Results
 
-The complete workflow was successfully executed using the shared `stat159-final-project` Conda environment. All four analysis sections completed, and the final HTML report was successfully generated.
+The complete workflow was successfully executed using the shared `stat159-final-project` Conda environment. All four analysis sections completed, and the final HTML report was successfully generated. All five computational notebooks were also tested with an empty execution cache, and the website build completed successfully.
 
 ## 8. Reproducibility
 
@@ -409,7 +415,7 @@ After completing the individual analyses, we consolidated the file paths, Conda 
 
 The repository contains the datasets, R scripts, generated outputs, and integrated report. Together with the root `Makefile` and `environment.yml`, these files allow others to reproduce the analyses and inspect the results.
 
-The complete workflow was successfully tested using the shared Conda environment and the root make all command, including the generation of the final HTML report.
+The complete workflow was successfully tested using the shared Conda environment and the root make all command, including the generation of the final HTML report and website. Fresh execution of all five computational notebooks was also verified separately.
 
 ## 9. License and Documentation
 
