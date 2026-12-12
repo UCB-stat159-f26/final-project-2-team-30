@@ -331,29 +331,28 @@ write.csv(daily_summary, "outcome/Temporal-Patterns/a1_daily_summary.csv", row.n
 cat("\nA1 temporal analysis completed successfully.\n")
 
 # Website-only output (computed from the objects above).
-show_table(daily_summary)
+show_table(
+  daily_summary,
+  n = nrow(daily_summary),
+  caption = "Average daily event counts by year and day type"
+)
+
 ```
 
 ```{code-cell} r
 :tags: [hide-input]
-
-# Preserve the original report-relative paths.
-setwd(file.path(repo_root, "code/Temporal-Patterns"))
 
 # Read the hourly and daily summary results generated
 # by the A1 analysis script.
 
-hourly <- read.csv("../../outcome/Temporal-Patterns/a1_hourly_summary.csv")
+hourly <- read.csv("outcome/Temporal-Patterns/a1_hourly_summary.csv")
 
-daily <- read.csv("../../outcome/Temporal-Patterns/a1_daily_summary.csv")
+daily <- read.csv("outcome/Temporal-Patterns/a1_daily_summary.csv")
 
-# Website-only output (computed from the objects above).
 ```
 
 ```{code-cell} r
 :tags: [hide-input]
-
-setwd(repo_root)
 
 # Separate weekday and weekend hourly averages.
 
@@ -408,7 +407,11 @@ top_differences$hour <- sprintf("%02d:00", top_differences$hour)
 
 
 # Website-only output (computed from the objects above).
-show_table(top_differences)
+show_table(
+  top_differences,
+  n = nrow(top_differences),
+  caption = "Three largest hourly differences by year and event type"
+)
 ```
 
 ### 3.2 Visualizations
@@ -421,7 +424,7 @@ hourly_summary <- read.csv("outcome/Temporal-Patterns/a1_hourly_summary.csv")
 
 
 # 2. Create the figure directory
-dir.create("figures/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
+dir.create("outcome/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
 
 
 # 3. Define a reusable plotting function
@@ -509,29 +512,29 @@ plot_hourly_patterns <- function(data, event, output_file) {
 :tags: [hide-input]
 
 # 4. Plot calls for service
-plot_hourly_patterns(hourly_summary, "Calls for Service", "figures/Temporal-Patterns/a1_calls_hourly.png")
+plot_hourly_patterns(hourly_summary, "Calls for Service", "outcome/Temporal-Patterns/a1_calls_hourly.png")
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Temporal-Patterns/a1_calls_hourly.png")
+IRdisplay::display_png(file = "outcome/Temporal-Patterns/a1_calls_hourly.png")
 ```
 
 ```{code-cell} r
 :tags: [hide-input]
 
 # 5. Plot police stops
-plot_hourly_patterns(hourly_summary, "Police Stops", "figures/Temporal-Patterns/a1_stops_hourly.png")
+plot_hourly_patterns(hourly_summary, "Police Stops", "outcome/Temporal-Patterns/a1_stops_hourly.png")
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Temporal-Patterns/a1_stops_hourly.png")
+IRdisplay::display_png(file = "outcome/Temporal-Patterns/a1_stops_hourly.png")
 ```
 
 ```{code-cell} r
 :tags: [hide-input]
 
 # 6. Confirm that both figures were generated
-stopifnot(file.exists("figures/Temporal-Patterns/a1_calls_hourly.png"))
+stopifnot(file.exists("outcome/Temporal-Patterns/a1_calls_hourly.png"))
 
-stopifnot(file.exists("figures/Temporal-Patterns/a1_stops_hourly.png"))
+stopifnot(file.exists("outcome/Temporal-Patterns/a1_stops_hourly.png"))
 
 cat("\nA1 figures generated successfully.\n")
 ```
@@ -645,7 +648,7 @@ concentration <- read.csv("outcome/Temporal-Patterns/a2_concentration_summary.cs
 
 
 # 2. Create the figure directory
-dir.create("figures/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
+dir.create("outcome/Temporal-Patterns", recursive = TRUE, showWarnings = FALSE)
 
 
 # 3. Define plot settings
@@ -703,7 +706,7 @@ plot_hourly_proportions <- function(data, selected_year) {
 
 
 # 4. Generate hourly proportion visualization
-png("figures/Temporal-Patterns/a2_hourly_proportions.png", width = 1800, height = 900, res = 150)
+png("outcome/Temporal-Patterns/a2_hourly_proportions.png", width = 1800, height = 900, res = 150)
 
 par(mfrow = c(1, 2), mar = c(5, 5, 3, 2), oma = c(3, 0, 5, 0))
 
@@ -720,7 +723,7 @@ mtext("The dotted reference line represents an equal distribution across 24 hour
 dev.off()
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Temporal-Patterns/a2_hourly_proportions.png")
+IRdisplay::display_png(file = "outcome/Temporal-Patterns/a2_hourly_proportions.png")
 ```
 
 ```{code-cell} r
@@ -743,7 +746,7 @@ rownames(hhi_matrix) <- c("Calls for Service", "Police Stops")
 
 
 # 6. Generate HHI comparison visualization
-png("figures/Temporal-Patterns/a2_hhi_comparison.png", width = 1500, height = 1000, res = 150)
+png("outcome/Temporal-Patterns/a2_hhi_comparison.png", width = 1500, height = 1000, res = 150)
 
 par(mar = c(5, 5, 4, 2), oma = c(3, 0, 3, 0))
 
@@ -772,12 +775,12 @@ dev.off()
 cat("\nA2 figures generated successfully.\n")
 
 # Website display of newly generated figure (added).
-IRdisplay::display_png(file = "figures/Temporal-Patterns/a2_hhi_comparison.png")
+IRdisplay::display_png(file = "outcome/Temporal-Patterns/a2_hhi_comparison.png")
 ```
 
 ## Conclusion
 
-Both calls and stops occurred more frequently on weekdays than weekends. Stops had slightly higher hourly concentration in both years, although both HHI values were close to the uniform benchmark.
+Both calls for service and police stops had higher average daily counts on weekdays than on weekends in 2024 and 2025. Calls for service peaked at 4 PM, while police stops peaked at 1 PM in both years. Police stops had slightly higher hourly concentration than calls for service in both years, although all four HHI values were relatively close to the uniform benchmark of 1/24.
 
 For detailed findings, interpretation, and limitations, see the [Research Analysis](temporal.md).
 
