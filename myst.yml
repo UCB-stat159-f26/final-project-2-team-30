@@ -1,10 +1,14 @@
 version: 1
 
 project:
-  title: "Understanding Police Activity in Berkeley"
+  title: "Beyond the Numbers: Patterns in Berkeley Police Activity"
   description: "An analysis of temporal patterns, geographic distribution, year-to-year stability, and category composition in Berkeley police records."
   github: https://github.com/UCB-stat159-f26/final-project-2-team-30
-
+  jupyter:
+    binder:
+      repo: https://github.com/UCB-stat159-f26/final-project-2-team-30
+      ref: main
+      
   toc:
     - file: website/index.md
     - file: website/data.md
@@ -14,6 +18,13 @@ project:
         - file: website/geographic.md
         - file: website/stability.md
         - file: website/category.md
+    - title: Analysis Notebooks
+      children:
+        - file: website/eda.md
+        - file: website/notebook-temporal.md
+        - file: website/notebook-geographic.md
+        - file: website/notebook-category.md
+        - file: website/notebook-stability.md
     - file: website/conclusion.md
     - file: website/reproducibility.md
     - file: website/contributions.md
@@ -22,7 +33,7 @@ project:
 
 site:
   template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip
-  title: "Understanding Police Activity in Berkeley"
+  title: "Beyond the Numbers: Patterns in Berkeley Police Activity"
   options:
     logo: website/assets/cat-logo.png
     logo_text: "Berkeley Police Activity"

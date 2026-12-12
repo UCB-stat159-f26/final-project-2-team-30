@@ -18,3 +18,7 @@ dependencies:
   - quarto
   - make
   - git
+  - r-irkernel
+  - r-irdisplay
+  - jupyterlab
+  - jupyter_server
