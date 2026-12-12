@@ -5,8 +5,8 @@ show_table <- function(data, n = 5, digits = 5, caption = NULL) {
   total_rows <- nrow(data)
   total_cols <- ncol(data)
 
-  if (is.null(n)) n <- 5
-  data <- head(data, min(n, 5))
+if (is.null(n)) n <- 5
+data <- head(data, n)
 
   html <- knitr::kable(
     data,

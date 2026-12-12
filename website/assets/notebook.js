@@ -24,15 +24,17 @@
       const details = control.tagName === 'SUMMARY' ? control.parentElement : null;
       const native = details && details.tagName === 'DETAILS';
       if (!native && !control.hasAttribute('aria-expanded') && !['open','closed'].includes(control.getAttribute('data-state'))) return;
-      const first = !initialized.has(control);
       initialized.add(control);
-      labels.forEach(node => { node.textContent = node.textContent.replace('Source', 'Code'); });
-      if (control.getAttribute('aria-label') === 'Source') control.setAttribute('aria-label', 'Code');
-      // Initialize once per mounted control; later manual collapse remains intact.
-      if (first) {
-        if (native && !details.open) control.click();
-        else if (!native && (control.getAttribute('aria-expanded') === 'false' || control.getAttribute('data-state') === 'closed')) control.click();
-      }
+
+      labels.forEach(node => {
+		  node.textContent = node.textContent.replace('Source', 'Code');
+	  });
+
+      if (control.getAttribute('aria-label') === 'Source') {
+		  control.setAttribute('aria-label', 'Code');
+	  }
+
+// Preserve MyST's default collapsed code and manual disclosure controls.
     });
   };
   const schedule = () => {
