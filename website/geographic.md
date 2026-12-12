@@ -39,7 +39,7 @@ The study period is January 1, 2025, through December 31, 2025.
 | Unique Police Stops | 4,310 |
 | Geographic Areas | 13 |
 
-For calls for service, we used Berkeley-labeled records with valid five-digit ZIP codes and excluded records with potentially inconsistent or uncertain geographic information.
+For calls for service, we used the shared cleaned dataset prepared in Part D. We retained Berkeley-labeled records with valid five-digit ZIP codes and no nonempty `NonBerkeley_Address` field, then selected records from 2025. Some ZIP codes potentially associated with neighboring cities remained in the baseline dataset and were examined through sensitivity analyses.
 
 For police stops, we counted each stop ID only once, filtered locations using the Berkeley city boundary, and assigned each stop to a 2020 Census ZIP Code Tabulation Area (ZCTA) based on its geographic coordinates.
 
@@ -190,6 +190,8 @@ Area 94704 had the largest positive gap. It accounted for 31.44% of police stops
 Area 94703 had the largest negative gap. It accounted for 20.80% of calls for service but only 16.26% of police stops.
 
 Other areas with relatively large differences included 94702, 94705, and 94720.
+
+The difference for area 94720 should be interpreted cautiously because calls use recorded ZIP codes, while stops use coordinate-based ZCTAs. These geographic definitions may not align exactly.
 
 However, these differences do not establish why certain areas account for larger shares of police stops relative to their call shares.
 

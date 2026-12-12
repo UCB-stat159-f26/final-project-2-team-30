@@ -2,7 +2,7 @@
 # Each output row represents an area observed in either cleaned dataset.
 #
 # Run from the project root:
-#   Rscript code/Geographic/summarize_areas_2025.R
+#   Rscript code/Geographic/summarize_areas.R
 
 # Read area codes as text to preserve their five-digit format.
 calls <- read.csv(

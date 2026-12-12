@@ -228,7 +228,7 @@ $$s_i=100n_i/N,\qquad C_k=\sum_{i=1}^k s_{(i)}$$
 # Each output row represents an area observed in either cleaned dataset.
 #
 # Run from the project root:
-#   Rscript code/Geographic/summarize_areas_2025.R
+#   Rscript code/Geographic/summarize_areas.R
 
 # Read area codes as text to preserve their five-digit format.
 calls <- read.csv(
@@ -297,7 +297,11 @@ cat("Total stops:", sum(area_summary$stops), "\n")
 cat("Saved:", output, "\n")
 
 # Website-only output (computed from the objects above).
-show_table(area_summary)
+show_table(
+  area_summary,
+  n = nrow(area_summary),
+  caption = "Geographic shares of calls and police stops in 2025"
+)
 ```
 
 ### 3.2 Visualization
@@ -502,8 +506,19 @@ write.csv(
 cat("\nSensitivity results saved to", output_dir, "\n")
 
 # Website-only output (computed from the objects above).
-show_table(do.call(rbind, metrics_list), caption = "Sensitivity metrics")
-show_table(do.call(rbind, gaps_list), caption = "Sensitivity gaps")
+# Website-only output (computed from the objects above).
+show_table(
+  do.call(rbind, metrics_list),
+  caption = "Sensitivity metrics"
+)
+
+for (scenario in names(gaps_list)) {
+  show_table(
+    gaps_list[[scenario]],
+    n = 5,
+    caption = paste("Top five geographic gaps:", scenario)
+  )
+}
 ```
 
 ## Conclusion
