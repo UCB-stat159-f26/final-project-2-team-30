@@ -11,6 +11,8 @@ The team's consolidated author contributions and personal reflections are also a
 - Cleaned and processed temporal data, developed R scripts, generated visualizations, and implemented automated tests.
 - Built and organized the group website, including its structure, navigation, and consistent formatting across all four research sections.
 - Integrated team members' analyses, figures, and findings into the website and prepared shared pages, including the introduction, data descriptions, conclusion, author contributions, and references.
+- Extended the unified Makefile to execute all five computational notebooks and automatically build the complete MyST website, including dependency installation and R kernel registration.
+- Verified the expanded reproduction workflow in Berkeley JupyterHub, reviewed website content for consistency with the analytical results, and updated the reproducibility documentation.
 
 ### Zhixin Xie
 - Conducted Part B: Geographic Distribution, analyzing the geographic concentration of calls for service and police stops, including data cleaning, sensitivity analyses, visualizations, and automated testing.
@@ -25,6 +27,12 @@ The team's consolidated author contributions and personal reflections are also a
 - Developed three research questions, created summary tables and visualizations, and implemented reusable R functions and automated tests.
 - Organized the Part C code, outputs, Makefile, Conda environment, README, and reproducibility instructions.
 - Contributed Part C's analysis, figures, and explanations to the group website and supported the integration of research findings.
+- Revised and refined the Part D report, improving its organization, presentation, formatting, and consistency with the integrated group report.
+- Developed and integrated all five executable Analysis Notebooks for the group website, including Exploratory Data Analysis and Parts A, B, C, and D, based on each team member's original R code and analytical workflow.
+- Implemented shared website presentation utilities, including collapsible and executable code blocks, automatically generated data tables, visualization outputs, and consistent notebook formatting.
+- Configured the computational environment, R kernel, Binder integration, MyST build workflow, and GitHub Pages deployment configuration to support website reproducibility.
+- Built, tested, and refined the complete group website on Berkeley DataHub and through local browser previews.
+- Updated the project reproducibility documentation to include notebook execution, website generation, dependency installation, and local website preview instructions.
 
 ### Peishan Zhou
 - Conducted Part D: Year-to-Year Stability, examining geographic changes in calls for service from 2021 to 2025 and comparing calls and police stops between 2024 and 2025.
@@ -73,6 +81,8 @@ Revising the visualizations helped me understand how presentation choices affect
 The project also strengthened my understanding of reproducibility. Organizing calculations into independent functions made their inputs, denominators, and outputs clearer, while small synthetic datasets and base R assertions helped me check expected counts, percentages, rankings, and charge deduplication. Makefile automation exposed outdated paths and dependencies that manual execution could overlook. Working between DataHub and my computer taught me about Conda environments, software versions, and the differences between Terminal, the R Console, and Quarto execution. I also learned that Quarto documents must run without relying on objects left in an interactive session, and that the website should connect detailed analysis pages with a main narrative that discusses saved results.
 
 Finally, collaboration showed me why workflow conventions should be agreed upon early. Reorganizing directories required coordinated changes to scripts, tests, documentation, and the Makefile. Git branches, descriptive commits, and pull requests helped organize these changes, while resolving the .gitignore conflict taught me to preserve relevant contributions from both branches. If I repeated the project, I would propose a shared directory structure, environment strategy, and execution convention before substantial coding, then integrate small working changes into main regularly. I would also separate data preparation, analysis, report writing, and website organization earlier. My main lesson was that reliable research depends on making the entire path from source data to interpretation understandable and reproducible.
+
+Developing the Analysis Notebooks for our group website further strengthened my understanding of reproducibility and research communication. I integrated the original R code from all four team members into five executable Markdown notebooks, including EDA and Parts A–D. I learned how to configure MyST, Jupyter kernels, Binder, and the computational environment, as well as how to use CSS and JavaScript to improve website presentation. Through multiple rounds of building, debugging, and reviewing the website, I realized that a reproducible research website should not simply display code and final results, but should clearly demonstrate how the results are generated. I also learned to balance computational transparency with readability by reducing redundant explanations, limiting table previews, and separating detailed research interpretations from executable notebooks.
 
 ### Peishan Zhou
 While working on Part D, one of the biggest challenges for me was deciding how to clean the Calls for Service data. At first, I thought filtering records by City and NonBerkeley_Address would be enough to identify Berkeley calls. However, my teammate later noticed that some ZIP codes in our results were commonly associated with neighboring cities. This made me question whether our filtering decisions were completely reliable. I realized that even when the code runs successfully and the results look reasonable, there may still be problems with the underlying data.
