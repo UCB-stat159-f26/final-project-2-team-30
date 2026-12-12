@@ -19,6 +19,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        shell: bash -el {0}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,16 +32,28 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Set up Conda environment
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: stat159-final-project
+          environment-file: environment.yml
+          auto-activate-base: false
+
       - name: Install MyST
         run: npm install -g mystmd@1.10.1
+
+      - name: Register R kernel
+        run: |
+          Rscript -e 'IRkernel::installspec(user = TRUE)'
+          jupyter kernelspec list
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Build MyST website
+      - name: Build MyST website and execute notebooks
         env:
           BASE_URL: /final-project-2-team-30
-        run: myst build --html
+        run: bash website/assets/build_notebooks.sh
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
