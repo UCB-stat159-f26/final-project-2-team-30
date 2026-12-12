@@ -506,7 +506,6 @@ write.csv(
 cat("\nSensitivity results saved to", output_dir, "\n")
 
 # Website-only output (computed from the objects above).
-# Website-only output (computed from the objects above).
 show_table(
   do.call(rbind, metrics_list),
   caption = "Sensitivity metrics"
