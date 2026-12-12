@@ -4,7 +4,7 @@ title: C. Incident Categories
 
 ## Overview
 
-This section examines how different categories of police activity contribute to the geographic patterns observed in Berkeley police records.
+This section examines how the composition of recorded police activity varies across geographic areas and arrest types in Berkeley.
 
 We investigate the composition of police calls across high-volume ZIP areas, whether geographic concentration remains after excluding the most common call category, and how recorded charge patterns differ across arrest types.
 
@@ -16,17 +16,17 @@ This analysis complements the geographic distribution and year-to-year stability
 
 :::{card} C1. Call Category Composition
 
-How does call category composition differ across high-volume areas?
+How does call category composition differ across high-volume areas? (How does call category composition differ between the three highest-volume ZIP areas and the overall eligible Calls for Service sample?)
 :::
 
-:::{card} C2. Geographic Concentration
+:::{card} C2. Geographic Prominence
 
 Do high-volume areas remain prominent after excluding the most common call category?
 :::
 
 :::{card} C3. Arrest Charge Patterns
 
-How do charge patterns differ across arrest types?
+How do charge patterns differ across arrest types? (Which charge descriptions occur most frequently, and how do charge patterns and the number of distinct charges per record differ across arrest types?)
 :::
 
 ::::
@@ -40,7 +40,7 @@ The analyses use the following datasets:
 
 The study periods differ according to the research questions and available data snapshots.
 
-| Research Question | Dataset | Study Period |
+| Research Question | Dataset | Observed Date Range |
 | --- | --- | --- |
 | C1 | Calls for Service | January 1, 2016 – December 30, 2021 |
 | C2 | Calls for Service | January 1, 2016 – December 30, 2021 |
@@ -50,14 +50,13 @@ The study periods differ according to the research questions and available data 
 
 The processed Calls for Service dataset contains 429,619 records. After restricting the analysis to Berkeley-labeled records with known ZIP codes and call categories, 428,489 records remain. Observed nonmissing dates range from January 1, 2016, to December 30, 2021. The eligible sample includes 90 records with missing dates.
 
-We focus on three high-volume ZIP areas:
+We identified the three highest-volume ZIP areas using Berkeley-labeled calls with recorded ZIP codes:
 
-- 94703
 - 94704
+- 94703
 - 94710
 
-The overall eligible sample is included as a reference when comparing call category composition. This reference is labeled Citywide in the figure.
-
+Area selection required a known ZIP code, while category composition analysis additionally required a known call category. Therefore, the number of records used to select high-volume areas may differ slightly from the number used to calculate category percentages. The overall eligible sample is included as a reference when comparing call category composition and is labeled Citywide in the figure. This baseline includes the three selected ZIP areas and does not represent all police activity in Berkeley or only the remaining ZIP areas.
 For the category composition analysis, the ten most common categories in the eligible sample are retained, while all remaining categories are combined into an "Other" group.
 
 ### Arrest Records
@@ -73,7 +72,7 @@ Of the 176 original arrest records, one record without a usable charge descripti
 | Taken into Custody | 17 |
 | Total | 175 |
 
-Each distinct charge is counted once per arrest record.
+Charge descriptions are separated at semicolons, and surrounding whitespace is removed. Each distinct charge description is counted once within each arrest ID and arrest type combination. The original recorded descriptions are retained without combining synonymous or legally similar labels.
 
 Because an arrest record may contain multiple distinct charges, the total number of record-charge combinations can exceed the total number of arrest records. The analysis contains 402 distinct record-charge combinations.
 
@@ -126,7 +125,7 @@ The composition of police calls differs across the three high-volume ZIP areas.
 
 Traffic stops account for 10.2% of calls citywide, compared with 12.3% in ZIP code 94703 and 13.5% in ZIP code 94710.
 
-However, traffic stops account for only 7.8% of calls in ZIP code 94704.
+Here, Traffic Stop refers to a recorded call category in the Calls for Service dataset, rather than records from the separate Police Stops dataset used in Parts A, B, and D.
 
 ### Comparison of Selected Call Categories
 
@@ -158,13 +157,13 @@ However, these differences describe recorded calls for service and should not be
 High-volume ZIP areas have different call category compositions. ZIP code 94704 has relatively high proportions of disturbance and noise disturbance calls, while ZIP codes 94703 and 94710 have higher proportions of traffic stops than the citywide distribution.
 :::
 
-## C2. Geographic Concentration After Excluding Traffic Stops
+## C2. Geographic Rankings After Excluding Traffic Stops
 
 ### Methodology
 
 Traffic Stop is the most common individual call category in the eligible sample. It refers to a category recorded in the Calls for Service dataset, not the separate Police Stops dataset used in other sections.
 
-To examine whether geographic concentration is mainly driven by traffic stops, we compare the geographic distribution of calls before and after excluding this category. Removing 43,858 Traffic Stop records reduces the eligible sample from 428,489 to 384,631 records.
+To examine whether the prominence of the three highest-volume ZIP areas depends on the most common call category, we compare geographic shares and rankings before and after excluding Traffic Stop records. Removing 43,858 Traffic Stop records reduces the eligible sample from 428,489 to 384,631 records.
 
 The original geographic share for area $i$ is calculated as:
 
@@ -221,7 +220,7 @@ The three highest-volume ZIP areas remain the same after excluding traffic stops
 
 ZIP code 94704 remains the area with the largest share of calls.
 
-Its share increases slightly after traffic stops are removed.
+Its share increases slightly after traffic stops are removed, even though its absolute call count decreases. This occurs because both the area's call count and the total number of eligible calls decrease after the exclusion.
 
 The shares of ZIP codes 94703 and 94710 decrease slightly, but their rankings remain unchanged.
 
@@ -239,9 +238,11 @@ Although the geographic shares change slightly, the three highest-volume ZIP are
 
 ### Interpretation
 
-These results suggest that the geographic concentration of recorded police calls is not driven solely by traffic stops.
+These results suggest that the geographic prominence of the three highest-volume ZIP areas is not explained solely by Traffic Stop records.
 
-The highest-volume areas remain prominent even when the most common individual call category is excluded.
+All three areas retain their original rankings after the most common individual call category is excluded.
+
+However, unchanged rankings do not imply that geographic shares or overall concentration remain unchanged.
 
 This comparison complements the findings discussed in [Geographic Distribution](geographic.md) by examining whether geographic concentration persists after excluding the most common call category.
 
@@ -249,7 +250,7 @@ However, because the two sections use different study periods, this analysis sho
 
 :::{note} Key Finding — C2
 
-ZIP codes 94704, 94703, and 94710 remain the three highest-volume areas in the same order after excluding traffic stops. Geographic concentration is therefore not explained solely by the most common individual call category in this dataset.
+ZIP codes 94704, 94703, and 94710 remain the three highest-volume areas in the same order after excluding Traffic Stop records. Their geographic prominence is therefore not explained solely by the most common individual call category. This finding is specific to the exclusion examined here.
 :::
 
 ## C3. Arrest Charge Patterns
@@ -278,7 +279,7 @@ where:
 - $N_a$ is the total number of arrest records of type $a$ included in the analysis.
 - $p_{a,c}$ is the percentage of arrest records containing charge $c$ within arrest type $a$.
 
-Because an arrest record may contain multiple charges, the percentages across charge categories do not necessarily sum to 100%.
+These percentages represent the proportion of eligible arrest records containing each charge description, rather than mutually exclusive shares of all recorded charges. Because one arrest record may contain multiple distinct charges, the percentages across charge categories do not necessarily sum to 100%. The denominator includes all eligible records within each arrest type, not only records containing one of the ten displayed charges.
 
 We also calculate the average number of distinct charges per arrest record:
 
@@ -359,7 +360,7 @@ The distribution of distinct charge counts differs across arrest types.
 | Summoned/Cited | 7.7% |
 | Taken into Custody | 5.9% |
 
-These results suggest that on-view arrest records tend to contain more distinct charges than records in the other two arrest categories. A higher number of recorded charges does not necessarily indicate greater offense severity.
+These results suggest that on-view arrest records tend to contain more distinct charges than records in the other two arrest categories. A higher number of recorded charges does not necessarily indicate greater offense severity. Unlike individual charge descriptions, the one-, two-, and three-or-more-charge groups are mutually exclusive. Their percentages therefore sum to 100% within each arrest type, subject to rounding.
 
 ### Number of Charges per Arrest Record
 
@@ -418,6 +419,8 @@ Call volumes alone conceal differences in the types of recorded activity. Catego
 - Excluding traffic stops does not account for every possible factor contributing to geographic concentration.
 - Recorded police calls and arrest charges should not be interpreted directly as measures of crime rates or community safety.
 - The analyses are descriptive and do not establish causal relationships.
+- Records with missing dates may remain in the Calls analysis when the required ZIP code and call category information is available.
+- Recorded ZIP codes are not independently verified geographic coordinates, and the analysis does not adjust for differences in population or geographic exposure across areas.
 
 ## Reproducibility
 

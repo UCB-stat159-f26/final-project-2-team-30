@@ -164,12 +164,13 @@ show_table(data.frame(Raw = nrow(arrests), Unique = nrow(arrests_unique), Duplic
 
 ```{code-cell} r
 :tags: [hide-input]
-
-# Select the variables needed for the three research questions.
+# The original workflow constructs calls_clean from calls,
+# rather than calls_unique, to preserve the original analysis.
+# Select the variables needed for research questions.
 calls_clean <- data.frame(
-    # Use trimws R function to delete the spaces before and after the column names.
-    incident_id = trimws(as.character(calls[["Incident Number"]])),
-    date = as.Date(
+  # Use trimws to remove leading and trailing whitespace.
+  incident_id = trimws(as.character(calls[["Incident Number"]])),
+  date = as.Date(
     substr(calls[["CreateDatetime"]], 1, 10),
     format = "%Y-%m-%d"
   ),
@@ -179,7 +180,6 @@ calls_clean <- data.frame(
   zip_code = trimws(as.character(calls[["ZIP Code"]])),
   stringsAsFactors = FALSE
 )
-
 arrests_clean <- data.frame(
   arrest_id = trimws(arrests_unique[["Arrest_Number"]]),
   case_id = trimws(arrests_unique[["Case_Number"]]),
@@ -191,7 +191,6 @@ arrests_clean <- data.frame(
   stringsAsFactors = FALSE
 )
 
-# Website-only output (added).
 ```
 
 ```{code-cell} r
@@ -224,7 +223,6 @@ arrests_clean$date <- as.Date(
 
 arrests_clean$year <- as.integer(format(arrests_clean$date, "%Y"))
 
-# Website-only output (added).
 ```
 
 ### 2.3 Cleaned Dataset Preview
@@ -250,6 +248,18 @@ show_preview(arrests_clean, c("arrest_type", "statute_type", "year"), "Arrests p
 ```{code-cell} r
 :tags: [hide-input]
 
+# Check Calls geographic data and sources.
+invisible(capture.output(sort(table(calls_clean$city), decreasing = TRUE)))
+invisible(capture.output(sort(table(calls_clean$zip_code), decreasing = TRUE)))
+invisible(capture.output(sort(table(calls_clean$source), decreasing = TRUE)))
+
+# Check Arrests types.
+invisible(capture.output(sort(table(arrests_clean$arrest_type), decreasing = TRUE)))
+```
+
+```{code-cell} r
+:tags: [hide-input]
+
 # Save the cleaned calls dataset.
 write.csv(
   calls_clean,
@@ -265,30 +275,13 @@ write.csv(
   row.names = FALSE,
   na = ""
 )
-
-# Website-only output (added).
 ```
 
 ```{code-cell} r
 :tags: [hide-input]
 
 setwd(repo_root)
-
-#| label: setup
-#| include: false
-
-# Render with --execute-dir report/Category.
-# R calculations will then use the repository root.
-# Find the project root.
-if (file.exists("code/Category/analysis_functions.R")) {
-  project_root <- normalizePath(".")
-} else if (file.exists("../../code/Category/analysis_functions.R")) {
-  project_root <- normalizePath("../..")
-} else {
-  stop("Cannot find the project files.")
-}
-
-knitr::opts_knit$set(root.dir = project_root)
+project_root <- repo_root
 
 suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(tidyr))
@@ -327,6 +320,7 @@ arrests_clean <- read.csv(
 
 calls_clean$date <- as.Date(calls_clean$date)
 
+# Website-only summary (added).
 dataset_overview <- data.frame(
   Dataset = c("Calls for Service", "Arrests"),
   Records = c(nrow(calls_clean), nrow(arrests_clean)),
@@ -346,6 +340,8 @@ show_table(
 
 #| label: define-calls-samples
 
+# Website-only sample summary (added).
+# These intermediate datasets are used for display purposes.
 city_calls <- calls_clean |>
   filter(city == "BERKELEY")
 
@@ -378,8 +374,11 @@ show_table(
 
 ```{code-cell} r
 :tags: [hide-input]
-
 #| label: define-arrests-sample
+
+# Website-only sample summary (added).
+# This summary counts records with non-missing and non-blank
+# charge descriptions without changing the original Q3 analysis.
 
 eligible_arrests <- arrests_clean |>
   filter(
@@ -390,7 +389,7 @@ eligible_arrests <- arrests_clean |>
 arrests_sample_audit <- data.frame(
   Stage = c(
     "Prepared Arrests",
-    "Records with usable charge descriptions",
+    "Records with non-missing and non-blank charge descriptions",
     "Records excluded for missing or blank descriptions"
   ),
   Records = c(
@@ -402,7 +401,7 @@ arrests_sample_audit <- data.frame(
 
 show_table(
   arrests_sample_audit,
-  caption = "Construction of the arrest-charge analytical sample."
+  caption = "Summary of arrest records by charge-description availability."
 )
 
 show_table(
@@ -419,16 +418,16 @@ show_table(
 ```{code-cell} r
 :tags: [hide-input]
 
-#| label: q1-select-areas
+# Count calls in each recorded ZIP area.
+area_counts <- calls_clean |>
+  filter(city == "BERKELEY", !is.na(zip_code)) |>
+  count(zip_code, name = "total_calls", sort = TRUE)
 
-area_counts <- area_selection_calls |>
-  count(
-    zip_code,
-    name = "total_calls",
-    sort = TRUE
-  )
+# Define top 3 highest-volume ZIP areas.
+high_volume_areas <- head(area_counts, 3)
 
-top3_zip <- head(area_counts$zip_code, 3)
+# Extract the three high-volume ZIP codes.
+top3_zip <- high_volume_areas$zip_code
 
 show_table(
   head(area_counts, 10),
@@ -446,33 +445,6 @@ $$p_{i,c}=100n_{i,c}/N_i$$
 ## Question 1: Call Categories in High-Volume Areas
 ### Which call categories make up a larger share of calls in high-volume areas than they do citywide?
 
-# Load libraries for data preparation and visualization.
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(ggplot2))
-
-# Preserve identifiers and ZIP codes as character values.
-calls_clean <- read.csv(
-	"data/Category/processed/calls_clean.csv",
-    colClasses = "character",
-    na.strings = "",
-    stringsAsFactors = FALSE
-)
-
-# Restore the date type after reading the CSV.
-calls_clean$date <- as.Date(calls_clean$date)
-
-# Count calls in each recorded ZIP area.
-area_counts <- calls_clean |>
-	filter(city == "BERKELEY", !is.na(zip_code)) |>
-    count(zip_code, name = "total_calls", sort = TRUE)
-
-invisible(area_counts)
-
-# Define top 3 highest-volume ZIP areas.
-high_volume_areas <- head(area_counts, 3)
-
-# Extract the three high-volume ZIP codes.
-top3_zip <- high_volume_areas$zip_code
 # Count and rank call categories within each high-volume ZIP area.
 area_categories <- calls_clean |>
 	filter(
@@ -592,52 +564,6 @@ show_table(stacked_data, caption = "Shares used in the stacked bar chart")
 IRdisplay::display_png(file = "outcome/Category/q1_category_composition.png")
 ```
 
-```{code-cell} r
-:tags: [hide-input]
-
-#| label: q1-category-differences
-
-q1_comparison <- area_categories |>
-  select(zip_code, category, n) |>
-  tidyr::complete(
-    zip_code = top3_zip,
-    category = city_categories$category,
-    fill = list(n = 0L)
-  ) |>
-  group_by(zip_code) |>
-  mutate(
-    percentage = 100 * n / sum(n)
-  ) |>
-  ungroup() |>
-  left_join(city_categories, by = "category") |>
-  mutate(
-    difference_pp = percentage - city_percentage
-  )
-
-q1_largest_differences <- q1_comparison |>
-  filter(difference_pp > 0) |>
-  group_by(zip_code) |>
-  slice_max(
-    difference_pp,
-    n = 5,
-    with_ties = FALSE
-  ) |>
-  ungroup() |>
-  select(
-    zip_code,
-    category,
-    percentage,
-    city_percentage,
-    difference_pp
-  )
-
-show_table(
-  q1_largest_differences,
-  digits = 2,
-  caption = "Five largest positive category-share differences within each selected ZIP."
-)
-```
-
 ## 4. C2 — Geographic Prominence after Exclusion
 
 ### 4.1 Identify the Category to Exclude
@@ -646,11 +572,18 @@ show_table(
 :tags: [hide-input]
 
 #| label: q2-select-category
-
-q2_category_counts <- eligible_calls |>
+# Find the most common category citywide.
+q2_category_counts <- calls_clean |>
+  filter(
+    city == "BERKELEY",
+    !is.na(zip_code),
+    !is.na(category)
+  ) |>
   count(category, name = "records", sort = TRUE)
 
-most_common_category <- q2_category_counts$category[1]
+most_common_category <- q2_category_counts |>
+  head(1) |>
+  pull(category)
 
 show_table(
   head(q2_category_counts, 1),
@@ -667,33 +600,6 @@ $$\Delta Share_i=Share_{i,after}-Share_{i,before}$$
 
 ## Question 2: Whether the most highest category remained highest when common call category is excluded.
 ### Do the areas with the highest shares of calls remain prominent after the most common call category is excluded?
-
-# Load libraries for data preparation and visualization.
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(ggplot2))
-
-# Preserve identifiers and ZIP codes as character values.
-calls_clean <- read.csv(
-	"data/Category/processed/calls_clean.csv",
-    colClasses = "character",
-    na.strings = "",
-    stringsAsFactors = FALSE
-)
-# Find the most common category citywide
-most_common_category <- calls_clean |>
-	filter(
-		# Make sure there are no NA values in zip_code and 
-		# category, and filter the records that are from Berkeley.
-		city == "BERKELEY",
-        !is.na(zip_code),
-        !is.na(category)
-  )|>
-    # Identify the most common category across the full analysis sample.
-    count(category, sort = TRUE) |>
-    head(1) |>
-    pull(category)
-# Check the most_common_category table.
-invisible(most_common_category)
 
 # Calculate area counts, shares, and ranks before exclusion.
 before <- calls_clean |>
@@ -818,19 +724,14 @@ IRdisplay::display_png(file = "outcome/Category/q2_area_shares_before_after.png"
 
 #| label: q3-prepare-charges
 
-arrest_charges <- split_arrest_charges(eligible_arrests)
-
-stopifnot(
-  nrow(arrest_charges) > 0,
-  !anyNA(
-    arrest_charges[c("arrest_id", "arrest_type", "charge")]
-  ),
-  !anyDuplicated(
-    arrest_charges[c("arrest_id", "arrest_type", "charge")]
-  ),
-  all(nzchar(arrest_charges$charge))
-)
-
+# Split multiple charges and standardize charge descriptions.
+arrest_charges <- arrests_clean |>
+  filter(!is.na(charge_description)) |>
+  separate_rows(charge_description, sep = ";") |>
+  mutate(charge = trimws(charge_description)) |>
+  distinct(arrest_id, arrest_type, charge)
+  
+# Website-only summary (added).
 charge_processing_summary <- data.frame(
   Measure = c(
     "Records with usable charge descriptions",
@@ -859,30 +760,7 @@ show_table(
 ## Main Research Question: Which charge categories appear most frequently in arrest records, and how does their composition differ across arrest types?
 # This Question will be discussed by making 5 plots with corresponding tables. 
 
-# Load libraries for data visualization and summary table generate.
-suppressPackageStartupMessages(library(dplyr))
-suppressPackageStartupMessages(library(tidyr))
-suppressPackageStartupMessages(library(ggplot2))
-
-# Read prepared arrest records.
-arrests_clean <- read.csv(
-	"data/Category/processed/arrests_clean.csv",
-	colClasses = "character",
-	na.strings = "",
-	stringsAsFactors = FALSE
-)
-
 # 1. The charge categories that appear most frequently in Crime Data.
-
-# Split multiple charges and standardize the text in the column called charge_description.
-arrest_charges <- arrests_clean |>
-    # Filter out the NA values.
-    filter(!is.na(charge_description)) |>
-    # Separate the charges for better grouping of the dataset and count the charges by ";".
-	separate_rows(charge_description, sep = ";") |>
-    # Add a new column to record the charges.
-    mutate(charge = trimws(charge_description)) |>
-    distinct(arrest_id, arrest_type, charge)
 
 # Each accusation appears in the number of arrest records, sorted by quantity and save the table as a separate table in outcome/Category/.
 charge_counts <- arrest_charges |>
